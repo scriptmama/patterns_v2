@@ -1,0 +1,1149 @@
+{
+  "source_sha256": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a",
+  "palette_source_sha256": "7092ef5a2379bc276290d5bbef37a91fbd9fb4a0c2bcfeb565f18c22939fe5e8",
+  "generator_sha256": "d62e8569d4373325e2055c84acfe8bca6b79a9ba8f98a48c72ef72b2921cd21b",
+  "canvas_engine": "explorations/greenland-ten/generate.py",
+  "canvas_engine_sha256": "19ea7af34776bf43262647ab5ee3910fc936cb53241ac5022e8b0ce99b376f37",
+  "patterns": [
+    {
+      "number": 1,
+      "collection_number": 21,
+      "title": "CITY OF GLASS",
+      "description": "The town breaks into crystal; its shadows remain weightless.",
+      "png": "21_city-of-glass.png",
+      "data": "21_city-of-glass.json",
+      "png_sha256": "67a5b7e79863275d7d1e2914dd1057cb27307ff65d06eb4dbee5b4688f91848f",
+      "data_sha256": "3482bd96cea5b8f87d4577cdbfffa938c14e4f4922ae185d8f1d525c89cd4b05",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "sand"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 294,
+          "white": 216,
+          "polar grey": 103,
+          "sand": 19,
+          "coral brown": 12,
+          "deep blue": 67,
+          "clay": 10,
+          "lime white": 35
+        },
+        "diagonals": {
+          "slash": 275,
+          "backslash": 59
+        },
+        "two_colour_panels": 96
+      }
+    },
+    {
+      "number": 2,
+      "collection_number": 22,
+      "title": "REGATTA IN THE WIND",
+      "description": "Sails lean into one another, and the sea becomes a prism.",
+      "png": "22_regatta-in-the-wind.png",
+      "data": "22_regatta-in-the-wind.json",
+      "png_sha256": "a21c3427576d2ba09b751efda6c1ae92d2623e023eccd76e772787266f3599f4",
+      "data_sha256": "bd5c6e51a5b8f7b3e7091725d7dee112c8472255f8db0450c6a027b05bf25c37",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar grey"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 126,
+          "polar grey": 181,
+          "deep blue": 16,
+          "blue": 44,
+          "anthracite": 76,
+          "white": 124,
+          "sand": 53,
+          "lime white": 136
+        },
+        "diagonals": {
+          "backslash": 76,
+          "slash": 258
+        },
+        "two_colour_panels": 101
+      }
+    },
+    {
+      "number": 3,
+      "collection_number": 23,
+      "title": "CATHEDRAL OF AIR",
+      "description": "A dark nave opens into a tower made of light.",
+      "png": "23_cathedral-of-air.png",
+      "data": "23_cathedral-of-air.json",
+      "png_sha256": "e1bc153faaf29b0e55b659cc638112ba7a2e6fd5ae5e121df4d0bbb4b3b1606a",
+      "data_sha256": "a6ea8663a7f9a839531166cebb7cc67859239fdeccbb2bedad99c8e5474ab6d0",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "grey"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "grey"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "deep blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "deep blue": 132,
+          "grey": 66,
+          "anthracite": 71,
+          "polar grey": 221,
+          "polar white": 130,
+          "white": 50,
+          "blue": 44,
+          "lime white": 30,
+          "sand": 12
+        },
+        "diagonals": {
+          "slash": 246,
+          "backslash": 88
+        },
+        "two_colour_panels": 89
+      }
+    },
+    {
+      "number": 4,
+      "collection_number": 24,
+      "title": "THE HOUR BETWEEN",
+      "description": "Sea, sky and the last light share one fractured horizon.",
+      "png": "24_the-hour-between.png",
+      "data": "24_the-hour-between.json",
+      "png_sha256": "a389f07b1f6545b1f0e4b9bed1bedf23e4b9fd1d3444e23d23527c4f65764aa5",
+      "data_sha256": "b7a0681671f09d65e5c2c68d091fa3e8ceb87844351347216935676f215ad344",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "lime white": 132,
+          "polar white": 233,
+          "polar grey": 27,
+          "deep blue": 52,
+          "white": 268,
+          "blue": 18,
+          "sand": 20,
+          "clay": 6
+        },
+        "diagonals": {
+          "backslash": 119,
+          "slash": 215
+        },
+        "two_colour_panels": 118
+      }
+    },
+    {
+      "number": 5,
+      "collection_number": 25,
+      "title": "BRIDGE AT MIDNIGHT",
+      "description": "A bridge holds the night; the river gives back its broken lights.",
+      "png": "25_bridge-at-midnight.png",
+      "data": "25_bridge-at-midnight.json",
+      "png_sha256": "b73a8e287be64ce0113eb71955c357c8d91725fff582598e40415adc11103290",
+      "data_sha256": "13ffcf65d938fc8b949c460a37fffc01a07673208649ee5889d61ab1a2aff109",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "grey"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "grey"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "grey"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "deep blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "deep blue": 163,
+          "polar grey": 174,
+          "anthracite": 178,
+          "blue": 54,
+          "sand": 38,
+          "grey": 101,
+          "white": 25,
+          "polar white": 23
+        },
+        "diagonals": {
+          "slash": 245,
+          "backslash": 89
+        },
+        "two_colour_panels": 81
+      }
+    },
+    {
+      "number": 6,
+      "collection_number": 26,
+      "title": "STREET WITHOUT END",
+      "description": "Facades lean inward, drawing the street toward a vanishing light.",
+      "png": "26_street-without-end.png",
+      "data": "26_street-without-end.json",
+      "png_sha256": "b59afba852b8a8441bf907c8ace0dbbb5fecc328cf3e37ee58d5223e10dd3331",
+      "data_sha256": "5bf35b05ac59d9d1ab6d2b5fdc1a697778722f7f1aeb72e43b37df707eae4c7d",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "clay"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "coral brown"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "coral brown"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "coral brown"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "coral brown"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "coral brown"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "coral brown": 152,
+          "white": 137,
+          "corten steel": 80,
+          "anthracite": 31,
+          "clay": 67,
+          "sand": 93,
+          "polar white": 81,
+          "deep blue": 50,
+          "polar grey": 65
+        },
+        "diagonals": {
+          "slash": 268,
+          "backslash": 66
+        },
+        "two_colour_panels": 78
+      }
+    },
+    {
+      "number": 7,
+      "collection_number": 27,
+      "title": "GREEN HARBOUR",
+      "description": "Quays, roofs and their reflections meet in green water.",
+      "png": "27_green-harbour.png",
+      "data": "27_green-harbour.json",
+      "png_sha256": "5f2c6c64f69fa1b69da7c4aa135879359c91a56d98fe618e9955b432ab9fc703",
+      "data_sha256": "6e2cbe0506cc193efb28bbb2678d5e5c78cd184ed751160a4ede1151b96e3a66",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "lime white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "coral brown"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "lime white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar grey": 160,
+          "lime white": 95,
+          "green": 202,
+          "deep blue": 61,
+          "white": 161,
+          "sand": 19,
+          "blue": 37,
+          "coral brown": 21
+        },
+        "diagonals": {
+          "backslash": 93,
+          "slash": 241
+        },
+        "two_colour_panels": 106
+      }
+    },
+    {
+      "number": 8,
+      "collection_number": 28,
+      "title": "VESPERS IN COPPER",
+      "description": "Warm towers dissolve into long planes of evening light.",
+      "png": "28_vespers-in-copper.png",
+      "data": "28_vespers-in-copper.json",
+      "png_sha256": "aa02468bd33221f04f6bacecda8bfa11028503f7e1f56b40d2495f986cbffc85",
+      "data_sha256": "8ba1b186e4fe971530f8c2c52d92775e01adb82f47bae94d34156a9818754717",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "coral brown"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "corten steel"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "coral brown"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "coral brown"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "coral brown"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "sand"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "sand": 266,
+          "coral brown": 98,
+          "deep blue": 59,
+          "corten steel": 55,
+          "white": 54,
+          "terracota": 26,
+          "clay": 142,
+          "lime white": 56
+        },
+        "diagonals": {
+          "slash": 217,
+          "backslash": 117
+        },
+        "two_colour_panels": 100
+      }
+    },
+    {
+      "number": 9,
+      "collection_number": 29,
+      "title": "THE ABSENT FLEET",
+      "description": "Almost nothing: pale sails, a distant shore, a remembered blue.",
+      "png": "29_the-absent-fleet.png",
+      "data": "29_the-absent-fleet.json",
+      "png_sha256": "ebe13e1a36554650fda887bcc0faa08c5c1b5d79eb5f30732912130df2376c1d",
+      "data_sha256": "56e6ac429f3e81399499e2edea8bb5c35f2b780521dfbfa000aed85d9f32207c",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "lime white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 244,
+          "white": 228,
+          "lime white": 158,
+          "polar grey": 68,
+          "deep blue": 52,
+          "sand": 6
+        },
+        "diagonals": {
+          "slash": 261,
+          "backslash": 73
+        },
+        "two_colour_panels": 63
+      }
+    },
+    {
+      "number": 10,
+      "collection_number": 30,
+      "title": "FUGUE IN WHITE",
+      "description": "Light repeats, changes key, and finally overtakes the architecture.",
+      "png": "30_fugue-in-white.png",
+      "data": "30_fugue-in-white.json",
+      "png_sha256": "f55ec56f0f5d20bdf5ab79e8fa03237768b0362eb31888543ec6dc3a94236b35",
+      "data_sha256": "fd58fe104fbbbc8ab5f55571ce5e9d3414a3e8feb7109b37e3e4ae06f93807d1",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 185,
+          "deep blue": 77,
+          "polar grey": 98,
+          "white": 236,
+          "lime white": 95,
+          "green": 13,
+          "blue": 40,
+          "sand": 12
+        },
+        "diagonals": {
+          "backslash": 97,
+          "slash": 237
+        },
+        "two_colour_panels": 95
+      }
+    }
+  ]
+}
