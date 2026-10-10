@@ -1,0 +1,1112 @@
+{
+  "source_sha256": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a",
+  "palette_source_sha256": "7092ef5a2379bc276290d5bbef37a91fbd9fb4a0c2bcfeb565f18c22939fe5e8",
+  "generator_sha256": "19ea7af34776bf43262647ab5ee3910fc936cb53241ac5022e8b0ce99b376f37",
+  "patterns": [
+    {
+      "number": 1,
+      "title": "HARBOUR ROOFS",
+      "description": "A settlement of warm roofs, staggered against cold water.",
+      "png": "01_harbour-roofs.png",
+      "data": "01_harbour-roofs.json",
+      "png_sha256": "447eb76eb242240cc47ca3a4d4956d5e74f05833b38cdb6c63b5a6bea447e60d",
+      "data_sha256": "062d0c76e05a8ab287185fc452cb6546cb63df8ecce89d11c38b623da3918747",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 372,
+          "polar grey": 68,
+          "deep blue": 152,
+          "sand": 55,
+          "corten steel": 13,
+          "clay": 54,
+          "green": 11,
+          "terracota": 31
+        },
+        "diagonals": {
+          "slash": 245,
+          "backslash": 89
+        },
+        "two_colour_panels": 84
+      }
+    },
+    {
+      "number": 2,
+      "title": "BEADED HORIZON",
+      "description": "Nested colour and diamond rhythms, in dialogue with West Greenlandic bead collars.",
+      "png": "02_beaded-horizon.png",
+      "data": "02_beaded-horizon.json",
+      "png_sha256": "43a3be6dc9f702eca705f2db5c3322836ec313e9d5063b7b75357dec7263bd5b",
+      "data_sha256": "27ffb6bfceb96f66e10f82c92374bf3c5a8dc9135673133ef69b1e901a91ba96",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "deep blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "sand": 62,
+          "deep blue": 388,
+          "white": 156,
+          "blue": 48,
+          "clay": 54,
+          "green": 48
+        },
+        "diagonals": {
+          "slash": 189,
+          "backslash": 145
+        },
+        "two_colour_panels": 235
+      }
+    },
+    {
+      "number": 3,
+      "title": "SKIN STITCH",
+      "description": "A spare, interlocking frieze inspired by avittat skin embroidery and kamik borders.",
+      "png": "03_skin-stitch.png",
+      "data": "03_skin-stitch.json",
+      "png_sha256": "a19521da5160a373d893fa1c61dffd5c01021148cb90e4e5fbaa0a561f762929",
+      "data_sha256": "d9f312dac78344a01d12b76ef4cb43371a66036f513dc3409d783dfc0fc78a8d",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "corten steel"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "corten steel"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "corten steel"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "sand"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "corten steel"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "white": 352,
+          "corten steel": 210,
+          "sand": 154,
+          "anthracite": 40
+        },
+        "diagonals": {
+          "slash": 207,
+          "backslash": 127
+        },
+        "two_colour_panels": 225
+      }
+    },
+    {
+      "number": 4,
+      "title": "CALVING LIGHT",
+      "description": "Large broken ice masses, electric-blue fractures and deep water.",
+      "png": "04_calving-light.png",
+      "data": "04_calving-light.json",
+      "png_sha256": "38c584a1eeaf4e7d4e39c2615239f3bd67a18e4179b034800d308f68774c3beb",
+      "data_sha256": "4050972375df4374d5a38bd437ea71352e5617f682c5e0756087c0364b6f9ee9",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 384,
+          "white": 209,
+          "polar grey": 49,
+          "blue": 54,
+          "deep blue": 60
+        },
+        "diagonals": {
+          "slash": 232,
+          "backslash": 102
+        },
+        "two_colour_panels": 101
+      }
+    },
+    {
+      "number": 5,
+      "title": "FJORD FOLDS",
+      "description": "Dark folded rock, snow cuts and a long blue channel.",
+      "png": "05_fjord-folds.png",
+      "data": "05_fjord-folds.json",
+      "png_sha256": "dbbe801dfd03446e0ca3cad4f4a9eed4e1f6a6c21d18d5b3ca641dc128678bf5",
+      "data_sha256": "f782b5fa5ecd44151ac5c4c38b754388a70b68df2b208a02a2aa7f8bab045bf7",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "white": 221,
+          "polar grey": 121,
+          "polar white": 115,
+          "blue": 188,
+          "anthracite": 111
+        },
+        "diagonals": {
+          "slash": 222,
+          "backslash": 112
+        },
+        "two_colour_panels": 128
+      }
+    },
+    {
+      "number": 6,
+      "title": "AURORA RIBBON",
+      "description": "A luminous green ribbon travelling through the polar night.",
+      "png": "06_aurora-ribbon.png",
+      "data": "06_aurora-ribbon.json",
+      "png_sha256": "599caf897c9327ac8bee7d59970eb83ad802499b24158549c2d98ed473f0cfb5",
+      "data_sha256": "15a310a0753dbe2fb15bcaa70ce69157317e5da1181bcca7c3ba47c9b73a1f8e",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "deep blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "deep blue": 348,
+          "polar white": 76,
+          "lime white": 112,
+          "green": 127,
+          "anthracite": 93
+        },
+        "diagonals": {
+          "slash": 199,
+          "backslash": 135
+        },
+        "two_colour_panels": 173
+      }
+    },
+    {
+      "number": 7,
+      "title": "TUNDRA EMBER",
+      "description": "Low autumn vegetation, warm earth and islands of green.",
+      "png": "07_tundra-ember.png",
+      "data": "07_tundra-ember.json",
+      "png_sha256": "03f48dff59cf2a3ae03a94b573a95785201e5ac52cb7c2d0eb8fa8d1a456619d",
+      "data_sha256": "4723ba11485e267a7bfbc434029569c741f1240f0d4becbfa0308ebc76c2fc86",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "ocher"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "ocher"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "clay"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "corten steel"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "ocher"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "lime white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "lime white": 225,
+          "ocher": 38,
+          "clay": 152,
+          "corten steel": 97,
+          "green": 127,
+          "sand": 117
+        },
+        "diagonals": {
+          "slash": 244,
+          "backslash": 90
+        },
+        "two_colour_panels": 97
+      }
+    },
+    {
+      "number": 8,
+      "title": "EIDER FLIGHT",
+      "description": "A loose formation of pale wings passing above the sea.",
+      "png": "08_eider-flight.png",
+      "data": "08_eider-flight.json",
+      "png_sha256": "7c4a0eae4ba7133f4cca02dd6cc7ca175aab5734d4269fcb33535d64e829e9fc",
+      "data_sha256": "6ee57816959682e8beaf631483978f0a50ff5943c9be1b3639577c6d123e495b",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar grey"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar grey": 599,
+          "deep blue": 94,
+          "white": 52,
+          "anthracite": 11
+        },
+        "diagonals": {
+          "slash": 263,
+          "backslash": 71
+        },
+        "two_colour_panels": 80
+      }
+    },
+    {
+      "number": 9,
+      "title": "QAJAQ PASSAGES",
+      "description": "Slender hulls, angled paddles and pale wakes crossing open water.",
+      "png": "09_qajaq-passages.png",
+      "data": "09_qajaq-passages.json",
+      "png_sha256": "8123570922782aded0b8e1293e158f692fa803f4c9ad01b4303559caf6041ab0",
+      "data_sha256": "e03361c8751287c893b58a323eadb9d07ce71748481a3ec0bf5be5dee5d3aff6",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 390,
+          "polar grey": 134,
+          "white": 102,
+          "anthracite": 66,
+          "deep blue": 51,
+          "sand": 13
+        },
+        "diagonals": {
+          "slash": 207,
+          "backslash": 127
+        },
+        "two_colour_panels": 187
+      }
+    },
+    {
+      "number": 10,
+      "title": "SUN RETURN",
+      "description": "Low suns and their fractured reflections, after the long dark.",
+      "png": "10_sun-return.png",
+      "data": "10_sun-return.json",
+      "png_sha256": "0ce7ea72f921f3aabed22cfcf8095a39b140e893c05b84424738b845c4bcc15d",
+      "data_sha256": "709a54dd3bb96e41d8104c078ebb47a266d7f495edd9942d63c4badca6337966",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "sand"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "corten steel"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "corten steel"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "polar white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 230,
+          "white": 141,
+          "deep blue": 132,
+          "sand": 119,
+          "clay": 82,
+          "corten steel": 52
+        },
+        "diagonals": {
+          "slash": 236,
+          "backslash": 98
+        },
+        "two_colour_panels": 117
+      }
+    }
+  ]
+}
