@@ -1,0 +1,1122 @@
+{
+  "source_sha256": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a",
+  "palette_source_sha256": "7092ef5a2379bc276290d5bbef37a91fbd9fb4a0c2bcfeb565f18c22939fe5e8",
+  "generator_sha256": "b856afa3cd3c9d6ccef32966185593658840014cc61a8c52286eff3a9329f6bb",
+  "canvas_engine": "explorations/greenland-ten/generate.py",
+  "canvas_engine_sha256": "19ea7af34776bf43262647ab5ee3910fc936cb53241ac5022e8b0ce99b376f37",
+  "patterns": [
+    {
+      "number": 1,
+      "collection_number": 11,
+      "title": "COUNTERWEIGHT",
+      "description": "Four oversized gestures balanced by small, sharp interruptions.",
+      "png": "11_counterweight.png",
+      "data": "11_counterweight.json",
+      "png_sha256": "1265fbb37281e855bf1950349e305d73d56efdf670a1997519ae9475bf54c300",
+      "data_sha256": "8691c2aee636d8c9ff75c6cb3fb23d8cb0c2f02fda9f96512b7c73b42e0072f1",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "corten steel"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "anthracite": 99,
+          "white": 273,
+          "sand": 8,
+          "blue": 144,
+          "clay": 8,
+          "green": 100,
+          "corten steel": 124
+        },
+        "diagonals": {
+          "slash": 315,
+          "backslash": 19
+        },
+        "two_colour_panels": 21
+      }
+    },
+    {
+      "number": 2,
+      "collection_number": 12,
+      "title": "ACCELERANDO",
+      "description": "Black and white diagonal beats compress, accelerate and release.",
+      "png": "12_accelerando.png",
+      "data": "12_accelerando.json",
+      "png_sha256": "4cd3d39281679d57350797cce1ab4cbea9152ed642a58911e32b99cacd3cab2d",
+      "data_sha256": "7b9133cf4b7d5e1141fb6c37ecffa62382a8af6f4281cf04e956b4b2303baf85",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "anthracite"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "anthracite"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "anthracite"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "anthracite"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "anthracite": 469,
+          "white": 263,
+          "blue": 24
+        },
+        "diagonals": {
+          "slash": 334
+        },
+        "two_colour_panels": 148
+      }
+    },
+    {
+      "number": 3,
+      "collection_number": 13,
+      "title": "COLOUR ORGAN",
+      "description": "A long chromatic chord, interrupted by oblique cuts.",
+      "png": "13_colour-organ.png",
+      "data": "13_colour-organ.json",
+      "png_sha256": "722fb75e257f7f44b93a4f506390d8118946e4e10e108e6c6d2981c517db08fe",
+      "data_sha256": "6b3605b8a4485f8912259e799f4fdab74c21b8cb25eb4c69af1868634231a8d0",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "clay"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "clay": 138,
+          "polar white": 192,
+          "green": 116,
+          "blue": 114,
+          "deep blue": 120,
+          "sand": 21,
+          "white": 22,
+          "lime white": 11,
+          "corten steel": 14,
+          "anthracite": 8
+        },
+        "diagonals": {
+          "slash": 334
+        },
+        "two_colour_panels": 39
+      }
+    },
+    {
+      "number": 4,
+      "collection_number": 14,
+      "title": "SWITCHBOARD",
+      "description": "A pale signal changes lanes across a dark green ground.",
+      "png": "14_switchboard.png",
+      "data": "14_switchboard.json",
+      "png_sha256": "b6d8af0172f20afa89b9b70e32be8cd33335ce1567e7e9a1530338a01cb715f4",
+      "data_sha256": "b467415ff74fe0e4bedb780a2708032a2e019a19f9d5907d181f9ef9cbf8d95b",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "lime white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "anthracite"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "lime white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "green"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "green": 379,
+          "lime white": 184,
+          "deep blue": 149,
+          "sand": 10,
+          "anthracite": 34
+        },
+        "diagonals": {
+          "slash": 315,
+          "backslash": 19
+        },
+        "two_colour_panels": 38
+      }
+    },
+    {
+      "number": 5,
+      "collection_number": 15,
+      "title": "COPPER FOLD",
+      "description": "An abstract folded sheet: warm planes turn against one another.",
+      "png": "15_copper-fold.png",
+      "data": "15_copper-fold.json",
+      "png_sha256": "82c06ac5436b2c436305d33dfe0eb91c5cc16dfaa40234f524b994f8ded85e38",
+      "data_sha256": "0ce7393f1e4938a05fd6f8941c76fae76bfcd824427ec3a7c165d8a37744fd10",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "clay"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "clay"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "clay"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "corten steel"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "corten steel"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "clay"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "clay"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "clay"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "coral brown"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "clay": 374,
+          "coral brown": 93,
+          "corten steel": 152,
+          "white": 20,
+          "sand": 117
+        },
+        "diagonals": {
+          "slash": 334
+        },
+        "two_colour_panels": 143
+      }
+    },
+    {
+      "number": 6,
+      "collection_number": 16,
+      "title": "BLUE SILENCE",
+      "description": "An almost empty blue surface, with a handful of suspended white cuts.",
+      "png": "16_blue-silence.png",
+      "data": "16_blue-silence.json",
+      "png_sha256": "e784a1ef5394458d75966099d774787bbd98d7c92ed3ec78537a122f65740c6c",
+      "data_sha256": "020df14dbd0eeec2065328cfa98d5ff14342132f8a7224dcb433609d905acd29",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "deep blue"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "deep blue"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "blue": 640,
+          "white": 57,
+          "deep blue": 57,
+          "lime white": 2
+        },
+        "diagonals": {
+          "slash": 333,
+          "backslash": 1
+        },
+        "two_colour_panels": 17
+      }
+    },
+    {
+      "number": 7,
+      "collection_number": 17,
+      "title": "PHASE SHIFT",
+      "description": "Two displaced wave trains interfere in green, blue and pale mint.",
+      "png": "17_phase-shift.png",
+      "data": "17_phase-shift.json",
+      "png_sha256": "564ec3fc0baa54f9c30a435c51e58b14adac616854e51745ff9c4a60b7528096",
+      "data_sha256": "c5dbbc2d1f917f701755dc2721e738792ecd531a5c62293e69e8af7c95c87a40",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "lime white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "blue"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "blue"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "blue": 221,
+          "green": 223,
+          "deep blue": 155,
+          "polar white": 54,
+          "lime white": 103
+        },
+        "diagonals": {
+          "slash": 257,
+          "backslash": 77
+        },
+        "two_colour_panels": 183
+      }
+    },
+    {
+      "number": 8,
+      "collection_number": 18,
+      "title": "CONFETTI SCORE",
+      "description": "A sparse, seeded arrangement of coloured notes and rests.",
+      "png": "18_confetti-score.png",
+      "data": "18_confetti-score.json",
+      "png_sha256": "c608f195db07c292d7d35b28f35d1e99892db51f704546190225f02eba96efd5",
+      "data_sha256": "62289f77c253cf453763a7b046cb210bc94d4980138ed1fae80b77460d5b6943",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "sand"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "deep blue"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "white": 588,
+          "deep blue": 35,
+          "blue": 31,
+          "anthracite": 14,
+          "clay": 25,
+          "green": 35,
+          "sand": 28
+        },
+        "diagonals": {
+          "slash": 333,
+          "backslash": 1
+        },
+        "two_colour_panels": 116
+      }
+    },
+    {
+      "number": 9,
+      "collection_number": 19,
+      "title": "LONG DIVISION",
+      "description": "Two opposing colour territories exchange places along one long cut.",
+      "png": "19_long-division.png",
+      "data": "19_long-division.json",
+      "png_sha256": "8d92c622b7d1d700369e7d6f2fd7350200dabadf6fb77ad195fb10469732d7f3",
+      "data_sha256": "9db1d1307c8499747cc059867c463655b1136fc05d9dd91ed17e2175a7fc8e76",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "white"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "polar white"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "corten steel"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "clay"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "sand"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "deep blue"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar white"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "sand"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "polar white": 454,
+          "sand": 74,
+          "deep blue": 71,
+          "white": 16,
+          "corten steel": 60,
+          "clay": 81
+        },
+        "diagonals": {
+          "slash": 279,
+          "backslash": 55
+        },
+        "two_colour_panels": 54
+      }
+    },
+    {
+      "number": 10,
+      "collection_number": 20,
+      "title": "IMPOSSIBLE RIBBON",
+      "description": "A folded band switches direction, front, back and apparent depth.",
+      "png": "20_impossible-ribbon.png",
+      "data": "20_impossible-ribbon.json",
+      "png_sha256": "6c7423dd4e549038a66cfc28b6a368f850ee60f57cb1a3381e9e37a47d5176b1",
+      "data_sha256": "bc803378af2e32b452409be790c37bab35c4f7db1cd2b80062cdcc24a38025e2",
+      "verification": {
+        "geometry_preserved": true,
+        "physical_pieces": 422,
+        "openings_preserved": 28,
+        "corner_edges": [
+          {
+            "join": "S|E",
+            "row": 1,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "S|E",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 1,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "E|N",
+            "row": 4,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "N|W",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "N|W",
+            "row": 4,
+            "colour": "white"
+          },
+          {
+            "join": "W|S",
+            "row": 1,
+            "colour": "green"
+          },
+          {
+            "join": "W|S",
+            "row": 2,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 3,
+            "colour": "polar grey"
+          },
+          {
+            "join": "W|S",
+            "row": 4,
+            "colour": "white"
+          }
+        ],
+        "corner_pixel_checks": 80,
+        "delivered_region_pixel_checks": 784,
+        "colour_region_counts": {
+          "white": 179,
+          "polar grey": 317,
+          "anthracite": 81,
+          "green": 104,
+          "blue": 75
+        },
+        "diagonals": {
+          "slash": 334
+        },
+        "two_colour_panels": 80
+      }
+    }
+  ]
+}
