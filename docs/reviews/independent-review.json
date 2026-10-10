@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "security_concerns": [],
+  "logic_errors": [],
+  "suggestions": [],
+  "summary": "No actionable pre-publish blockers found. Output isolation, symlink resolution, Blender pre-bpy validation, base-overwrite prevention, and optimized-execution refusal are correctly wired across all portable entry points and tests. The accepted algorithm bodies remain unchanged apart from documented CLI, path, font, safety, and verification-manifest plumbing."
+}

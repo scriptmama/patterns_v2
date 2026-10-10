@@ -1,0 +1,12104 @@
+{
+  "front_samples_checked": 756,
+  "all_exact_matches": true,
+  "max_channel_delta": 0,
+  "samples": [
+    {
+      "face": "S",
+      "code": "SR4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C01",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C02",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C04",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C08",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C08",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C08",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C10",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C10",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C10",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C12",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C12",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C12",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C12",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C14",
+      "colour": "ocher",
+      "expected": [
+        142,
+        84,
+        38
+      ],
+      "actual": [
+        142,
+        84,
+        38
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C14",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C14",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C14",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C20",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C20",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C20",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C20",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C20",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C22",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C22",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C22",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C24",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C24",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C24",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C24",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C24",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C24",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C26",
+      "colour": "ocher",
+      "expected": [
+        142,
+        84,
+        38
+      ],
+      "actual": [
+        142,
+        84,
+        38
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C26",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C26",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C26",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C03",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C05",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C03",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C03",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C09",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C05",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C13",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C07",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C09",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C17",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C17",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C09",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C09",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C09",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C21",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C11",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C11",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C11",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C25",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C13",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C13",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C15",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C29",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C29",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C15",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C33",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C33",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C37",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C37",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C19",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C41",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C41",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C21",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C21",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C21",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C23",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C23",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C45",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C45",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C23",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C23",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C23",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C23",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C25",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C25",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C25",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C25",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C53",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C53",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C27",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C27",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C27",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C06",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C14",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C16",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C18",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C22",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C24",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C26",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C30",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C32",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C34",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C36",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C38",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C40",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C42",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C44",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C46",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C48",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C49",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C49",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C50",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C52",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR4C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C54",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR3C54",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR2C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "S",
+      "code": "SR1C28",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C14",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C06",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C21",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C21",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C11",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C11",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C11",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C11",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C17",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C10",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C16",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C16",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C09",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C09",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C09",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C15",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C15",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C07",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C05",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C09",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C03",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C03",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C03",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C03",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C05",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C08",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C08",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C08",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C08",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C04",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C04",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C02",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C02",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C14",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C14",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C14",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C14",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C20",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C20",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C19",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C12",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C12",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C12",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C12",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C18",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C12",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER2C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER3C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "ER4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW04",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "E",
+      "code": "EW02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C04",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C04",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C05",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C05",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C05",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C05",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C05",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C07",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C07",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C07",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C09",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C09",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C11",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C11",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C11",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C11",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C11",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C11",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C11",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C13",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C15",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C15",
+      "colour": "ocher",
+      "expected": [
+        142,
+        84,
+        38
+      ],
+      "actual": [
+        142,
+        84,
+        38
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C15",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C15",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C17",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C17",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C19",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C21",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C21",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C21",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C21",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C23",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C23",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C27",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C27",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C06",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C08",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C06",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C06",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C08",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C08",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C10",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C12",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C12",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C14",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C12",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C12",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C12",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C14",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C14",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C14",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C18",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C16",
+      "colour": "ocher",
+      "expected": [
+        142,
+        84,
+        38
+      ],
+      "actual": [
+        142,
+        84,
+        38
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C16",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C20",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C18",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C22",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C20",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C20",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C20",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C20",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C24",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C24",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C22",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C22",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C25",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C26",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C26",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C25",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C25",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C26",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C27",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C26",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C26",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C28",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C28",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C29",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C29",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C28",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C23",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C23",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C23",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C23",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C24",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C24",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C24",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C24",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C25",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C25",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C24",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C24",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR3C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR4C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR2C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "N",
+      "code": "NR1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C01",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C06",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C06",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C07",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C07",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C07",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C08",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C08",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C08",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C10",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C10",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C03",
+      "colour": "ocher",
+      "expected": [
+        142,
+        84,
+        38
+      ],
+      "actual": [
+        142,
+        84,
+        38
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C03",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C03",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C04",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C04",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C04",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C04",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C04",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C04",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C05",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C05",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C05",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C05",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C09",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C05",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C02",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C09",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C09",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C09",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C09",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C17",
+      "colour": "terracota",
+      "expected": [
+        136,
+        69,
+        43
+      ],
+      "actual": [
+        136,
+        69,
+        43
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C08",
+      "colour": "sand",
+      "expected": [
+        185,
+        119,
+        67
+      ],
+      "actual": [
+        185,
+        119,
+        67
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C33",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C31",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C19",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C20",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C34",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C34",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C14",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C14",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C13",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C14",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C22",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C12",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C12",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C12",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C13",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C17",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C30",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C30",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C17",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C16",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C16",
+      "colour": "blue",
+      "expected": [
+        0,
+        81,
+        216
+      ],
+      "actual": [
+        0,
+        81,
+        216
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C17",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C15",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C15",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C16",
+      "colour": "coral brown",
+      "expected": [
+        147,
+        112,
+        82
+      ],
+      "actual": [
+        147,
+        112,
+        82
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C26",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C18",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C11",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR1C11",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR4C11",
+      "colour": "clay",
+      "expected": [
+        160,
+        76,
+        42
+      ],
+      "actual": [
+        160,
+        76,
+        42
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C12",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR2C12",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C18",
+      "colour": "corten steel",
+      "expected": [
+        103,
+        55,
+        45
+      ],
+      "actual": [
+        103,
+        55,
+        45
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C18",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C29",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C27",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C25",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C23",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WR3C19",
+      "colour": "deep blue",
+      "expected": [
+        13,
+        50,
+        111
+      ],
+      "actual": [
+        13,
+        50,
+        111
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW01",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW02",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW03",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW04",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW05",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW06",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW07",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW08",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW09",
+      "colour": "white",
+      "expected": [
+        240,
+        241,
+        243
+      ],
+      "actual": [
+        240,
+        241,
+        243
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW10",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW11",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW21",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW20",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW19",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW18",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW17",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW16",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW15",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW14",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW13",
+      "colour": "polar grey",
+      "expected": [
+        151,
+        175,
+        185
+      ],
+      "actual": [
+        151,
+        175,
+        185
+      ],
+      "max_channel_delta": 0
+    },
+    {
+      "face": "W",
+      "code": "WW12",
+      "colour": "polar white",
+      "expected": [
+        183,
+        217,
+        229
+      ],
+      "actual": [
+        183,
+        217,
+        229
+      ],
+      "max_channel_delta": 0
+    }
+  ],
+  "scope": "Flat emission proof pass; presentation lighting naturally changes apparent colour."
+}

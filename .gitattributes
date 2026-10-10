@@ -1,0 +1,15 @@
+# Portable source files. Never normalize frozen imported inputs or snapshots.
+*.py text eol=lf
+*.md text eol=lf
+*.png -text
+*.blend -text
+*.fbx -text
+*.pdf -text
+*.xlsx -text
+*.dxf -text
+inputs/** -text
+reference/** -text
+provenance/original-scripts/** -text
+provenance/legacy-map/** -text
+provenance/nas-state-before-repo.md -text
+docs/workflows/** -text

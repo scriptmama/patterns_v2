@@ -1,0 +1,28 @@
+{
+  "blend": "/Users/openclaw/.hermes/cache/scratch/dxf-intake/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04.blend",
+  "base_sha256": "ea1bc504965f3a51930521820220892272473a4ceb73fb812e2fe2c06332a443",
+  "data_sha256": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a",
+  "piece_counts": {
+    "panel": 334,
+    "strip": 51,
+    "wedge": 37
+  },
+  "thickness_m": 0.006,
+  "object_transforms_preserved": true,
+  "bounding_boxes_preserved": true,
+  "source_context_objects_preserved": 3785,
+  "light_grey_back_and_edges": true,
+  "originals_untouched": true,
+  "proof_sample_count": 756,
+  "cladding_bounds_origin": [
+    -0.7270750403404236,
+    -0.7217458486557007,
+    5.715000152587891
+  ],
+  "face_widths_inches": {
+    "S": 1069.0,
+    "E": 624.75,
+    "N": 1069.0,
+    "W": 624.75
+  }
+}

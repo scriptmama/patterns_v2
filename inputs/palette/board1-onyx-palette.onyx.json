@@ -1,0 +1,44 @@
+{
+  "source_pdf": "T:/12-1001 SuMR/VFO Working folder/SuMR_75pc_Exterior_Color_Boards_rev1.pdf",
+  "board": "BOARD 1 - ELEVATED MODULES - BIPV SOLAR GLASS CLADDING (ONYX SOLAR)",
+  "page": 1,
+  "machine_copy": "D:/AEC-MCP/projects/FacadePatternLab/Saved/board1_onyx_palette.json",
+  "date": "2026-10-06",
+  "caveat": "Hex/RGB are approximate digital samples of the PDF, not manufacturing values.",
+  "forbidden": [
+    {"name": "Pituffik Blue", "hex": "#004F7C", "rgb": [0, 79, 124], "reason": "expressly excluded by the canonical map (0 uses). It remains the BASE exterior blue elsewhere in the colour boards, but never in the pattern."}
+  ],
+  "used_in_canonical_map": [
+    "polar grey", "white", "deep blue", "blue", "polar white", "lime white", "anthracite",
+    "black acid", "coral brown", "marble brown", "corten steel", "clay", "sand", "terracota",
+    "ocher", "green"
+  ],
+  "colors": [
+    {"name": "black clear", "hex": "#000000", "rgb": [0, 0, 0]},
+    {"name": "anthracite", "hex": "#212A2F", "rgb": [33, 42, 47]},
+    {"name": "black acid", "hex": "#383935", "rgb": [56, 57, 53]},
+    {"name": "grey", "hex": "#32353E", "rgb": [50, 53, 62]},
+    {"name": "polar grey", "hex": "#97AFB9", "rgb": [151, 175, 185]},
+    {"name": "polar white", "hex": "#B7D9E5", "rgb": [183, 217, 229]},
+    {"name": "lime white", "hex": "#C6DCD0", "rgb": [198, 220, 208]},
+    {"name": "white", "hex": "#F0F1F3", "rgb": [240, 241, 243]},
+    {"name": "blue", "hex": "#0051D8", "rgb": [0, 81, 216]},
+    {"name": "deep blue", "hex": "#0D326F", "rgb": [13, 50, 111]},
+    {"name": "green", "hex": "#008D62", "rgb": [0, 141, 98]},
+    {"name": "intense green", "hex": "#008F64", "rgb": [0, 143, 100]},
+    {"name": "coral brown", "hex": "#937052", "rgb": [147, 112, 82]},
+    {"name": "clay", "hex": "#A04C2A", "rgb": [160, 76, 42]},
+    {"name": "corten steel", "hex": "#67372D", "rgb": [103, 55, 45]},
+    {"name": "ocher", "hex": "#8E5426", "rgb": [142, 84, 38]},
+    {"name": "sand", "hex": "#B97743", "rgb": [185, 119, 67]},
+    {"name": "terracota", "hex": "#88452B", "rgb": [136, 69, 43]},
+    {"name": "marble brown", "hex": "#5B5243", "rgb": [91, 82, 67]},
+    {"name": "Pituffik Blue", "hex": "#004F7C", "rgb": [0, 79, 124], "status": "forbidden-in-pattern"}
+  ],
+  "notes": [
+    "No yellow in the palette.",
+    "sand and ocher are distinct materials and must be preserved by name.",
+    "Multi-word names must never be split: parse with NE=/SW=/NW=/SE= delimiters or JSON structure.",
+    "Onyx publishes real digital samples for these colours; other manufacturers (Metl-Span, Englert, door makers) publish names + SRI only."
+  ]
+}

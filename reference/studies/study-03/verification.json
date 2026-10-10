@@ -1,0 +1,238 @@
+{
+  "seed": 20261010,
+  "role_counts": {
+    "sky": 81,
+    "intermediate": 27,
+    "foreground": 52,
+    "warm": 38
+  },
+  "family_constraints_verified": true,
+  "top_course_pale_fraction": 0.9642857142857143,
+  "foreground_below_108in": true,
+  "changes": [
+    {
+      "code": "SR4C06",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR4C19",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR4C26",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR3C09",
+      "region": "b",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR4C12",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR3C45",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR3C25",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR4C17",
+      "region": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C05",
+      "region": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "coral brown",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR1C14",
+      "region": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "ocher",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C15",
+      "region": "b",
+      "role": "warm",
+      "from": "sand",
+      "to": "coral brown",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C23",
+      "region": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "corten steel",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR3C13",
+      "region": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C09",
+      "region": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C26",
+      "region": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "ocher",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C03",
+      "region": "b",
+      "role": "warm",
+      "from": "sand",
+      "to": "coral brown",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C11",
+      "region": "a",
+      "role": "intermediate",
+      "from": "polar grey",
+      "to": "polar white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C16",
+      "region": "b",
+      "role": "intermediate",
+      "from": "white",
+      "to": "polar white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR1C25",
+      "region": "a",
+      "role": "intermediate",
+      "from": "polar grey",
+      "to": "white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR1C20",
+      "region": "a",
+      "role": "intermediate",
+      "from": "polar grey",
+      "to": "white",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR1C12",
+      "region": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR1C21",
+      "region": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR2C18",
+      "region": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "kind": "family-constrained variation"
+    },
+    {
+      "code": "SR1C08",
+      "region": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "kind": "family-constrained variation"
+    }
+  ],
+  "source_sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+  "geometry_preserved": true,
+  "openings_preserved": 13,
+  "panel_count": 99,
+  "strip_count": 26,
+  "diagonals": {
+    "slash": 79,
+    "backslash": 20
+  },
+  "split_colour_panels": 53,
+  "solid_colour_panels": 46,
+  "colours_used": {
+    "polar white": 90,
+    "white": 24,
+    "deep blue": 48,
+    "sand": 17,
+    "polar grey": 14,
+    "clay": 18,
+    "blue": 4,
+    "ocher": 2,
+    "coral brown": 3,
+    "terracota": 3,
+    "corten steel": 1
+  },
+  "missing_colours": [],
+  "corner_status": "south only; not certified around perimeter",
+  "outputs": [
+    "study_pieces.json",
+    "roofscape_03_panelized.png",
+    "roofscape_03_colour_field.png",
+    "roofscape_03_comparison.png"
+  ]
+}

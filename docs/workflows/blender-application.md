@@ -1,0 +1,15 @@
+# Apply new pattern data to an accepted Blender scene
+
+Open the accepted scene in background mode and save a separate output, never overwrite the accepted baseline. Reuse existing cladding object names and transforms instead of re-importing/re-identifying a module. Assert expected piece IDs/counts and compare world bounding boxes before and after within float precision. Preserve source-context mesh geometry, material assignments, visibility and object transforms; keep the old skin's collection exclusion.
+
+Rebuild panel front meshes when slash/backslash assignments change. Reassigning materials alone cannot move an existing diagonal. Keep each physical rectangle as one object, two front triangle regions, a back face and perimeter edges. Preserve the configured thickness and light-grey back/edge material. For SuMR the accepted 6 mm depth is a visualization choice, not a confirmed glass/assembly specification or manufacturing approval. Use the actual inset geometry and accepted roof-wedge polygons; do not introduce aperture meshes, restore redundant wedges or recreate old coincident faces.
+
+Orient front rings outward and back rings oppositely. Mapping local (x,height) to S/E/N/W changes coordinate axes, but a counterclockwise local ring gives the respective exterior normals (-Y,+X,+Y,-X) for the SuMR world mapping. Reverse side-wall vertex ordering as necessary to make the extrusion closed/outward; do not repeat front winding on the back. Assert actual polygon normals and measured thickness. A double-sided shader can hide wrong winding in a plausible image.
+
+Set both diffuse viewport colours and Principled base colours from sRGB-to-linear converted palette samples. Give the new materials a variant namespace to avoid inheriting old materials with matching names but wrong values. Verify actual polygon material slots and node values after reopening the saved file; custom properties alone are not proof.
+
+Render context views from both relevant corners. Generate separate colour-true orthographic emission proofs with cladding isolated, then sample front polygon centroids using world_to_camera_view projections. Keep roof wedges in the checks. Presentation lighting is not an exact-colour pass. Save the deliverable before temporary proof-only hiding/material overrides, or explicitly restore them before saving, and reopen to ensure no proof state leaked into the file.
+
+Set --python-exit-code 1 for Blender script jobs, and inspect rendered PNGs rather than accepting process completion. Validate the saved artifact in a fresh Blender process against source IDs, transforms, geometry, actual polygon material slots, node colours and original context-object signatures. Record data/file hashes and transfer with external read-back verification.
+
+For SuMR, the reproducible worked scripts and evidence are on the project NAS under patterns/pattern-study-04-perimeter/blender/: apply_roofscape04.py, verify_saved_blend.py and verify_pixels.py. Those scripts have explicit local source paths; adjust them deliberately on another machine.

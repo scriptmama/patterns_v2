@@ -1,0 +1,18 @@
+{
+  "saved_blend_reopened": true,
+  "piece_counts": {
+    "panel": 334,
+    "strip": 51,
+    "wedge": 37
+  },
+  "front_regions_verified": 756,
+  "context_objects_unchanged": 3785,
+  "placement_preserved": true,
+  "bounds_preserved": true,
+  "thickness_m": 0.006,
+  "grey_back_and_edges_verified": true,
+  "source_facade_still_excluded": true,
+  "no_opening_objects_added": true,
+  "no_proof_materials_in_deliverable": true,
+  "blend_sha256": "784b6bc5548aab70b60a0314a8ac57f54459a6d28d8eb3ae6e718a97ad67d3f7"
+}

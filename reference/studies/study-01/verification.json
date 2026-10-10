@@ -1,0 +1,29 @@
+{
+  "source_sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+  "geometry_preserved": true,
+  "openings_preserved": 13,
+  "panel_count": 99,
+  "strip_count": 26,
+  "diagonals": {
+    "slash": 80,
+    "backslash": 19
+  },
+  "split_colour_panels": 41,
+  "solid_colour_panels": 58,
+  "colours_used": {
+    "polar white": 31,
+    "white": 85,
+    "deep blue": 24,
+    "blue": 26,
+    "sand": 28,
+    "clay": 30
+  },
+  "missing_colours": [],
+  "corner_status": "south only; not certified around perimeter",
+  "outputs": [
+    "study_pieces.json",
+    "roofscape_01_panelized.png",
+    "roofscape_01_colour_field.png",
+    "roofscape_01_comparison.png"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "source_sha256": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a",
+  "source_unchanged": true,
+  "piece_counts": {
+    "panel": 334,
+    "strip": 51,
+    "wedge": 37
+  },
+  "physical_total": 422,
+  "type_counts": {
+    "panel": 138,
+    "strip": 12,
+    "wedge": 36
+  },
+  "total_types": 186,
+  "face_piece_counts": {
+    "S": {
+      "panel": 99,
+      "strip": 26
+    },
+    "E": {
+      "strip": 7,
+      "panel": 59,
+      "wedge": 16
+    },
+    "N": {
+      "strip": 2,
+      "panel": 109
+    },
+    "W": {
+      "panel": 67,
+      "strip": 16,
+      "wedge": 21
+    }
+  },
+  "face_distinct_type_counts": {
+    "S": 62,
+    "E": 53,
+    "N": 70,
+    "W": 62
+  },
+  "openings_excluded": 28,
+  "no_rotation_credit": true,
+  "no_mirror_credit": true,
+  "full_polygon_type_grouping": true,
+  "catalogue_quantities_sum": 422,
+  "dxf_insert_scale": 1,
+  "dxf_units": "inches",
+  "dxf_installed_piece_inserts": 422,
+  "pdf_pages": 18,
+  "pdf_page_titles": [
+    "PACKAGE INDEX / QUANTITIES / FABRICATION BASIS",
+    "SOUTH / CODED INSTALLATION ELEVATION",
+    "EAST / CODED INSTALLATION ELEVATION",
+    "NORTH / CODED INSTALLATION ELEVATION",
+    "WEST / CODED INSTALLATION ELEVATION",
+    "TYPE CATALOGUE / P001 TO P024",
+    "TYPE CATALOGUE / P025 TO P048",
+    "TYPE CATALOGUE / P049 TO P072",
+    "TYPE CATALOGUE / P073 TO P096",
+    "TYPE CATALOGUE / P097 TO P120",
+    "TYPE CATALOGUE / P121 TO S006",
+    "TYPE CATALOGUE / S007 TO G018",
+    "TYPE CATALOGUE / G019 TO G036",
+    "FULL INSTALLATION INDEX / 1 TO 85",
+    "FULL INSTALLATION INDEX / 86 TO 170",
+    "FULL INSTALLATION INDEX / 171 TO 255",
+    "FULL INSTALLATION INDEX / 256 TO 340",
+    "FULL INSTALLATION INDEX / 341 TO 422"
+  ],
+  "all_piece_ids_in_pdf": true,
+  "xlsx_roundtrip": true,
+  "csv_roundtrip": true,
+  "corner_rows_matched": 16,
+  "status": "PRELIMINARY / NOT FOR PRODUCTION",
+  "model_thickness_note": "6 mm is a visualization assumption, not approved glass thickness."
+}

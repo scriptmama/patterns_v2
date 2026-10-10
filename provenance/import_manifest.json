@@ -1,0 +1,552 @@
+{
+  "files": [
+    {
+      "path": "reference/studies/study-01/README.md",
+      "sha256": "acc5f70f9363c388cd5a5ee4bafe5216ffd263f7fd5a494110b32711c752a1a0",
+      "bytes": 2745,
+      "origin": "NAS:patterns/pattern-study-01/README.md"
+    },
+    {
+      "path": "reference/studies/study-01/baseline_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-01/baseline_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-01/roofscape_01_colour_field.png",
+      "sha256": "e0bb4752e4729a7331187ca89ac7b6b9d1181c1ed4ba4c8b23a2b2c2f55b1455",
+      "bytes": 50770,
+      "origin": "NAS:patterns/pattern-study-01/roofscape_01_colour_field.png"
+    },
+    {
+      "path": "reference/studies/study-01/roofscape_01_comparison.png",
+      "sha256": "2fe019942352f9fa61744ce588e16e540d4852b819ac4c355a7ffd1c284de4ef",
+      "bytes": 101047,
+      "origin": "NAS:patterns/pattern-study-01/roofscape_01_comparison.png"
+    },
+    {
+      "path": "reference/studies/study-01/roofscape_01_panelized.png",
+      "sha256": "6666c6d86c41e07cb984f4a3d177ee9914ed82326e14e766179270c87c13951c",
+      "bytes": 50305,
+      "origin": "NAS:patterns/pattern-study-01/roofscape_01_panelized.png"
+    },
+    {
+      "path": "provenance/original-scripts/study-01/roofscape_study.py",
+      "sha256": "8cc79c5376897e333dd998f9b7bfecea192c801cc7dc0b55e9bfbd5be59715a0",
+      "bytes": 8514,
+      "origin": "NAS:patterns/pattern-study-01/roofscape_study.py"
+    },
+    {
+      "path": "reference/studies/study-01/study_pieces.json",
+      "sha256": "721ce0d681aed730dc43b4fda7d92b635638dbcebc2f82730fdd96e1d004e9dc",
+      "bytes": 44493,
+      "origin": "NAS:patterns/pattern-study-01/study_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-01/verification.json",
+      "sha256": "9b18a85e2ebeb185e6737b294ad4f74527afb19b9c07451b3bed5f5352131746",
+      "bytes": 679,
+      "origin": "NAS:patterns/pattern-study-01/verification.json"
+    },
+    {
+      "path": "reference/studies/study-02/README.md",
+      "sha256": "38bce24a912e6fd78b66e3657fe7f4007430d4f4c64d8cc1b3e799709209504f",
+      "bytes": 2173,
+      "origin": "NAS:patterns/pattern-study-02/README.md"
+    },
+    {
+      "path": "reference/studies/study-02/baseline_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-02/baseline_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-02/roofscape_02_colour_field.png",
+      "sha256": "ab26e6a00454089107c6729da24ed512853c432f8cba6b411073bcd7db1ad9f5",
+      "bytes": 54298,
+      "origin": "NAS:patterns/pattern-study-02/roofscape_02_colour_field.png"
+    },
+    {
+      "path": "reference/studies/study-02/roofscape_02_comparison.png",
+      "sha256": "2fba07962527638192e158fc32b896346d3222d098512d0949d920f3cba84b92",
+      "bytes": 108290,
+      "origin": "NAS:patterns/pattern-study-02/roofscape_02_comparison.png"
+    },
+    {
+      "path": "reference/studies/study-02/roofscape_02_panelized.png",
+      "sha256": "362a5ef4422a0f3c19fbf79bf67a0d54b5b78fa11cd220716e6efb831e06d825",
+      "bytes": 53832,
+      "origin": "NAS:patterns/pattern-study-02/roofscape_02_panelized.png"
+    },
+    {
+      "path": "provenance/original-scripts/study-02/roofscape_study.py",
+      "sha256": "21649757ef017b25eb99da36e38e04dd437cc3eb3fa92bc9e329d71ca07f6175",
+      "bytes": 10527,
+      "origin": "NAS:patterns/pattern-study-02/roofscape_study.py"
+    },
+    {
+      "path": "reference/studies/study-02/study_pieces.json",
+      "sha256": "21337c9d2fa3e3ce2325f1957a02b3594d6e01900500492f529f3c483f149400",
+      "bytes": 44775,
+      "origin": "NAS:patterns/pattern-study-02/study_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-02/verification.json",
+      "sha256": "7d2660180746e060ceb0822928b6bc119e5d2040161e2a23bf3c6c45e49e6285",
+      "bytes": 4242,
+      "origin": "NAS:patterns/pattern-study-02/verification.json"
+    },
+    {
+      "path": "reference/studies/study-03/README.md",
+      "sha256": "6afcfdadcc8e9ad9688249e7af6697df2b6dd6ff4a8ec7deb3ef99b0886387d2",
+      "bytes": 1756,
+      "origin": "NAS:patterns/pattern-study-03/README.md"
+    },
+    {
+      "path": "reference/studies/study-03/baseline_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-03/baseline_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-03/roofscape_03_colour_field.png",
+      "sha256": "538b6007e3c1e087fb9afd0f853d90cf7d9af1dfdb28f418cbf5afa749eb9d94",
+      "bytes": 55325,
+      "origin": "NAS:patterns/pattern-study-03/roofscape_03_colour_field.png"
+    },
+    {
+      "path": "reference/studies/study-03/roofscape_03_comparison.png",
+      "sha256": "8dd36f9c83cb67b32f7c98dc2826cdce9c6ae0f86ae6626acd98e9fe1d1f423e",
+      "bytes": 110091,
+      "origin": "NAS:patterns/pattern-study-03/roofscape_03_comparison.png"
+    },
+    {
+      "path": "reference/studies/study-03/roofscape_03_panelized.png",
+      "sha256": "9f73514ebbe0ed07450b10b115ea91f4ec8f092d9b2b00e2c4391fe96884bd50",
+      "bytes": 54665,
+      "origin": "NAS:patterns/pattern-study-03/roofscape_03_panelized.png"
+    },
+    {
+      "path": "provenance/original-scripts/study-03/roofscape_study.py",
+      "sha256": "66dd7b7601a8daa28908fc119fce3477db000104617df28361449d6aa151cbfe",
+      "bytes": 11645,
+      "origin": "NAS:patterns/pattern-study-03/roofscape_study.py"
+    },
+    {
+      "path": "reference/studies/study-03/study_pieces.json",
+      "sha256": "d3095b727e092da8a1a06bc3c65b8e253743830d157b4f1b692b07dafc53f37c",
+      "bytes": 53043,
+      "origin": "NAS:patterns/pattern-study-03/study_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-03/verification.json",
+      "sha256": "17a1b63d2ff62a148c5bdff0fa2ef182f69823dc4c220e39274404a25d666883",
+      "bytes": 5279,
+      "origin": "NAS:patterns/pattern-study-03/verification.json"
+    },
+    {
+      "path": "reference/studies/study-04/README.md",
+      "sha256": "72e1ecfd8e650b607c08dfde04e75be329df52366b6278f12edc30397bbcb61d",
+      "bytes": 2041,
+      "origin": "NAS:patterns/pattern-study-04/README.md"
+    },
+    {
+      "path": "reference/studies/study-04/baseline_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-04/baseline_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-04/roofscape_04_colour_field.png",
+      "sha256": "bd808c52dd71d093e95cbf0b3cb99ac6794a7a00809225638dd754d5c4cf13d0",
+      "bytes": 54588,
+      "origin": "NAS:patterns/pattern-study-04/roofscape_04_colour_field.png"
+    },
+    {
+      "path": "reference/studies/study-04/roofscape_04_comparison.png",
+      "sha256": "1a53e1b2832fea92b34398d6a32ed54882c7199ed5b0667f895ef29218698ad1",
+      "bytes": 108489,
+      "origin": "NAS:patterns/pattern-study-04/roofscape_04_comparison.png"
+    },
+    {
+      "path": "reference/studies/study-04/roofscape_04_panelized.png",
+      "sha256": "ec97fb9a219a7976398c00b6c47a25f61652f27f0ca2bb814dd805bb68b8d5a8",
+      "bytes": 53952,
+      "origin": "NAS:patterns/pattern-study-04/roofscape_04_panelized.png"
+    },
+    {
+      "path": "provenance/original-scripts/study-04/roofscape_study.py",
+      "sha256": "93cfc62df1665e997db92b6599c1e4cd515976c2bc3d224408321279cad7d214",
+      "bytes": 12741,
+      "origin": "NAS:patterns/pattern-study-04/roofscape_study.py"
+    },
+    {
+      "path": "reference/studies/study-04/study_pieces.json",
+      "sha256": "392bd11fa98f0ccc10cdf4fa2666a1aad5c8ddd2c5c35479e39e8e4ccb339f71",
+      "bytes": 53203,
+      "origin": "NAS:patterns/pattern-study-04/study_pieces.json"
+    },
+    {
+      "path": "reference/studies/study-04/verification.json",
+      "sha256": "4295257d2a2418d318226d4429fc0e843629d71df50a16b5a2c9b18d21717d61",
+      "bytes": 6054,
+      "origin": "NAS:patterns/pattern-study-04/verification.json"
+    },
+    {
+      "path": "reference/module1/MODULE1_unfolded.svg",
+      "sha256": "29f060e06315c6bc1db470c01c741a42949f767e54b0412a112cadc5a21473fb",
+      "bytes": 147240,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/MODULE1_unfolded.svg"
+    },
+    {
+      "path": "reference/module1/MODULE1_unfolded_colour_field.png",
+      "sha256": "85a464df0389e04be3731c9654c5f69b32d3b73876d54f57aa5b132862dca2e3",
+      "bytes": 108459,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/MODULE1_unfolded_colour_field.png"
+    },
+    {
+      "path": "reference/module1/MODULE1_unfolded_comparison.png",
+      "sha256": "79abde5a74175c832e896682ce6e6f0085a30ac31d9f8e03c89b40a9a9804fea",
+      "bytes": 220133,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/MODULE1_unfolded_comparison.png"
+    },
+    {
+      "path": "reference/module1/MODULE1_unfolded_panelized.png",
+      "sha256": "151d6b3fedcf75cf52028e179fb044d6f0acf2e9c3b7e2b56904e990d1236d1b",
+      "bytes": 109612,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/MODULE1_unfolded_panelized.png"
+    },
+    {
+      "path": "reference/module1/README.md",
+      "sha256": "103dac9f10f26ab2f887a7445017d63bd585297230a695142a09b1cfa96e94cf",
+      "bytes": 4186,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/README.md"
+    },
+    {
+      "path": "reference/module1/accepted_model_pieces.json",
+      "sha256": "370ee360754efb2b0bfc720c77806526382adfc7a6dd8ee4c49a33681b5e2061",
+      "bytes": 124435,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/accepted_model_pieces.json"
+    },
+    {
+      "path": "reference/module1/accepted_raw_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/accepted_raw_pieces.json"
+    },
+    {
+      "path": "reference/module1/perimeter_pieces.json",
+      "sha256": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a",
+      "bytes": 183735,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/perimeter_pieces.json"
+    },
+    {
+      "path": "reference/module1/south_study04.json",
+      "sha256": "392bd11fa98f0ccc10cdf4fa2666a1aad5c8ddd2c5c35479e39e8e4ccb339f71",
+      "bytes": 53203,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/south_study04.json"
+    },
+    {
+      "path": "provenance/original-scripts/perimeter/unfold_module1.py",
+      "sha256": "4007c804e01854bd6a8c8ddf1fb154c80ab6498d7aa36fc423ac8c1beb6c0698",
+      "bytes": 19629,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/unfold_module1.py"
+    },
+    {
+      "path": "reference/module1/verification.json",
+      "sha256": "b8fc514a7d37bac889ab125c7aafb3fc6556e2f0edd0dea2e37807d95c679f83",
+      "bytes": 37059,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/verification.json"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04.blend",
+      "sha256": "784b6bc5548aab70b60a0314a8ac57f54459a6d28d8eb3ae6e718a97ad67d3f7",
+      "bytes": 5823435,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04.blend"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04_NE.png",
+      "sha256": "90555da7296501f12f2ecc02ade6d9fbeadc8dcec1f446bc9520f002968c6753",
+      "bytes": 1884914,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04_NE.png"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04_PROOF_E.png",
+      "sha256": "f1ffe5e3014db4154a96cc875957225802c4d55bbbb66333b08ede751112be18",
+      "bytes": 211608,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04_PROOF_E.png"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04_PROOF_N.png",
+      "sha256": "a28c2eb31621fc7ba4e5a457a0471d77df0ddc34c41ce57fc915e61e1c6daacb",
+      "bytes": 165438,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04_PROOF_N.png"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04_PROOF_S.png",
+      "sha256": "15b6054be2304795f5aefd48fe744220321953aa47e311b4f89e177f6961274e",
+      "bytes": 166056,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04_PROOF_S.png"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04_PROOF_W.png",
+      "sha256": "6d425b024f48137df298f9fda91066f9b18ac26326a934d0d41e4eca84553f9b",
+      "bytes": 226022,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04_PROOF_W.png"
+    },
+    {
+      "path": "reference/module1/blender/MODULE1_ROOFSCAPE_04_SW.png",
+      "sha256": "5bdf9539c6f5a52ba265ff07a308d3284c3f412a06e3b602f825b89a8be72587",
+      "bytes": 1994743,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/MODULE1_ROOFSCAPE_04_SW.png"
+    },
+    {
+      "path": "reference/module1/blender/README.md",
+      "sha256": "cc02cec52a0c05a8b2397b2615adc560eef33cddebdcf428a69019ce6f94d0c5",
+      "bytes": 3322,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/README.md"
+    },
+    {
+      "path": "reference/module1/blender/application_verification.json",
+      "sha256": "9a756e3c25a1e769984281ca3d4a3cf52f36c3f56861eca684454a7fd7b8cce3",
+      "bytes": 818,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/application_verification.json"
+    },
+    {
+      "path": "provenance/original-scripts/blender/apply_roofscape04.py",
+      "sha256": "5e908f0c56114cfa8e7787c9fc6e445aa46b95c5d6dc506c17929f533d407f77",
+      "bytes": 11063,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/apply_roofscape04.py"
+    },
+    {
+      "path": "reference/module1/blender/pixel_colour_verification.json",
+      "sha256": "734b4210ee3420fe697ec8bec07cb50ff4cfe9e2246b26bb6fe4c087802d343a",
+      "bytes": 184770,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/pixel_colour_verification.json"
+    },
+    {
+      "path": "reference/module1/blender/proof_projections.json",
+      "sha256": "3ad0362b782766132fd20a92754d5f731ed654169020d6ebc12d5d30d360ea70",
+      "bytes": 212353,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/proof_projections.json"
+    },
+    {
+      "path": "reference/module1/blender/saved_blend_verification.json",
+      "sha256": "a5c92f7929579df7eea921cbe3ea5a98b17dfa28837f519ce82b7a1bf0dffe5b",
+      "bytes": 510,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/saved_blend_verification.json"
+    },
+    {
+      "path": "provenance/original-scripts/blender/verify_pixels.py",
+      "sha256": "9ba64da63b73f7e11fab0087a704e9b8eb0afc47aa7f7c2b9257526281c979f7",
+      "bytes": 1300,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/verify_pixels.py"
+    },
+    {
+      "path": "provenance/original-scripts/blender/verify_saved_blend.py",
+      "sha256": "756034e3384ee50f8305b70e8881f827531ca3604451f165513bda9764cc1f57",
+      "bytes": 4611,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/blender/verify_saved_blend.py"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_cut_vertices.csv",
+      "sha256": "2d7dc8ce22bd23ab493e1e5d0df9d16ca2ae445706817d43fd79bf69c19b11fd",
+      "bytes": 24801,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_cut_vertices.csv"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_fabrication_layout.dxf",
+      "sha256": "ba3d0d859139648b12214a211fe2ba91841915c6dbf871f8baa5d6067f6a8a99",
+      "bytes": 803364,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_fabrication_layout.dxf"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_fabrication_layout.pdf",
+      "sha256": "0827b07c3d824a115e8f7104666e37d5c3c4881fc5e54a7d4002668a1a38da62",
+      "bytes": 178598,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_fabrication_layout.pdf"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_fabrication_schedule.xlsx",
+      "sha256": "6cc486c5edefa8c3cc28c69693bcccf4c62fe3baefa71b9ebffb88a01b9dc44e",
+      "bytes": 87099,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_fabrication_schedule.xlsx"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_opening_references.csv",
+      "sha256": "6efab5d42e306bbc4d531ec382c80d2bcaa7c9575c6fab4a0b99d1ad4c295dec",
+      "bytes": 2394,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_opening_references.csv"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_piece_schedule.csv",
+      "sha256": "4403caadcd532ceefbfff886642df8ead6d770d5403a8c161a29ad5417b5b530",
+      "bytes": 97308,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_piece_schedule.csv"
+    },
+    {
+      "path": "reference/module1/fabrication/MODULE1_type_schedule.csv",
+      "sha256": "62541177e6202905616c99ac5b97779b7a7ab9e353296010025cdb12af333860",
+      "bytes": 31149,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/MODULE1_type_schedule.csv"
+    },
+    {
+      "path": "reference/module1/fabrication/README.md",
+      "sha256": "495c15aec65de33a6e87bab2d8d8244b88c40e4145e61e9e9094eac675a44eee",
+      "bytes": 5660,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/README.md"
+    },
+    {
+      "path": "provenance/original-scripts/fabrication/build_fabrication.py",
+      "sha256": "d49daa40f50cb91e3b1346f3e33026d75bd44bfb1091ba1e269a659ef90e68c6",
+      "bytes": 36044,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/build_fabrication.py"
+    },
+    {
+      "path": "reference/module1/fabrication/fabrication_data.json",
+      "sha256": "4381d81a9b2d3dcce24338ac1487eef69796428e4a0fc6c20d30011d364337b5",
+      "bytes": 444615,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/fabrication_data.json"
+    },
+    {
+      "path": "reference/module1/fabrication/verification.json",
+      "sha256": "275b9af92e757e534d7e8e27cac2f511be0056517c82c34d70b5a89cb614cb1b",
+      "bytes": 1977,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/fabrication/verification.json"
+    },
+    {
+      "path": "inputs/geometry/accepted_model_pieces.json",
+      "sha256": "370ee360754efb2b0bfc720c77806526382adfc7a6dd8ee4c49a33681b5e2061",
+      "bytes": 124435,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/accepted_model_pieces.json"
+    },
+    {
+      "path": "inputs/geometry/accepted_raw_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-04-perimeter/accepted_raw_pieces.json"
+    },
+    {
+      "path": "inputs/geometry/study_baseline_pieces.json",
+      "sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+      "bytes": 132635,
+      "origin": "NAS:patterns/pattern-study-04/baseline_pieces.json"
+    },
+    {
+      "path": "inputs/cad/MODULE_01-ELEVATION_EAST.dxf",
+      "sha256": "96e9b8965140a0ad131667f1f2c052aa545be9924c12d696dfc21c4a88dcd8c3",
+      "bytes": 158249,
+      "origin": "verified-workspace:dxf-intake/perim/MODULE_01-ELEVATION_EAST.dxf"
+    },
+    {
+      "path": "inputs/cad/MODULE_01-ELEVATION_NORTH.dxf",
+      "sha256": "aa8259e9312197761235016a93e5d8054d8c74302c69d32b347936ee38210996",
+      "bytes": 167150,
+      "origin": "verified-workspace:dxf-intake/perim/MODULE_01-ELEVATION_NORTH.dxf"
+    },
+    {
+      "path": "inputs/cad/MODULE_01-ELEVATION_SOUTH.dxf",
+      "sha256": "957a5c2bbd78441dded1cccb662bbc8e1afe355f58e35a6a8be1866b4fecb804",
+      "bytes": 173405,
+      "origin": "verified-workspace:dxf-intake/perim/MODULE_01-ELEVATION_SOUTH.dxf"
+    },
+    {
+      "path": "inputs/cad/MODULE_01-ELEVATION_WEST.dxf",
+      "sha256": "46ab91f7aea4abd03d09e480bf1e254e4dc18fa3125f1ce890ee72473d4c33bc",
+      "bytes": 169064,
+      "origin": "verified-workspace:dxf-intake/perim/MODULE_01-ELEVATION_WEST.dxf"
+    },
+    {
+      "path": "inputs/blender/MODULE1_corrected.blend",
+      "sha256": "ea1bc504965f3a51930521820220892272473a4ceb73fb812e2fe2c06332a443",
+      "bytes": 5785421,
+      "origin": "verified-workspace:fbx/MODULE1_corrected.blend"
+    },
+    {
+      "path": "inputs/context/source_revit.fbx",
+      "sha256": "a5275bf2d5c3d1530e7ddff7538600fcc3be97327e7b8f372b60865552c080f9",
+      "bytes": 15218944,
+      "origin": "NAS:patterns/_NSFSuMR_A-EXTERIOR_V24-3DView-3D.fbx"
+    },
+    {
+      "path": "provenance/original-scripts/geometry/module_plan.py",
+      "sha256": "f42f39edcbb3ee9c9ad11a7ee44102c6ea1169259b5337e609b0cebd759badc2",
+      "bytes": 16357,
+      "origin": "verified-workspace:dxf-intake/module_plan.py"
+    },
+    {
+      "path": "provenance/original-scripts/geometry/make_model.py",
+      "sha256": "c80d9dc1478d72c8567b7a9481537f89c864cbf5ed1a6707dca02d0d01a5668f",
+      "bytes": 11765,
+      "origin": "verified-workspace:dxf-intake/make_model.py"
+    },
+    {
+      "path": "provenance/original-scripts/geometry/build_cladding_v2.py",
+      "sha256": "596ebcb71e450a1c5b9bce70d1445f70611e18aca47c1c4feba51ec83ec7e798",
+      "bytes": 7928,
+      "origin": "verified-workspace:dxf-intake/build_cladding_v2.py"
+    },
+    {
+      "path": "inputs/palette/board1-onyx-palette.onyx.json",
+      "sha256": "7092ef5a2379bc276290d5bbef37a91fbd9fb4a0c2bcfeb565f18c22939fe5e8",
+      "bytes": 2638,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/board1-onyx-palette.onyx.json"
+    },
+    {
+      "path": "inputs/palette/board1-onyx-palette.json",
+      "sha256": "7092ef5a2379bc276290d5bbef37a91fbd9fb4a0c2bcfeb565f18c22939fe5e8",
+      "bytes": 2638,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/board1-onyx-palette.json"
+    },
+    {
+      "path": "provenance/legacy-map/canonical-pattern-map-v2.onyx.json",
+      "sha256": "1a05ce7198b43385be2c691631d62c7906ff7a4b3e8a584bab29c86eaf71b133",
+      "bytes": 4066,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/canonical-pattern-map-v2.onyx.json"
+    },
+    {
+      "path": "provenance/legacy-map/canonical-pattern-map-v2.json",
+      "sha256": "1a05ce7198b43385be2c691631d62c7906ff7a4b3e8a584bab29c86eaf71b133",
+      "bytes": 4066,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/canonical-pattern-map-v2.json"
+    },
+    {
+      "path": "docs/workflows/pattern-authoring-qc.md",
+      "sha256": "3cd22dd1a9b7b6125e30935da52506f7e17380d0827ac3e592289b6a37868b9b",
+      "bytes": 10096,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/pattern-authoring-qc.md"
+    },
+    {
+      "path": "docs/workflows/fabrication-layout.md",
+      "sha256": "d00a719fd2c3e379da84a2e96c75785b4fee3565683fe85c7553a6a35038d130",
+      "bytes": 4579,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/fabrication-layout.md"
+    },
+    {
+      "path": "docs/workflows/cad-intake-contract.md",
+      "sha256": "9c1c4d06e6650c0d90d421f2586fb99b8ec181fe3300f0ce75c01febcdcf07fa",
+      "bytes": 6277,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/cad-intake-contract.md"
+    },
+    {
+      "path": "docs/workflows/parametric-pattern-review.md",
+      "sha256": "d724b5046fb4a5fb103eb76403ad465d4077524599d79107a13ce7e578314dcb",
+      "bytes": 6563,
+      "origin": "Hermes-skill/devops/sumr-facade-pattern/references/parametric-pattern-review.md"
+    },
+    {
+      "path": "docs/workflows/blender-application.md",
+      "sha256": "c0a7ebfa98643f9bae5a9bad311f5426a465193c8cbf003bc7d7f0ce31601e22",
+      "bytes": 3063,
+      "origin": "Hermes-skill/creative/blender-headless-render/references/apply-pattern-to-accepted-scene.md"
+    },
+    {
+      "path": "provenance/nas-state-before-repo.md",
+      "sha256": "723ee269f3b89f7b4ffc0758e9bd6b109c17065a1ed9719b770f3ee23af19b8b",
+      "bytes": 7142,
+      "origin": "NAS:patterns/ROOFSCAPE04_CURRENT_STATE.md"
+    }
+  ],
+  "file_count": 91,
+  "rule": "Explicit allowlist import; credential folder, unrelated project material and failed model prototypes excluded."
+}

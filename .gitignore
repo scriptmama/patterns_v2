@@ -1,0 +1,18 @@
+# Reproductions and local environments, never authoritative snapshots.
+/build/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.blend1
+*.blend2
+# Credentials and private local auth.
+.env
+.env.*
+*pat.txt
+*token*.txt
+*credentials*
+/github/

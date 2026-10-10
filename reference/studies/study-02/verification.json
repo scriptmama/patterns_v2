@@ -1,0 +1,220 @@
+{
+  "seed": 20261010,
+  "changes": [
+    {
+      "code": "SR3C13",
+      "region": "a",
+      "from": "white",
+      "to": "polar white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR3C29",
+      "region": "b",
+      "from": "polar white",
+      "to": "polar grey",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C13",
+      "region": "b",
+      "from": "clay",
+      "to": "corten steel",
+      "kind": "shade"
+    },
+    {
+      "code": "SR3C41",
+      "region": "a",
+      "from": "white",
+      "to": "lime white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR4C08",
+      "region": "b",
+      "from": "white",
+      "to": "lime white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C18",
+      "region": "b",
+      "from": "deep blue",
+      "to": "blue",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C03",
+      "region": "b",
+      "from": "deep blue",
+      "to": "blue",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C22",
+      "region": "a",
+      "from": "sand",
+      "to": "ocher",
+      "kind": "shade"
+    },
+    {
+      "code": "SR2C17",
+      "region": "b",
+      "from": "white",
+      "to": "lime white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR4C05",
+      "region": "a",
+      "from": "white",
+      "to": "polar white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C10",
+      "region": "a",
+      "from": "sand",
+      "to": "coral brown",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C08",
+      "region": "b",
+      "from": "white",
+      "to": "lime white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR4C09",
+      "region": "a",
+      "from": "white",
+      "to": "polar white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR4C11",
+      "region": "b",
+      "from": "white",
+      "to": "polar white",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C16",
+      "region": "b",
+      "from": "clay",
+      "to": "terracota",
+      "kind": "shade"
+    },
+    {
+      "code": "SR1C04",
+      "region": "a",
+      "from": "blue",
+      "to": "deep blue",
+      "kind": "shade"
+    },
+    {
+      "code": "SR2C21",
+      "region": "a",
+      "from": "white",
+      "to": "sand",
+      "kind": "panel accent"
+    },
+    {
+      "code": "SR2C21",
+      "region": "b",
+      "from": "white",
+      "to": "sand",
+      "kind": "panel accent"
+    },
+    {
+      "code": "SR1C09",
+      "region": "a",
+      "from": "white",
+      "to": "clay",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR1C24",
+      "region": "b",
+      "from": "sand",
+      "to": "polar white",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR2C08",
+      "region": "b",
+      "from": "white",
+      "to": "blue",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR1C26",
+      "region": "a",
+      "from": "sand",
+      "to": "polar white",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR1C06",
+      "region": "a",
+      "from": "white",
+      "to": "sand",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR4C04",
+      "region": "b",
+      "from": "blue",
+      "to": "polar white",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR4C03",
+      "region": "a",
+      "from": "polar white",
+      "to": "sand",
+      "kind": "stray triangle"
+    },
+    {
+      "code": "SR1C15",
+      "region": "b",
+      "from": "clay",
+      "to": "white",
+      "kind": "stray triangle"
+    }
+  ],
+  "source_sha256": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+  "geometry_preserved": true,
+  "openings_preserved": 13,
+  "panel_count": 99,
+  "strip_count": 26,
+  "diagonals": {
+    "slash": 82,
+    "backslash": 17
+  },
+  "split_colour_panels": 49,
+  "solid_colour_panels": 50,
+  "colours_used": {
+    "polar white": 45,
+    "white": 78,
+    "deep blue": 17,
+    "blue": 21,
+    "sand": 36,
+    "lime white": 5,
+    "coral brown": 1,
+    "clay": 16,
+    "terracota": 1,
+    "ocher": 1,
+    "corten steel": 1,
+    "polar grey": 2
+  },
+  "missing_colours": [],
+  "corner_status": "south only; not certified around perimeter",
+  "outputs": [
+    "study_pieces.json",
+    "roofscape_02_panelized.png",
+    "roofscape_02_colour_field.png",
+    "roofscape_02_comparison.png"
+  ]
+}
