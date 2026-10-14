@@ -1,0 +1,69 @@
+{
+  "status": "GEOMETRY PREVIEW ONLY",
+  "images": [
+    {
+      "module": 1,
+      "png": "outputs/MODULE_01_unfolded_geometry.png",
+      "sha256": "0dbc8a48fd1106444f99043f65d17ad4635b429d47bc4203376cd2d860210ed4",
+      "width_in": 3387.5,
+      "faces_in": {
+        "SOUTH": 1069.0,
+        "EAST": 624.75,
+        "NORTH": 1069.0,
+        "WEST": 624.75
+      },
+      "pixels": [
+        5411,
+        528
+      ]
+    },
+    {
+      "module": 2,
+      "png": "outputs/MODULE_02_unfolded_geometry.png",
+      "sha256": "c3fdff97d4a4a5bdbab3686b065401317106dd91b592af1af9fb3658a200a915",
+      "width_in": 3637.5,
+      "faces_in": {
+        "SOUTH": 1194.0,
+        "EAST": 624.75,
+        "NORTH": 1194.0,
+        "WEST": 624.75
+      },
+      "pixels": [
+        5799,
+        528
+      ]
+    },
+    {
+      "module": 3,
+      "png": "outputs/MODULE_03_unfolded_geometry.png",
+      "sha256": "579ec41b808a667c418e78392b5226d2f9d2e4a762a9e9c33d78afbab9428986",
+      "width_in": 3379.5,
+      "faces_in": {
+        "SOUTH": 1065.0,
+        "EAST": 624.75,
+        "NORTH": 1065.0,
+        "WEST": 624.75
+      },
+      "pixels": [
+        5399,
+        528
+      ]
+    },
+    {
+      "module": 4,
+      "png": "outputs/MODULE_04_unfolded_geometry.png",
+      "sha256": "5ca5c1569c94497ef04612cf3d71eecd4650c19d7a7c51e583d3e9fb2a100929",
+      "width_in": 4159.5,
+      "faces_in": {
+        "SOUTH": 1455.0,
+        "EAST": 624.75,
+        "NORTH": 1455.0,
+        "WEST": 624.75
+      },
+      "pixels": [
+        6608,
+        528
+      ]
+    }
+  ]
+}

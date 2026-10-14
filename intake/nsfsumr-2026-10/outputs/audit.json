@@ -1,0 +1,1476 @@
+{
+  "source_dir": "intake/nsfsumr-2026-10/selected",
+  "source_read_only": true,
+  "inches_assumed_despite_insunits_4": true,
+  "faces": [
+    {
+      "path": "MODULE 01/MODULE_01-ELEVATION_EAST rev.dxf",
+      "sha256": "9e0b44e0246aaf100b865198b2600719b93ee9440d1699f52dcf2f622be81e4c",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "0": 1,
+        "DUMMY": 24,
+        "OPENING": 4,
+        "PANEL": 59
+      },
+      "entities": 88,
+      "boundary": {
+        "layer": "0",
+        "bounds": [
+          -0.0,
+          0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 87,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [
+        {
+          "layer": "DUMMY",
+          "bounds": [
+            -0.0,
+            216.0,
+            624.75,
+            231.619
+          ],
+          "vertices": 3,
+          "area": 4878.90703
+        }
+      ],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [
+        {
+          "a": {
+            "layer": "OPENING",
+            "bounds": [
+              549.313,
+              72.0,
+              591.437,
+              162.0
+            ],
+            "vertices": 4,
+            "area": 3791.24999
+          },
+          "b": {
+            "layer": "PANEL",
+            "bounds": [
+              591.375,
+              54.0,
+              624.75,
+              108.0
+            ],
+            "vertices": 4,
+            "area": 1802.25
+          },
+          "overlap_in2": 2.25
+        },
+        {
+          "a": {
+            "layer": "OPENING",
+            "bounds": [
+              549.313,
+              72.0,
+              591.437,
+              162.0
+            ],
+            "vertices": 4,
+            "area": 3791.24999
+          },
+          "b": {
+            "layer": "PANEL",
+            "bounds": [
+              591.375,
+              108.0,
+              624.75,
+              162.0
+            ],
+            "vertices": 4,
+            "area": 1802.25
+          },
+          "overlap_in2": 3.375
+        },
+        {
+          "a": {
+            "layer": "OPENING",
+            "bounds": [
+              549.313,
+              72.0,
+              591.437,
+              162.0
+            ],
+            "vertices": 4,
+            "area": 3791.24999
+          },
+          "b": {
+            "layer": "PANEL",
+            "bounds": [
+              519.375,
+              54.0,
+              549.375,
+              108.0
+            ],
+            "vertices": 4,
+            "area": 1620.0
+          },
+          "overlap_in2": 2.25
+        },
+        {
+          "a": {
+            "layer": "OPENING",
+            "bounds": [
+              549.313,
+              72.0,
+              591.437,
+              162.0
+            ],
+            "vertices": 4,
+            "area": 3791.24999
+          },
+          "b": {
+            "layer": "PANEL",
+            "bounds": [
+              519.375,
+              108.0,
+              549.375,
+              162.0
+            ],
+            "vertices": 4,
+            "area": 1620.0
+          },
+          "overlap_in2": 3.375
+        }
+      ],
+      "opening_covered_count": 4,
+      "pieces_overlap": [
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              591.375,
+              216.0,
+              624.75,
+              217.669
+            ],
+            "vertices": 3,
+            "area": 27.84727
+          },
+          "overlap_in2": 27.847
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              549.375,
+              216.0,
+              591.375,
+              219.769
+            ],
+            "vertices": 4,
+            "area": 114.1875
+          },
+          "overlap_in2": 114.188
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              519.375,
+              216.0,
+              549.375,
+              221.269
+            ],
+            "vertices": 4,
+            "area": 135.5625
+          },
+          "overlap_in2": 135.563
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              489.375,
+              216.0,
+              519.375,
+              222.769
+            ],
+            "vertices": 4,
+            "area": 180.5625
+          },
+          "overlap_in2": 180.563
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              459.375,
+              216.0,
+              489.375,
+              224.269
+            ],
+            "vertices": 4,
+            "area": 225.5625
+          },
+          "overlap_in2": 225.563
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              417.375,
+              216.0,
+              459.375,
+              226.369
+            ],
+            "vertices": 4,
+            "area": 391.3875
+          },
+          "overlap_in2": 391.388
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              375.375,
+              216.0,
+              417.375,
+              228.469
+            ],
+            "vertices": 4,
+            "area": 479.5875
+          },
+          "overlap_in2": 479.588
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              333.375,
+              216.0,
+              375.375,
+              230.569
+            ],
+            "vertices": 4,
+            "area": 567.7875
+          },
+          "overlap_in2": 567.788
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              291.375,
+              216.0,
+              333.375,
+              231.619
+            ],
+            "vertices": 5,
+            "area": 633.9375
+          },
+          "overlap_in2": 633.938
+        },
+        {
+          "a": {
+            "layer": "DUMMY",
+            "bounds": [
+              -0.0,
+              216.0,
+              624.75,
+              231.619
+            ],
+            "vertices": 3,
+            "area": 4878.90703
+          },
+          "b": {
+            "layer": "DUMMY",
+            "bounds": [
+              249.375,
+              216.0,
+              291.375,
+              230.569
+            ],
+            "vertices": 4,
+            "area": 567.7875
+          },
+          "overlap_in2": 567.788
+        }
+      ],
+      "pieces_overlap_count": 16,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [
+        "open_polylines_1",
+        "opening_covered_4",
+        "pieces_overlap_16"
+      ],
+      "old": {
+        "path": "inputs/cad/MODULE_01-ELEVATION_EAST.dxf",
+        "sha256": "96e9b8965140a0ad131667f1f2c052aa545be9924c12d696dfc21c4a88dcd8c3",
+        "same_bytes": false,
+        "same_layered_geometry_rounded_0_001in": false,
+        "added_count": 2,
+        "removed_count": 4,
+        "added_sample": [
+          {
+            "class": "DUMMY",
+            "pts": [
+              [
+                549.375,
+                54.0
+              ],
+              [
+                549.375,
+                72.0
+              ],
+              [
+                591.375,
+                72.0
+              ],
+              [
+                591.375,
+                54.0
+              ]
+            ]
+          },
+          {
+            "class": "OPENING",
+            "pts": [
+              [
+                549.313,
+                72.0
+              ],
+              [
+                549.313,
+                162.0
+              ],
+              [
+                591.437,
+                162.0
+              ],
+              [
+                591.437,
+                72.0
+              ]
+            ]
+          }
+        ],
+        "removed_sample": [
+          {
+            "class": "0",
+            "pts": [
+              [
+                549.375,
+                75.0
+              ],
+              [
+                549.375,
+                162.0
+              ],
+              [
+                591.375,
+                162.0
+              ],
+              [
+                591.375,
+                75.0
+              ]
+            ]
+          },
+          {
+            "class": "0",
+            "pts": [
+              [
+                591.375,
+                0.0
+              ],
+              [
+                591.375,
+                54.0
+              ],
+              [
+                624.75,
+                54.0
+              ],
+              [
+                624.75,
+                0.0
+              ]
+            ]
+          },
+          {
+            "class": "DUMMY",
+            "pts": [
+              [
+                549.375,
+                54.0
+              ],
+              [
+                549.375,
+                75.0
+              ],
+              [
+                591.375,
+                75.0
+              ],
+              [
+                591.375,
+                54.0
+              ]
+            ]
+          }
+        ]
+      },
+      "module": 1,
+      "face": "EAST",
+      "accepted_unchanged_panel_front_check": {
+        "checked_neighbour_panels": 4,
+        "front_overlap_in2": 0.0,
+        "left_clearance_in": 0.1875,
+        "right_clearance_in": 0.1875,
+        "caveat": "Checks old unchanged four panel front rectangles only; revised sill strip and full model are not regenerated."
+      }
+    },
+    {
+      "path": "MODULE 01/MODULE_01-ELEVATION_NORTH rev.dxf",
+      "sha256": "d5f2fab403d117c1cffae14988c42e5d6989769b5e0805b053e701ae3aa41bcc",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 2,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 2,
+        "PANEL": 109
+      },
+      "entities": 114,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          0.0,
+          -0.0,
+          1069.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 230904.0
+      },
+      "band_width_in": 1069.0,
+      "band_height_in": 216,
+      "active_count": 113,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "old": {
+        "path": "inputs/cad/MODULE_01-ELEVATION_NORTH.dxf",
+        "sha256": "aa8259e9312197761235016a93e5d8054d8c74302c69d32b347936ee38210996",
+        "same_bytes": false,
+        "same_layered_geometry_rounded_0_001in": false,
+        "added_count": 3,
+        "removed_count": 3,
+        "added_sample": [
+          {
+            "class": "OPENING",
+            "pts": [
+              [
+                830.25,
+                72.0
+              ],
+              [
+                830.25,
+                162.0
+              ],
+              [
+                938.0,
+                162.0
+              ],
+              [
+                938.0,
+                72.0
+              ]
+            ]
+          },
+          {
+            "class": "PANEL",
+            "pts": [
+              [
+                830.25,
+                54.0
+              ],
+              [
+                830.25,
+                72.0
+              ],
+              [
+                884.125,
+                72.0
+              ],
+              [
+                884.125,
+                54.0
+              ]
+            ]
+          },
+          {
+            "class": "PANEL",
+            "pts": [
+              [
+                884.125,
+                54.0
+              ],
+              [
+                884.125,
+                72.0
+              ],
+              [
+                938.0,
+                72.0
+              ],
+              [
+                938.0,
+                54.0
+              ]
+            ]
+          }
+        ],
+        "removed_sample": [
+          {
+            "class": "OPENING",
+            "pts": [
+              [
+                830.25,
+                80.45
+              ],
+              [
+                830.25,
+                162.0
+              ],
+              [
+                938.0,
+                162.0
+              ],
+              [
+                938.0,
+                80.45
+              ]
+            ]
+          },
+          {
+            "class": "PANEL",
+            "pts": [
+              [
+                830.25,
+                54.0
+              ],
+              [
+                830.25,
+                80.45
+              ],
+              [
+                884.125,
+                80.45
+              ],
+              [
+                884.125,
+                54.0
+              ]
+            ]
+          },
+          {
+            "class": "PANEL",
+            "pts": [
+              [
+                884.125,
+                54.0
+              ],
+              [
+                884.125,
+                80.45
+              ],
+              [
+                938.0,
+                80.45
+              ],
+              [
+                938.0,
+                54.0
+              ]
+            ]
+          }
+        ]
+      },
+      "module": 1,
+      "face": "NORTH"
+    },
+    {
+      "path": "MODULE 01/MODULE_01-ELEVATION_SOUTH.dxf",
+      "sha256": "279ba56a054cd4a1c7f711d1b5ad06ba908076628b6d7e0882f4dd22332d6a52",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 26,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 13,
+        "PANEL": 99
+      },
+      "entities": 139,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          0.0,
+          0.0,
+          1069.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 230904.0
+      },
+      "band_width_in": 1069.0,
+      "band_height_in": 216,
+      "active_count": 138,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "old": {
+        "path": "inputs/cad/MODULE_01-ELEVATION_SOUTH.dxf",
+        "sha256": "957a5c2bbd78441dded1cccb662bbc8e1afe355f58e35a6a8be1866b4fecb804",
+        "same_bytes": false,
+        "same_layered_geometry_rounded_0_001in": true,
+        "added_count": 0,
+        "removed_count": 0,
+        "added_sample": [],
+        "removed_sample": []
+      },
+      "module": 1,
+      "face": "SOUTH"
+    },
+    {
+      "path": "MODULE 01/MODULE_01-ELEVATION_WEST.dxf",
+      "sha256": "522b8d32c5a86fa0507b16a3d57cedcdce53155811320dd8e92926a6747db2db",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "0": 1,
+        "DUMMY": 37,
+        "OPENING": 9,
+        "PANEL": 67
+      },
+      "entities": 114,
+      "boundary": {
+        "layer": "0",
+        "bounds": [
+          -0.0,
+          -0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 113,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "old": {
+        "path": "inputs/cad/MODULE_01-ELEVATION_WEST.dxf",
+        "sha256": "46ab91f7aea4abd03d09e480bf1e254e4dc18fa3125f1ce890ee72473d4c33bc",
+        "same_bytes": false,
+        "same_layered_geometry_rounded_0_001in": false,
+        "added_count": 2,
+        "removed_count": 2,
+        "added_sample": [
+          {
+            "class": "PANEL",
+            "pts": [
+              [
+                291.375,
+                54.0
+              ],
+              [
+                291.375,
+                72.0
+              ],
+              [
+                333.375,
+                72.0
+              ],
+              [
+                333.375,
+                54.0
+              ]
+            ]
+          },
+          {
+            "class": "OPENING",
+            "pts": [
+              [
+                291.375,
+                72.0
+              ],
+              [
+                291.375,
+                162.0
+              ],
+              [
+                333.375,
+                162.0
+              ],
+              [
+                333.375,
+                72.0
+              ]
+            ]
+          }
+        ],
+        "removed_sample": [
+          {
+            "class": "PANEL",
+            "pts": [
+              [
+                291.375,
+                54.0
+              ],
+              [
+                291.375,
+                72.25
+              ],
+              [
+                333.375,
+                72.25
+              ],
+              [
+                333.375,
+                54.0
+              ]
+            ]
+          },
+          {
+            "class": "OPENING",
+            "pts": [
+              [
+                291.375,
+                72.25
+              ],
+              [
+                291.375,
+                162.0
+              ],
+              [
+                333.375,
+                162.0
+              ],
+              [
+                333.375,
+                72.25
+              ]
+            ]
+          }
+        ]
+      },
+      "module": 1,
+      "face": "WEST"
+    },
+    {
+      "path": "MODULE 02/MODULE_02-ELEVATION_EAST.dxf",
+      "sha256": "6b876557be67038404680edb924ea33baf4e566042a533120671095bee188895",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 18,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 2,
+        "PANEL": 60
+      },
+      "entities": 81,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          -0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 80,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 2,
+      "face": "EAST"
+    },
+    {
+      "path": "MODULE 02/MODULE_02-ELEVATION_NORTH.dxf",
+      "sha256": "e75b5fe989d8c4f66dec26596d9be4c69df6d053b2a90cfaaa8603361bc10671",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 22,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 11,
+        "PANEL": 113
+      },
+      "entities": 147,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          -0.0,
+          1194.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 257904.0
+      },
+      "band_width_in": 1194.0,
+      "band_height_in": 216,
+      "active_count": 146,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 22,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 2,
+      "face": "NORTH"
+    },
+    {
+      "path": "MODULE 02/MODULE_02-ELEVATION_SOUTH.dxf",
+      "sha256": "13b3ea2181d13be12383fd2fdb29393c497419e0894ee0010af42b6df3a42202",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 26,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 13,
+        "PANEL": 111
+      },
+      "entities": 151,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          0.0,
+          0.0,
+          1194.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 257904.0
+      },
+      "band_width_in": 1194.0,
+      "band_height_in": 216,
+      "active_count": 150,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 2,
+      "face": "SOUTH"
+    },
+    {
+      "path": "MODULE 02/MODULE_02-ELEVATION_WEST.dxf",
+      "sha256": "675fa67c9f125ff6e1e390e86a8dceadc94a036b4400590a7efc58484e81a0d9",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 23,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 4,
+        "PANEL": 59
+      },
+      "entities": 87,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 86,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 8,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 2,
+      "face": "WEST"
+    },
+    {
+      "path": "MODULE 03/MODULE_03-ELEVATION_EAST.dxf",
+      "sha256": "5b80209bbcb1a76decd5c29fc95f389a86bd63110b38cfe9cf65644c776db037",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 23,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 4,
+        "PANEL": 59
+      },
+      "entities": 87,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          -0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 86,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 8,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 3,
+      "face": "EAST"
+    },
+    {
+      "path": "MODULE 03/MODULE_03-ELEVATION_NORTH.dxf",
+      "sha256": "32c279311732f8e026207581292b62119c58bee564453615f0b106ed33faf341",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 26,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 13,
+        "PANEL": 99
+      },
+      "entities": 139,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          -0.0,
+          1065.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 230040.0
+      },
+      "band_width_in": 1065.0,
+      "band_height_in": 216,
+      "active_count": 138,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 26,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 3,
+      "face": "NORTH"
+    },
+    {
+      "path": "MODULE 03/MODULE_03-ELEVATION_SOUTH.dxf",
+      "sha256": "d684c779f86ad506f80c6312221e826e61eb9d224e56ac18c5778210321341b0",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 26,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 13,
+        "PANEL": 99
+      },
+      "entities": 139,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          0.0,
+          0.0,
+          1065.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 230040.0
+      },
+      "band_width_in": 1065.0,
+      "band_height_in": 216,
+      "active_count": 138,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 26,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 3,
+      "face": "SOUTH"
+    },
+    {
+      "path": "MODULE 03/MODULE_03-ELEVATION_WEST.dxf",
+      "sha256": "c551d7a1cb06fa846fd3a0c143845244bbb7c8305fd1d088908cf99d2976f9b7",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 25,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 5,
+        "PANEL": 58
+      },
+      "entities": 89,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 88,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 9,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 3,
+      "face": "WEST"
+    },
+    {
+      "path": "MODULE 04/MODULE_04-ELEVATION_EAST.dxf",
+      "sha256": "e7d457c3695c1af4f48c1f6708a5d575e98b5065251e0278c189c66bb7916f3c",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 16,
+        "ELEV_BOUNDARY": 1,
+        "PANEL": 64
+      },
+      "entities": 81,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 80,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 4,
+      "face": "EAST"
+    },
+    {
+      "path": "MODULE 04/MODULE_04-ELEVATION_NORTH.dxf",
+      "sha256": "9ed59f416e05604f3147a807927b721bb804ce454b4792f1a74a80fb3fccf88b",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 8,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 4,
+        "PANEL": 140
+      },
+      "entities": 153,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          -0.0,
+          1455.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 314280.0
+      },
+      "band_width_in": 1455.0,
+      "band_height_in": 216,
+      "active_count": 152,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 4,
+      "face": "NORTH"
+    },
+    {
+      "path": "MODULE 04/MODULE_04-ELEVATION_SOUTH.dxf",
+      "sha256": "c875c9aa0a2d415d2bbedbb78d8fff335c907c6f938f9f0f41e75f128f613b5a",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "ELEV_BOUNDARY": 1,
+        "PANEL": 152
+      },
+      "entities": 153,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          0.0,
+          0.0,
+          1455.0,
+          216.0
+        ],
+        "vertices": 4,
+        "area": 314280.0
+      },
+      "band_width_in": 1455.0,
+      "band_height_in": 216,
+      "active_count": 152,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 4,
+      "face": "SOUTH"
+    },
+    {
+      "path": "MODULE 04/MODULE_04-ELEVATION_WEST.dxf",
+      "sha256": "53cf3c410f020bd63d3cb7e70cdb5b9da02f8c5f3ebcddadb4d4022fee9a5a40",
+      "insunits_declared": 4,
+      "assumed_numeric_units": "inches",
+      "layers": {
+        "DUMMY": 15,
+        "ELEV_BOUNDARY": 1,
+        "OPENING": 1,
+        "PANEL": 54
+      },
+      "entities": 71,
+      "boundary": {
+        "layer": "ELEV_BOUNDARY",
+        "bounds": [
+          -0.0,
+          0.0,
+          624.75,
+          231.619
+        ],
+        "vertices": 5,
+        "area": 139824.90703
+      },
+      "band_width_in": 624.75,
+      "band_height_in": 216,
+      "active_count": 70,
+      "active_nonrectangular": [],
+      "collinear_extra_vertex_panels": 0,
+      "open_polylines": [],
+      "invalid": [],
+      "stray": [],
+      "outside": [],
+      "opening_covered": [],
+      "opening_covered_count": 0,
+      "pieces_overlap": [],
+      "pieces_overlap_count": 0,
+      "missing_area_by_row_in2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "errors": [],
+      "module": 4,
+      "face": "WEST"
+    }
+  ]
+}

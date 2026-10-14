@@ -1,0 +1,143 @@
+{
+  "status": "UNPROMOTED CANDIDATE INTAKE; accepted input/reference geometry unchanged",
+  "source": "NAS wiki/projects/12-1001/inbox/NSFSuMR",
+  "units": "inches (DXF header INSUNITS=4 is not authoritative)",
+  "selected_files": [
+    {
+      "module": 1,
+      "face": "SOUTH",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_SOUTH.dxf",
+      "sha256": "279ba56a054cd4a1c7f711d1b5ad06ba908076628b6d7e0882f4dd22332d6a52",
+      "bytes": 175040,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_SOUTH.dxf"
+    },
+    {
+      "module": 1,
+      "face": "EAST",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_EAST rev.dxf",
+      "sha256": "9e0b44e0246aaf100b865198b2600719b93ee9440d1699f52dcf2f622be81e4c",
+      "bytes": 159256,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_EAST rev.dxf",
+      "superseded_in_inbox": {
+        "path": "MODULE 01/MODULE_01-ELEVATION_EAST.dxf",
+        "sha256": "207b27e44832ebdd1fe59610d0a0e3c46a1a8a3b9c49743aff9a2cc0576323b0"
+      }
+    },
+    {
+      "module": 1,
+      "face": "NORTH",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_NORTH rev.dxf",
+      "sha256": "d5f2fab403d117c1cffae14988c42e5d6989769b5e0805b053e701ae3aa41bcc",
+      "bytes": 167144,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_NORTH rev.dxf",
+      "superseded_in_inbox": {
+        "path": "MODULE 01/MODULE_01-ELEVATION_NORTH.dxf",
+        "sha256": "1a0a3d78c4bab644ad8eb2411c7d39b9f1b72e6e2f07ac03ee5ef03c4de34b63"
+      }
+    },
+    {
+      "module": 1,
+      "face": "WEST",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_WEST.dxf",
+      "sha256": "522b8d32c5a86fa0507b16a3d57cedcdce53155811320dd8e92926a6747db2db",
+      "bytes": 244708,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_WEST.dxf"
+    },
+    {
+      "module": 2,
+      "face": "SOUTH",
+      "selected": "selected/MODULE 02/MODULE_02-ELEVATION_SOUTH.dxf",
+      "sha256": "13b3ea2181d13be12383fd2fdb29393c497419e0894ee0010af42b6df3a42202",
+      "bytes": 251142,
+      "supplied_path": "MODULE 02/MODULE_02-ELEVATION_SOUTH.dxf"
+    },
+    {
+      "module": 2,
+      "face": "EAST",
+      "selected": "selected/MODULE 02/MODULE_02-ELEVATION_EAST.dxf",
+      "sha256": "6b876557be67038404680edb924ea33baf4e566042a533120671095bee188895",
+      "bytes": 236368,
+      "supplied_path": "MODULE 02/MODULE_02-ELEVATION_EAST.dxf"
+    },
+    {
+      "module": 2,
+      "face": "NORTH",
+      "selected": "selected/MODULE 02/MODULE_02-ELEVATION_NORTH.dxf",
+      "sha256": "e75b5fe989d8c4f66dec26596d9be4c69df6d053b2a90cfaaa8603361bc10671",
+      "bytes": 254270,
+      "supplied_path": "MODULE 02/MODULE_02-ELEVATION_NORTH.dxf"
+    },
+    {
+      "module": 2,
+      "face": "WEST",
+      "selected": "selected/MODULE 02/MODULE_02-ELEVATION_WEST.dxf",
+      "sha256": "675fa67c9f125ff6e1e390e86a8dceadc94a036b4400590a7efc58484e81a0d9",
+      "bytes": 236145,
+      "supplied_path": "MODULE 02/MODULE_02-ELEVATION_WEST.dxf"
+    },
+    {
+      "module": 3,
+      "face": "SOUTH",
+      "selected": "selected/MODULE 03/MODULE_03-ELEVATION_SOUTH.dxf",
+      "sha256": "d684c779f86ad506f80c6312221e826e61eb9d224e56ac18c5778210321341b0",
+      "bytes": 175982,
+      "supplied_path": "MODULE 03/MODULE_03-ELEVATION_SOUTH.dxf"
+    },
+    {
+      "module": 3,
+      "face": "EAST",
+      "selected": "selected/MODULE 03/MODULE_03-ELEVATION_EAST.dxf",
+      "sha256": "5b80209bbcb1a76decd5c29fc95f389a86bd63110b38cfe9cf65644c776db037",
+      "bytes": 165399,
+      "supplied_path": "MODULE 03/MODULE_03-ELEVATION_EAST.dxf"
+    },
+    {
+      "module": 3,
+      "face": "NORTH",
+      "selected": "selected/MODULE 03/MODULE_03-ELEVATION_NORTH.dxf",
+      "sha256": "32c279311732f8e026207581292b62119c58bee564453615f0b106ed33faf341",
+      "bytes": 255465,
+      "supplied_path": "MODULE 03/MODULE_03-ELEVATION_NORTH.dxf"
+    },
+    {
+      "module": 3,
+      "face": "WEST",
+      "selected": "selected/MODULE 03/MODULE_03-ELEVATION_WEST.dxf",
+      "sha256": "c551d7a1cb06fa846fd3a0c143845244bbb7c8305fd1d088908cf99d2976f9b7",
+      "bytes": 163315,
+      "supplied_path": "MODULE 03/MODULE_03-ELEVATION_WEST.dxf"
+    },
+    {
+      "module": 4,
+      "face": "SOUTH",
+      "selected": "selected/MODULE 04/MODULE_04-ELEVATION_SOUTH.dxf",
+      "sha256": "c875c9aa0a2d415d2bbedbb78d8fff335c907c6f938f9f0f41e75f128f613b5a",
+      "bytes": 177942,
+      "supplied_path": "MODULE 04/MODULE_04-ELEVATION_SOUTH.dxf"
+    },
+    {
+      "module": 4,
+      "face": "EAST",
+      "selected": "selected/MODULE 04/MODULE_04-ELEVATION_EAST.dxf",
+      "sha256": "e7d457c3695c1af4f48c1f6708a5d575e98b5065251e0278c189c66bb7916f3c",
+      "bytes": 159175,
+      "supplied_path": "MODULE 04/MODULE_04-ELEVATION_EAST.dxf"
+    },
+    {
+      "module": 4,
+      "face": "NORTH",
+      "selected": "selected/MODULE 04/MODULE_04-ELEVATION_NORTH.dxf",
+      "sha256": "9ed59f416e05604f3147a807927b721bb804ce454b4792f1a74a80fb3fccf88b",
+      "bytes": 181741,
+      "supplied_path": "MODULE 04/MODULE_04-ELEVATION_NORTH.dxf"
+    },
+    {
+      "module": 4,
+      "face": "WEST",
+      "selected": "selected/MODULE 04/MODULE_04-ELEVATION_WEST.dxf",
+      "sha256": "53cf3c410f020bd63d3cb7e70cdb5b9da02f8c5f3ebcddadb4d4022fee9a5a40",
+      "bytes": 157668,
+      "supplied_path": "MODULE 04/MODULE_04-ELEVATION_WEST.dxf"
+    }
+  ]
+}
