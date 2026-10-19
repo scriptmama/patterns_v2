@@ -29,3 +29,21 @@ The fabrication package reconciles 422 pieces and 186 geometry/graphic types, ex
 6 mm is only the accepted visualization depth. Serialization precision of 0.0001 in is not manufacturing accuracy. Net installed quantities do not include waste, spares, nesting or procurement allowance. Identical geometry/graphics do not certify identical connection compatibility. No manufacturer prices or cost savings are claimed.
 
 Other modules have not been given this new pattern or fabrication package. Do not expand the design scope, alter the original RVT/FBX or change geometry without an explicit instruction. Do not issue final shop drawings or a production release merely because reproduction tests pass.
+
+## Module fits: visual acceptance
+
+Geometry-only fits, one per module, placed inside a copy of the accepted Module 1 scene. No
+colour, no pattern, no fabrication data: acceptance here covers placement and plate geometry only.
+
+| Module | Commit | Accepted | Scope of the check |
+| --- | --- | --- | --- |
+| 1 | 9ed6845 | pending promotion | Candidate pattern, unpromoted; live frame integration still required |
+| 2 | bd6eba2 | "perfect job, congrats" | 432 plates; east face directionally unanchored by design |
+| 3 | 78f80a9 | "module 3 is fine, even the east facade" | 415 plates; two east windows off by 6 in, accepted as dummy-panel concern |
+| 4 | c39086b | "I visually verified module 4 is correct" | 449 plates; no windows on any face; 108-in north opening has no door object |
+
+Module 4's acceptance rests on four door objects. South and east carry neither frames nor doors, so
+their mirrored checks are vacuous and the verifier requires `unanchored == ['E','S']`.
+
+Acceptance is not a production release. The production warning above applies unchanged to every
+module fit, and none of them carries a pattern, a colour assignment or fabrication data.
