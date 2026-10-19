@@ -192,8 +192,15 @@ def main():
         raise ValueError('Refusing symlinked output')
     if raw.exists() and raw.stat().st_nlink!=1:
         raise ValueError('Refusing hardlinked output')
+    # Compare against the UNRESOLVED build root: resolve()-vs-resolve() would accept a
+    # symlinked build/ because both sides would resolve to the link target.
+    build_root=REPO/'build'
+    if build_root.is_symlink():
+        raise ValueError('Refusing symlinked build/ root')
+    if build_root.exists() and not build_root.is_dir():
+        raise ValueError('Repository build/ is not a directory')
     out=raw.resolve(strict=False)
-    if not out.is_relative_to((REPO/'build').resolve()):
+    if not out.is_relative_to(build_root):
         raise ValueError('Output must be a regular path below repository build/')
     data=derive()
     out.parent.mkdir(parents=True,exist_ok=True)

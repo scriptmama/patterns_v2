@@ -48,6 +48,18 @@ def _insets(x0,y0,x1,y1,front):
     fx=[v[0] for v in front];fy=[v[1] for v in front]
     return (round(min(fx)-x0,3),round(min(fy)-y0,3),round(x1-max(fx),3),round(y1-max(fy),3))
 
+GENERATORS={
+    'intake/nsfsumr-2026-10/build_module2_fit.py',
+    'intake/nsfsumr-2026-10/derive_module2_fit.py',
+    'intake/nsfsumr-2026-10/test_face_anchor.py',
+    'intake/nsfsumr-2026-10/test_module2_fit.py',
+    'scripts/blender/_anchor_wiring_probe_m2.py',
+    'scripts/blender/face_anchor.py',
+    'scripts/blender/fit_module2.py',
+    'scripts/blender/verify_module2_fit.py',
+}
+
+
 class Module2Fit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -212,6 +224,15 @@ class Module2Fit(unittest.TestCase):
                     build.prepare_dir(link,label)
             self.assertEqual(list(real.iterdir()),[])
 
+
+    def test_prepare_dir_accepts_a_plain_real_directory(self):
+        """Positive control: the refusal tests must fail for their stated reason, not because
+        every path on this host contains a symlink (macOS /var and /tmp are links)."""
+        with tempfile.TemporaryDirectory() as td:
+            real=Path(td)/'plain';real.mkdir()
+            self.assertIs(build.prepare_dir(real,'build directory'),real)
+
+
     def test_build_writers_refuse_planted_links_and_keep_foreign_files(self):
         """manifest.json is a package output too: a link there must not be followed, and an
         O_EXCL collision must not delete a file this call did not create."""
@@ -253,6 +274,35 @@ class Module2Fit(unittest.TestCase):
             self.assertEqual(ok.read_bytes(),b'payload')
             self.assertFalse([p for p in base.iterdir() if p.name.startswith('.')])
 
+    def test_anchor_enforcement_is_reached_at_runtime(self):
+        """Behavioural wiring test. A source substring cannot prove the verifier still calls the
+        guard: parking the call in `if False:` keeps the text and drops the enforcement. This
+        substitutes a shim for face_anchor that raises a sentinel, then runs the real verifier
+        end to end, so the only way to pass is for the call to actually execute."""
+        probe = REPO / 'scripts' / 'blender' / '_anchor_wiring_probe_m2.py'
+        self.assertTrue(probe.is_file(), probe)
+        proc = subprocess.run([BLENDER, '--background', '--factory-startup', '--python-exit-code', '1',
+                               '--python', str(probe), '--',
+                               '--blend', str(PKG / 'MODULE2_PRELIMINARY_FIT.blend'),
+                               '--geometry', str(PKG / 'module2_geometry.json'),
+                               '--report', str(PKG / 'fit_report.json')],
+                              capture_output=True, text=True)
+        output = proc.stdout + proc.stderr
+        # The discriminator is the traceback line below, not the exit status: a verifier that
+        # swallows the guard with try/except still exits non-zero (on an unbound name) and still
+        # prints the token, but its traceback never names the sentinel exception.
+        self.assertNotEqual(proc.returncode, 0,
+                            'the guard was never reached at runtime: %s' % output[-2000:])
+        # The traceback line, not the printed token: a verifier that swallows the guard with
+        # try/except then dies on an unbound name, which satisfies a bare 'non-zero exit plus
+        # SENTINEL printed' check but not this one.
+        self.assertIn('AssertionError: SENTINEL', output)
+        self.assertIn('SENTINEL_GUARD_CALLED', output)
+        self.assertIn('SENTINEL_ARGS windows_faces=4', output)
+        self.assertNotIn('SENTINEL_ARGS_MALFORMED', output)
+        self.assertNotIn('VERIFIED_MODULE2', output)
+
+
     def test_package_hashes_and_generator_pins(self):
         self.assertEqual(sorted(self.manifest['artifacts_sha256']),sorted(
             ['module2_geometry.json','fit_report.json','MODULE2_PRELIMINARY_FIT.blend',
@@ -260,7 +310,8 @@ class Module2Fit(unittest.TestCase):
              *[f'MODULE2_PROOF_{f}.png' for f in 'SENW'],
              *[f'MODULE2_CONTROL_{f}.png' for f in 'SENW']]))
         self.assertEqual(len(self.manifest['artifacts_sha256']),13)
-        self.assertEqual(len(self.manifest['generator_sha256']),5)
+        self.assertEqual(set(self.manifest['generator_sha256']),GENERATORS,
+                         'the pinned generator set changed: a file was swapped in or out')
         for name,digest in self.manifest['artifacts_sha256'].items():
             self.assertEqual(hashlib.sha256((PKG/name).read_bytes()).hexdigest(),digest)
         for name,digest in self.manifest['generator_sha256'].items():
@@ -276,6 +327,15 @@ class Module2Fit(unittest.TestCase):
         self.assertEqual(proc.returncode,0,proc.stdout+proc.stderr)
         self.assertIn('VERIFIED_MODULE2_SAVED_SCENE 432',proc.stdout)
         self.assertIn('MODULE2_PLANES',proc.stdout)
+        # Pin the anchor's coverage, and pin that east is the ONLY unanchored face.
+        self.assertIn("MODULE2_ANCHORS windows={'S': 13, 'E': 0, 'N': 11, 'W': 3}",proc.stdout)
+        self.assertIn("mirrored_windows={'S': 0, 'E': 0, 'N': 0, 'W': 0}",proc.stdout)
+        # These pins observe the computed counts per face only. They do not prove the guard
+        # ran: the printed line is emitted either way. test_anchor_enforcement_is_reached_at_runtime
+        # above is what proves the call executes.
+        self.assertIn("doors={'S': 0, 'E': 1, 'N': 0, 'W': 1}",proc.stdout)
+        self.assertIn("mirrored_doors={'S': 0, 'E': 1, 'N': 0, 'W': 0}",proc.stdout)
+        self.assertIn("unanchored=['E']",proc.stdout)
 
     def test_frame_discrepancies_are_explicit(self):
         windows=self.report['window_frame_check']

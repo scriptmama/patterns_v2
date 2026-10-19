@@ -11,15 +11,25 @@ SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS_DIR))
 from runtime_safety import require_assertions_enabled
 
-# Before importing bpy: this file's evidence is bare asserts, so refuse optimized Python first.
+# Refuse optimized Python. This is live on the plain-interpreter path: `python -O
+# verify_module2_fit.py` reaches this line before `import bpy` and exits 1, and
+# tests/test_reproduction.py pins that behaviour. Inside Blender it cannot fire, because the
+# embedded interpreter ignores PYTHONOPTIMIZE (__debug__ stays True under PYTHONOPTIMIZE=1 and 2),
+# so on that path the bare asserts below run unoptimized and the guard is inert.
 require_assertions_enabled()
 
 import bpy
 from mathutils import Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from face_anchor import (dedupe, window_hits, door_hits, symmetric_faces,
+                         require_anchor)
+
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'inputs/blender/MODULE1_corrected.blend'
 BASE_SHA='ea1bc504965f3a51930521820220892272473a4ceb73fb812e2fe2c06332a443'
+IN_M=0.0254
+MODULE=2
 NORMAL={'S':Vector((0,-1,0)),'E':Vector((1,0,0)),'N':Vector((0,1,0)),'W':Vector((-1,0,0))}
 
 def mesh_digest(m):
@@ -101,22 +111,47 @@ def main():
         return v-NORMAL[face]*.006 if back else v
     counts=Counter()
     planes={}
+    # Matched 24-in Fixed Typ windows per face, from the Module 2 drawing review.
+    windows_expected={'S':13,'N':11,'W':3}
+    # Module 2's east wall has one frame and no drawn 24-in window to match it.
+    frames_expected={'S':13,'N':11,'W':3,'E':1}
+    # Positively anchored doors. East's single door cannot discriminate the mirror, because
+    # its two doors are mirror images of each other, but it must still be present.
+    doors_expected={'E':1,'W':1}
+    # Module 2's east wall has no 24-in window and its two 42-in doors are
+    # mirror images of each other, so east cannot be anchored on this module.
+    east_unanchored={'E'}
     for p in d['pieces']:
         o=bpy.data.objects['M2_'+p['code']]
         assert o.name in fitted and o['piece_code']==p['code'] and o['face']==p['face'] and o['kind']==p['kind']
         assert o.type=='MESH' and len(o.data.vertices)==2*len(p['front'])
         assert len(o.data.polygons)==len(p['front'])+2
         assert [m.name for m in o.data.materials]==['M2/neutral/front','M2/neutral/back-and-edge']
+        # Names alone would not catch a regression that paints backs and sides with the front
+        # material, so assert the assignment on every polygon.
+        assert o.data.polygons[0].material_index==0,(p['code'],'front material')
+        assert all(q.material_index==1 for q in o.data.polygons[1:]),(p['code'],'edge material')
         assert o.data.polygons[0].normal.dot(NORMAL[p['face']])>.999
         assert o.data.polygons[1].normal.dot(NORMAL[p['face']])<-.999
+        # Side walls must face away from the plate centre. Winding them from the source ring
+        # order instead leaves every one facing the interior, which the two cap checks cannot
+        # see: the caps are repaired by the orientation step while the sides are not.
+        centre=Vector((0,0,0))
+        for vertex in o.data.vertices:centre+=vertex.co
+        centre/=len(o.data.vertices)
+        for side in o.data.polygons[2:]:
+            middle=Vector((0,0,0))
+            for index in side.vertices:middle+=o.data.vertices[index].co
+            middle/=len(side.vertices)
+            assert side.normal.dot(middle-centre)>0,(p['code'],'side wall faces inward',side.index)
         assert abs(o['thickness_m']-.006)<1e-8
         n=len(p['front'])
         for i,(x,z) in enumerate(p['front']):
             assert (o.matrix_world@o.data.vertices[i].co-expected(p['face'],x,z)).length<.00002,(p['code'],i,'front')
             assert (o.matrix_world@o.data.vertices[i+n].co-expected(p['face'],x,z,True)).length<.00002,(p['code'],i,'back')
         # Measure the actual installed front plane from the saved mesh vertices.
-        axis=1 if p['face'] in ('S','N') else 0
-        planes.setdefault(p['face'],set()).add(round((o.matrix_world@o.data.vertices[0].co)[axis],6))
+        normal_axis=1 if p['face'] in ('S','N') else 0
+        planes.setdefault(p['face'],set()).add(round((o.matrix_world@o.data.vertices[0].co)[normal_axis],6))
         counts[p['kind']]+=1
     assert counts==Counter(report['counts'])==Counter({'panel':343,'strip':57,'wedge':32})
     # Neutrality is the central claim of this candidate: pin the actual colours, not just names.
@@ -141,6 +176,53 @@ def main():
     assert planes['S']==round(y0,6) and planes['N']==round(y1,6),('Long-face planes not on the roof edges',planes)
     assert planes['E']==round(x1,6) and planes['W']==round(x0,6),('Short-face planes not on the roof edges',planes)
     assert planes['S']<planes['N'] and planes['W']<planes['E'],'Axis orientation inverted'
+    # Anchor the placement to FBX geometry rather than to fit's own world() helper: measure the
+    # Fixed Typ frames and the door objects in WORLD coordinates and require the mapped
+    # openings to land on them. A mirrored face mapping satisfies every self-consistent check
+    # above but fails here. The tolerances are loose on purpose (1/4 in for a window span, 2 in
+    # for a door centre, which carries a frame reveal); what the anchor discriminates is a
+    # mirror, which moves an opening by hundreds of inches. Exact placement is pinned
+    # separately by the per-vertex comparison against the geometry JSON at 2e-5 m below,
+    # which is what ties these mapped positions to the delivered mesh: this block checks
+    # the face MAPPING against the FBX, that loop checks the mesh against the mapping.
+    def face_of(corners,zfloor):
+        fax0=min(q.x for q in corners);fax1=max(q.x for q in corners)
+        fay0=min(q.y for q in corners);fay1=max(q.y for q in corners)
+        faz0=min(q.z for q in corners);faz1=max(q.z for q in corners)
+        if faz0<z0+zfloor or faz1>z0+4.2:return None
+        if fax1<x0-.01 or fax0>x1+.01 or fay1<y0-.01 or fay0>y1+.01:return None
+        if abs(fay0-y0)<.001:return 'S',fax0,fax1
+        if abs(fay1-y1)<.001:return 'N',fax0,fax1
+        if abs(fax1-x1)<.001:return 'E',fay0,fay1
+        if abs(fax0-x0)<.001:return 'W',fay0,fay1
+        return None
+
+    frames={f:[] for f in ('S','E','N','W')}
+    doors={f:[] for f in ('S','E','N','W')}
+    for o in bpy.data.objects:
+        if o.type!='MESH':continue
+        # Window frames sit in the 2..4.2 m band the fit uses; a 36x84 door leaf starts lower.
+        if 'Fixed Typ' in o.name:zfloor=2
+        elif 'Hollow Metal' in o.name:zfloor=1.5
+        else:continue
+        found=face_of([o.matrix_world@Vector(v) for v in o.bound_box],zfloor)
+        if not found:continue
+        face,lo,hi=found
+        if 'Fixed Typ' in o.name:frames[face].append((lo,hi))
+        else:doors[face].append((lo,hi))
+    frames={f:dedupe(v) for f,v in frames.items()}
+    doors={f:dedupe(v) for f,v in doors.items()}
+    bounds=(x0,x1,y0,y1)
+
+    found_windows=window_hits(d['openings'],frames,expected,bounds)
+    mirrored_windows=window_hits(d['openings'],frames,expected,bounds,mirrored=True)
+    found_doors=door_hits(d['openings'],doors,expected,bounds)
+    mirrored_doors=door_hits(d['openings'],doors,expected,bounds,mirrored=True)
+    unanchored=require_anchor(found_windows,windows_expected,frames,frames_expected,
+                              mirrored_windows,found_doors,doors,doors_expected,mirrored_doors,
+                              symmetric_faces(d['openings'],bounds),east_unanchored)
+    print('MODULE%d_ANCHORS windows=%s mirrored_windows=%s doors=%s mirrored_doors=%s unanchored=%s'%(
+        MODULE,found_windows,mirrored_windows,found_doors,mirrored_doors,unanchored))
     print('MODULE2_PLANES S=%0.6f N=%0.6f W=%0.6f E=%0.6f'%(
         planes['S'],planes['N'],planes['W'],planes['E']))
     print('VERIFIED_MODULE2_SAVED_SCENE',len(coll.objects),'M1',m1_count,'context',len(base),'origin',x0,y0,z0,'counts',dict(counts))

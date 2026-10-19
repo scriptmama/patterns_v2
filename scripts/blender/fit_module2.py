@@ -12,6 +12,7 @@ import math
 import os
 from pathlib import Path
 import secrets
+import stat
 import sys
 
 import bpy
@@ -38,11 +39,6 @@ def bbox(o):
     return [min(p.x for p in pts),max(p.x for p in pts),min(p.y for p in pts),
             max(p.y for p in pts),min(p.z for p in pts),max(p.z for p in pts)]
 
-def ccw(points):
-    area=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(points,points[1:]+points[:1]))
-    if abs(area)<1e-8:raise ValueError('degenerate plate')
-    return points if area>0 else list(reversed(points))
-
 def make_material(name,rgba):
     m=bpy.data.materials.new(name)
     m.diffuse_color=rgba
@@ -50,6 +46,31 @@ def make_material(name,rgba):
     m.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=rgba
     m.node_tree.nodes.get('Principled BSDF').inputs['Roughness'].default_value=.75
     return m
+
+DIR_IDENTITY=None
+
+def capture_dir(path):
+    """Record the output directory's inode so a mid-run swap can be detected."""
+    global DIR_IDENTITY
+    st=os.lstat(path)
+    if not stat.S_ISDIR(st.st_mode):
+        raise ValueError('Output path is not a directory: '+str(path))
+    DIR_IDENTITY=(st.st_dev,st.st_ino,str(path))
+
+def assert_dir_unchanged():
+    """Fail if the output directory was replaced or removed after capture_dir().
+
+    A path-based re-check before the first write only narrows the window: the run then writes
+    for tens of seconds, and every later open follows whatever the path now points at. This is
+    called at each commit, so a swap fails the run instead of silently completing elsewhere.
+    """
+    if DIR_IDENTITY is None:return
+    dev,ino,path=DIR_IDENTITY
+    try:st=os.lstat(path)
+    except FileNotFoundError:
+        raise ValueError('Output directory disappeared during the run: '+path)
+    if (st.st_dev,st.st_ino)!=(dev,ino):
+        raise ValueError('Output directory changed during the run: '+path)
 
 def guarded_out(path):
     """Refuse an output entry that is a symlink or has already more than one hard link."""
@@ -64,7 +85,8 @@ def temp_for(target):
     return target.with_name('.%s.%s%s'%(target.stem,secrets.token_hex(16),target.suffix))
 
 def commit(tmp,target):
-    """Re-check the target immediately before the atomic replace, closing the check-then-write gap."""
+    """Re-check the directory and the target immediately before the atomic replace."""
+    assert_dir_unchanged()
     guarded_out(target)
     os.replace(tmp,target)
     return target
@@ -81,6 +103,7 @@ def write_text_atomic(target,text):
 
 def render_to(scene,target):
     """Render to a random sibling, then commit, so a planted link at the target is never followed."""
+    assert_dir_unchanged()
     tmp=temp_for(target)
     os.close(os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o644))
     try:
@@ -162,12 +185,24 @@ def main():
     bpy.context.scene.collection.children.link(coll)
     counts=Counter()
     flush_edges=0
+    flush_counts={}
     door_infill=[]
     for p in data['pieces']:
-        face=p['face'];poly=ccw([tuple(v) for v in p['front']]);n=len(poly)
+        face=p['face'];poly=[tuple(v) for v in p['front']];n=len(poly)
         vertices=[world(face,x,z) for x,z in poly]+[world(face,x,z,True) for x,z in poly]
-        faces=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]
-        faces += [(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
+        # Local x is mirrored on some faces, so decide the winding from the built world ring
+        # instead of assuming local CCW survives the face mapping.
+        nx=ny=nz=0.0
+        for i in range(n):
+            ax,ay,az=vertices[i];bx,by,bz=vertices[(i+1)%n]
+            nx+=(ay-by)*(az+bz);ny+=(az-bz)*(ax+bx);nz+=(ax-bx)*(ay+by)
+        order=list(range(n))
+        if Vector((nx,ny,nz)).dot(NORMAL[face])<0:order=list(reversed(order))
+        # Both caps AND the side quads are built from this oriented ring. Winding the sides
+        # from the source order leaves every side wall facing the plate interior, which the
+        # cap check below cannot see.
+        faces=[tuple(order),tuple(i+n for i in reversed(order))]
+        faces += [(order[k],order[k]+n,order[(k+1)%n]+n,order[(k+1)%n]) for k in range(n)]
         mesh=bpy.data.meshes.new('M2/'+p['code']);mesh.from_pydata(vertices,[],faces)
         mesh.validate();mesh.update();mesh.materials.append(front);mesh.materials.append(edge)
         for polyface in mesh.polygons[1:]:polyface.material_index=1
@@ -183,6 +218,7 @@ def main():
             flush_sides=[abs(a-b)<.001 for a,b in
                 ((min(xs),bx0),(min(ys),by0),(bx1,max(xs)),(by1,max(ys)))]
             flush_edges+=sum(flush_sides)
+            flush_counts[p['code']]=sum(flush_sides)
             if flush_sides[3] and not any(flush_sides[:3]):door_infill.append(p['code'])
     if len(coll.objects)!=432:raise ValueError('Module 2 plate count drift')
     if set(base_objects)!=({o.name for o in bpy.data.objects}-{o.name for o in coll.objects}):
@@ -192,29 +228,57 @@ def main():
         if (o.data.name if o.data else None,tuple(tuple(r) for r in o.matrix_world),o.hide_render)!=sig:
             raise ValueError('Existing context object modified: '+name)
     # Fixed Typ mesh is a detectable window-frame subset, not proof all doors/frames agree.
-    fbx_frames={f:[] for f in ('S','E','N','W')}
-    for o in bpy.data.objects:
-        if o.type!='MESH' or 'Fixed Typ' not in o.name:continue
-        a,b,c,d,e,f=bbox(o)
-        if b<x0-.01 or a>x1+.01 or d<y0-.01 or c>y1+.01:continue
-        if e<z0+2 or f>z0+4.2:continue
-        if abs(c-y0)<.001:key='S';left=(a-x0)/IN_M;right=(b-x0)/IN_M
-        elif abs(d-y1)<.001:key='N';left=(x1-b)/IN_M;right=(x1-a)/IN_M
-        elif abs(b-x1)<.001:key='E';left=(c-y0)/IN_M;right=(d-y0)/IN_M
-        elif abs(a-x0)<.001:key='W';left=(y1-d)/IN_M;right=(y1-c)/IN_M
-        else:continue
-        # Revit export has duplicate coincident frame objects; deduplicate by position.
-        if not any(abs(left-xy[0])<.25 and abs(right-xy[1])<.25 for xy in fbx_frames[key]):
-            fbx_frames[key].append((left,right))
-    discrepancy={}
-    for face in ('S','E','N','W'):
-        drawn=[tuple(q['rect'][i] for i in (0,2)) for q in data['openings'] if q['face']==face
-               and abs(q['rect'][2]-q['rect'][0]-24)<.25]
-        frames=fbx_frames[face]
-        matched=lambda a,b:abs(a[0]-b[0])<.25 and abs(a[1]-b[1])<.25
-        discrepancy[face]={'cad_24in_openings':len(drawn),'fbx_fixed_typ_frames':len(frames),
-           'cad_without_matching_frame_in':[[round(v,2) for v in a] for a in drawn if not any(matched(a,b) for b in frames)],
-           'frame_without_matching_cad_opening_in':[[round(v,2) for v in b] for b in frames if not any(matched(a,b) for a in drawn)]}
+    def classify(reverse_short):
+        """Measure FBX frames in each face's drawing-x convention.
+
+        reverse_short flips the local-x direction of the two short faces. Both orientations are
+        measured and recorded so the choice of mapping is a checkable fact, not an assertion.
+        """
+        out={f:[] for f in ('S','E','N','W')}
+        for o in bpy.data.objects:
+            if o.type!='MESH' or 'Fixed Typ' not in o.name:continue
+            a,b,c,d,e,f=bbox(o)
+            if b<x0-.01 or a>x1+.01 or d<y0-.01 or c>y1+.01:continue
+            if e<z0+2 or f>z0+4.2:continue
+            if abs(c-y0)<.001:key='S';left=(a-x0)/IN_M;right=(b-x0)/IN_M
+            elif abs(d-y1)<.001:key='N';left=(x1-b)/IN_M;right=(x1-a)/IN_M
+            elif abs(b-x1)<.001:
+                key='E'
+                if reverse_short:left=(y1-d)/IN_M;right=(y1-c)/IN_M
+                else:left=(c-y0)/IN_M;right=(d-y0)/IN_M
+            elif abs(a-x0)<.001:
+                key='W'
+                if reverse_short:left=(c-y0)/IN_M;right=(d-y0)/IN_M
+                else:left=(y1-d)/IN_M;right=(y1-c)/IN_M
+            else:continue
+            # Revit export has duplicate coincident frame objects; deduplicate by position.
+            if not any(abs(left-xy[0])<.25 and abs(right-xy[1])<.25 for xy in out[key]):
+                out[key].append((left,right))
+        return out
+
+    def compare(fbx_frames):
+        result={}
+        for face in ('S','E','N','W'):
+            drawn=[tuple(q['rect'][i] for i in (0,2)) for q in data['openings'] if q['face']==face
+                   and abs(q['rect'][2]-q['rect'][0]-24)<.25]
+            frames=fbx_frames[face]
+            matched=lambda a,b:abs(a[0]-b[0])<.25 and abs(a[1]-b[1])<.25
+            result[face]={'cad_24in_openings':len(drawn),'fbx_fixed_typ_frames':len(frames),
+               'cad_without_matching_frame_in':[[round(v,2) for v in a] for a in drawn if not any(matched(a,b) for b in frames)],
+               'frame_without_matching_cad_opening_in':[[round(v,2) for v in b] for b in frames if not any(matched(a,b) for a in drawn)]}
+        return result
+
+    discrepancy=compare(classify(False))
+    reversed_check=compare(classify(True))
+    orientation={'shipped':'short-face local x increases with Y',
+                 'shipped_exact_faces':sorted(f for f in ('S','E','N','W')
+                     if not discrepancy[f]['cad_without_matching_frame_in']
+                     and not discrepancy[f]['frame_without_matching_cad_opening_in']),
+                 'rejected_variant':'short-face local x reversed',
+                 'rejected_exact_faces':sorted(f for f in ('S','E','N','W')
+                     if not reversed_check[f]['cad_without_matching_frame_in']
+                     and not reversed_check[f]['frame_without_matching_cad_opening_in']),
+                 'rejected_variant_discrepancy':reversed_check}
     scene=bpy.context.scene
     scene['module2_status']='UNPROMOTED / GEOMETRY ONLY / FRAME MISMATCHES / NOT FOR PRODUCTION'
     scene['module2_source_sha256']=hashlib.sha256(geo.read_bytes()).hexdigest()
@@ -243,12 +307,24 @@ def main():
        'cladding_origin_m':[x0,y0,z0],'cladding_extents_in':data['faces'],
        'counts':dict(counts),'openings_not_modelled':data['per_face_openings'],
        'strip_flush_edges':flush_edges,
+       'strips_flush_on_two_edges':sorted(c for c,v in flush_counts.items() if v==2),
        'door_infill_strips':sorted(door_infill),
        'window_frame_check':discrepancy,
+       'frame_orientation_check':orientation,
        'strip_convention':'An opening-adjacent strip edge is flush with no 1/4-in inset; the other strip edges are inset 1/4 in. This reproduces 50 of the 51 accepted Module 1 strips, all of them window jambs. The three door-infill strips (E-S001 and E-S002 at 42x18 in, W-S001 at 42x18.25 in) are flush on their top edge because the opening is above them; the single accepted door-infill precedent ER2C15 is instead flush on its right edge with its opening above. That one-plate divergence is unresolved and waits on Dario, so the exact infill convention is NOT claimed.',
        'reproducibility':'The geometry JSON reproduces byte-for-byte from its inputs. The .blend and PNG containers embed paths and metadata, so their manifest hashes are as-built provenance, not a reproducibility check. The verifier reopens the saved .blend in a fresh process and compares meshes, context and placement against the accepted baseline.',
-       'note':'Fixed Typ check covers only 24-inch window-frame subsets. Door and other frame subcomponents are not validated. Existing FBX context, frames, and accepted Module 1 objects are unchanged.'}
+       'note':'Fixed Typ check covers 24-inch window-frame subsets. The verifier additionally matches 35.75-48.25-inch openings to Hollow Metal door objects by in-plane centre, comparing position only: door width and head height are not compared. Other frame subcomponents are not validated. Existing FBX context, frames, and accepted Module 1 objects are unchanged.'}
+    # The directory was checked at start-up; re-check it here because every write below goes
+    # through it and mkdir(exist_ok=True) accepts a symlink planted in the meantime. The run
+    # spends seconds between the start-up check and this point.
+    if out.is_symlink():raise ValueError('Refusing symlinked output directory')
+    if (ROOT/'build').is_symlink():raise ValueError('Refusing symlinked build/ root')
     out.mkdir(parents=True,exist_ok=True)
+    if out.is_symlink() or not out.is_dir() or (ROOT/'build').is_symlink():
+        raise ValueError('Refusing redirected output directory')
+    if not out.resolve().is_relative_to((ROOT/'build').resolve()):
+        raise ValueError('Output directory escaped build/')
+    capture_dir(out)
     blend=out/'MODULE2_PRELIMINARY_FIT.blend'
     blend_tmp=temp_for(blend)
     try:

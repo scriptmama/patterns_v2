@@ -40,6 +40,7 @@
     "W": 4
   },
   "strip_flush_edges": 57,
+  "strips_flush_on_two_edges": [],
   "door_infill_strips": [
     "E-S001",
     "E-S002",
@@ -76,7 +77,77 @@
       "frame_without_matching_cad_opening_in": []
     }
   },
+  "frame_orientation_check": {
+    "shipped": "short-face local x increases with Y",
+    "shipped_exact_faces": [
+      "N",
+      "S",
+      "W"
+    ],
+    "rejected_variant": "short-face local x reversed",
+    "rejected_exact_faces": [
+      "N",
+      "S"
+    ],
+    "rejected_variant_discrepancy": {
+      "S": {
+        "cad_24in_openings": 13,
+        "fbx_fixed_typ_frames": 13,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": []
+      },
+      "E": {
+        "cad_24in_openings": 0,
+        "fbx_fixed_typ_frames": 1,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": [
+          [
+            349.38,
+            373.38
+          ]
+        ]
+      },
+      "N": {
+        "cad_24in_openings": 11,
+        "fbx_fixed_typ_frames": 11,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": []
+      },
+      "W": {
+        "cad_24in_openings": 3,
+        "fbx_fixed_typ_frames": 3,
+        "cad_without_matching_frame_in": [
+          [
+            351.37,
+            375.37
+          ],
+          [
+            435.37,
+            459.37
+          ],
+          [
+            519.37,
+            543.37
+          ]
+        ],
+        "frame_without_matching_cad_opening_in": [
+          [
+            165.38,
+            189.38
+          ],
+          [
+            249.37,
+            273.37
+          ],
+          [
+            81.37,
+            105.37
+          ]
+        ]
+      }
+    }
+  },
   "strip_convention": "An opening-adjacent strip edge is flush with no 1/4-in inset; the other strip edges are inset 1/4 in. This reproduces 50 of the 51 accepted Module 1 strips, all of them window jambs. The three door-infill strips (E-S001 and E-S002 at 42x18 in, W-S001 at 42x18.25 in) are flush on their top edge because the opening is above them; the single accepted door-infill precedent ER2C15 is instead flush on its right edge with its opening above. That one-plate divergence is unresolved and waits on Dario, so the exact infill convention is NOT claimed.",
   "reproducibility": "The geometry JSON reproduces byte-for-byte from its inputs. The .blend and PNG containers embed paths and metadata, so their manifest hashes are as-built provenance, not a reproducibility check. The verifier reopens the saved .blend in a fresh process and compares meshes, context and placement against the accepted baseline.",
-  "note": "Fixed Typ check covers only 24-inch window-frame subsets. Door and other frame subcomponents are not validated. Existing FBX context, frames, and accepted Module 1 objects are unchanged."
+  "note": "Fixed Typ check covers 24-inch window-frame subsets. The verifier additionally matches 35.75-48.25-inch openings to Hollow Metal door objects by in-plane centre, comparing position only: door width and head height are not compared. Other frame subcomponents are not validated. Existing FBX context, frames, and accepted Module 1 objects are unchanged."
 }

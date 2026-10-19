@@ -43,12 +43,36 @@ def temp_for(target):
     return target.with_name('.%s.%s%s'%(target.stem,secrets.token_hex(16),target.suffix))
 
 def prepare_dir(path,label):
-    """Refuse a symlinked directory; mkdir(exist_ok=True) silently accepts one."""
-    if path.is_symlink():
-        raise SystemExit('refusing symlinked %s: %s'%(label,path))
+    """Refuse a symlinked directory or a symlinked build root.
+
+    mkdir(exist_ok=True) silently accepts a symlink-to-directory, and checking only the leaf
+    misses a link planted at the build root: mkdir(parents=True) would then create the leaf
+    inside the link target and every later write, including the pre-copy unlink loop, would
+    act on the foreign directory.
+    """
+    # Every component from the REPOSITORY down, not just the leaf and the build root: a link
+    # at an intermediate level (intake/nsfsumr-2026-10) still lets mkdir(parents=True) create
+    # the leaf inside the link target before any later check would notice. The walk stops at
+    # REPO on purpose: above it, /var and /tmp are symlinks on macOS, and refusing those would
+    # reject every legitimate temporary directory.
+    inside=path.is_relative_to(REPO)
+    if inside:
+        chain=[path]
+        while chain[-1]!=REPO and chain[-1].parent!=chain[-1]:
+            chain.append(chain[-1].parent)
+        if chain[-1]!=REPO:chain=[path]
+    else:
+        # Outside the repository only the leaf is ours to police; walking further would trip
+        # over /var and /tmp, which are symlinks on macOS.
+        chain=[path]
+    for parent in reversed(chain):
+        if parent.is_symlink():
+            raise SystemExit('refusing symlinked %s component: %s'%(label,parent))
     path.mkdir(parents=True,exist_ok=True)
     if path.is_symlink() or not path.is_dir():
         raise SystemExit('refusing redirected %s: %s'%(label,path))
+    if inside and path.resolve()!=path:
+        raise SystemExit('refusing %s that resolves elsewhere: %s'%(label,path))
     return path
 
 def copy_atomic(src,target):
@@ -77,6 +101,9 @@ def write_atomic(target,text):
         except FileNotFoundError:pass
 
 def main():
+    # Guard the repository build root itself, before the unlink loop can follow it.
+    if (REPO/'build').is_symlink():
+        raise SystemExit('refusing symlinked build root: %s'%(REPO/'build'))
     prepare_dir(BUILD,'build directory')
     for name in NAMES:
         (BUILD/name).unlink(missing_ok=True)
@@ -97,9 +124,12 @@ def main():
               'artifacts_sha256':{n:hashlib.sha256((PKG/n).read_bytes()).hexdigest() for n in NAMES},
               'generator_sha256':{str(p.relative_to(REPO)):
                   hashlib.sha256(p.read_bytes()).hexdigest() for p in
-                  (REPO/'intake/nsfsumr-2026-10/derive_module2_fit.py',
+                  (REPO/'scripts/blender/face_anchor.py',
+                   REPO/'scripts/blender/_anchor_wiring_probe_m2.py',
+                  REPO/'intake/nsfsumr-2026-10/derive_module2_fit.py',
                    REPO/'intake/nsfsumr-2026-10/build_module2_fit.py',
                    REPO/'intake/nsfsumr-2026-10/test_module2_fit.py',
+                   REPO/'intake/nsfsumr-2026-10/test_face_anchor.py',
                    REPO/'scripts/blender/fit_module2.py',
                    REPO/'scripts/blender/verify_module2_fit.py')}}
     write_atomic(PKG/'manifest.json',json.dumps(manifest,indent=2)+'\n')
