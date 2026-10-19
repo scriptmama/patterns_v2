@@ -1,0 +1,124 @@
+{
+  "status": "UNPROMOTED / GEOMETRY ONLY / NO WINDOWS ON THIS MODULE / NOT FOR PRODUCTION",
+  "source_sha256": {
+    "SOUTH": "c875c9aa0a2d415d2bbedbb78d8fff335c907c6f938f9f0f41e75f128f613b5a",
+    "EAST": "e7d457c3695c1af4f48c1f6708a5d575e98b5065251e0278c189c66bb7916f3c",
+    "NORTH": "9ed59f416e05604f3147a807927b721bb804ce454b4792f1a74a80fb3fccf88b",
+    "WEST": "53cf3c410f020bd63d3cb7e70cdb5b9da02f8c5f3ebcddadb4d4022fee9a5a40"
+  },
+  "geometry_sha256": "75ead7a912a52f22a97d867e3e5c566843a2ea73138cd889f2a0f2e666486858",
+  "base_blend_sha256": "ea1bc504965f3a51930521820220892272473a4ceb73fb812e2fe2c06332a443",
+  "roof_object": "Basic Roof Roof Assembly_Elevated Structures [865285]",
+  "roof_bbox_m": [
+    109.26127624511719,
+    146.21827697753906,
+    -0.7217458486557007,
+    15.146904945373535,
+    11.277600288391113,
+    12.093939781188965
+  ],
+  "cladding_origin_m": [
+    109.26127624511719,
+    -0.7217458486557007,
+    5.715000152587891
+  ],
+  "cladding_extents_in": {
+    "S": 1455.0,
+    "E": 624.7499999998965,
+    "N": 1455.000000000002,
+    "W": 624.7499999999845
+  },
+  "counts": {
+    "panel": 410,
+    "wedge": 30,
+    "strip": 9
+  },
+  "openings_not_modelled": {
+    "S": 0,
+    "E": 0,
+    "N": 4,
+    "W": 1
+  },
+  "strip_flush_edges": 9,
+  "strips_flush_on_two_edges": [],
+  "door_infill_strips": [
+    "N-S001",
+    "N-S002",
+    "N-S005",
+    "N-S006",
+    "N-S007",
+    "N-S008",
+    "W-S001"
+  ],
+  "window_frame_check": {
+    "S": {
+      "cad_24in_openings": 0,
+      "fbx_fixed_typ_frames": 0,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    },
+    "E": {
+      "cad_24in_openings": 0,
+      "fbx_fixed_typ_frames": 0,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    },
+    "N": {
+      "cad_24in_openings": 0,
+      "fbx_fixed_typ_frames": 0,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    },
+    "W": {
+      "cad_24in_openings": 0,
+      "fbx_fixed_typ_frames": 0,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    }
+  },
+  "frame_orientation_check": {
+    "shipped": "short-face local x increases with Y",
+    "shipped_exact_faces": [
+      "E",
+      "N",
+      "S",
+      "W"
+    ],
+    "rejected_variant": "short-face local x reversed",
+    "rejected_exact_faces": [
+      "E",
+      "N",
+      "S",
+      "W"
+    ],
+    "rejected_variant_discrepancy": {
+      "S": {
+        "cad_24in_openings": 0,
+        "fbx_fixed_typ_frames": 0,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": []
+      },
+      "E": {
+        "cad_24in_openings": 0,
+        "fbx_fixed_typ_frames": 0,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": []
+      },
+      "N": {
+        "cad_24in_openings": 0,
+        "fbx_fixed_typ_frames": 0,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": []
+      },
+      "W": {
+        "cad_24in_openings": 0,
+        "fbx_fixed_typ_frames": 0,
+        "cad_without_matching_frame_in": [],
+        "frame_without_matching_cad_opening_in": []
+      }
+    }
+  },
+  "strip_convention": "An opening-adjacent strip edge is flush with no 1/4-in inset; the other strip edges are inset 1/4 in. This reproduces 50 of the 51 accepted Module 1 strips, all of them window jambs. The door-infill strips (N-S001, N-S002, N-S005, N-S006, N-S007, N-S008, W-S001) are flush on their top edge because the opening is above them. The single accepted Module 1 door-infill precedent ER2C15 is instead flush on its right edge with its opening above, so the exact infill convention is NOT claimed.",
+  "reproducibility": "The geometry JSON reproduces byte-for-byte from its inputs. The .blend and PNG containers embed paths and metadata, so their manifest hashes are as-built provenance, not a reproducibility check. The verifier reopens the saved .blend in a fresh process and compares meshes, context and placement against the accepted baseline.",
+  "note": "The Fixed Typ check covers 24-inch window-frame subsets. The verifier additionally matches 35.75-84.25-inch openings to Hollow Metal door objects by in-plane centre, comparing position only: door width and head height are not compared. Other frame subcomponents are not validated. Existing FBX context, frames, and accepted Module 1 objects are unchanged."
+}

@@ -1,0 +1,31 @@
+{
+  "status": "UNPROMOTED / PRELIMINARY / NOT FOR PRODUCTION",
+  "source_directory": "../selected/MODULE 04",
+  "artifacts_sha256": {
+    "module4_geometry.json": "75ead7a912a52f22a97d867e3e5c566843a2ea73138cd889f2a0f2e666486858",
+    "fit_report.json": "b17aa6f38d8b47aca064045707ccce1bb76a205d30288caf798a41ce03b5a433",
+    "MODULE4_PRELIMINARY_FIT.blend": "43ac8e3aabf787b5760bb9b13132440e92b3f2509e6c427818a8db6175916b06",
+    "MODULE4_CONTEXT_SW.png": "b3eaedf4aa9e2bfe5b2ab60036ca0ff7b9f3c0e9b71bee438b7bb0d5317d8ce2",
+    "proof_projections.json": "c55f5d0013af8bd9ba2786dbcc594feb1600963cf4fb79af38aaae72ceb845c9",
+    "MODULE4_PROOF_S.png": "4f99c3b6fbda9d7d2ee42d9e3ce5ff7caa48859bbf3af44fbdb904c936f6766f",
+    "MODULE4_PROOF_E.png": "c8740f0134af4e9b9ff44c8c876e159c6052bfa2f8f21826c2cd966e6e8f5b56",
+    "MODULE4_PROOF_N.png": "947f94d9aeda801cd021a68ac7c5370b617909681feb0af74827a4f52e15cbdd",
+    "MODULE4_PROOF_W.png": "db6b042ae13e94be02a3079764206e12570af490524fdf232fb2a20276b88be9",
+    "MODULE4_CONTROL_S.png": "a076bd8e5641788c4993aa9d05448eb8a3437cfa2c85f8b79183647e8ddbebcf",
+    "MODULE4_CONTROL_E.png": "b19137234c1fd6f5cd9d1bb9cb72bdc2866e7f3d255c8a375afa10d98a67ebd2",
+    "MODULE4_CONTROL_N.png": "0b9715d8ca96ba3b63ab3aba91c1096068ae9e418344585cbeb5f4c93f6b9248",
+    "MODULE4_CONTROL_W.png": "ad9297bf7a40089641b12e5f79759a4d3df983122d1eba089963b7d5d9417a4b"
+  },
+  "generator_sha256": {
+    "scripts/runtime_safety.py": "e07b7579fb059dd753d86dc78a59973aab68dcfeccac75d414337c37f1c22315",
+    "scripts/blender/face_anchor.py": "b401507a4dd6878b51bf6a2b690a694884c16ae0f614176d5baad885591408df",
+    "scripts/blender/_anchor_wiring_probe_m4.py": "e6d84b6c45657afa16f398ee4f8ab6644b60fe00d73640890953f2621c6f84e3",
+    "intake/nsfsumr-2026-10/fitlib.py": "81bbc2c064fa0741f6bf5e32487d8cbfc3f53954e86b4edbc818728d796bcf6f",
+    "intake/nsfsumr-2026-10/derive_module4_fit.py": "dddaaab09f85759c98be2910b757d890a9876eaae4ee0d0a50f822a2f8a2ca1e",
+    "intake/nsfsumr-2026-10/build_module4_fit.py": "38d310292cab1e97608f7dd7272222505caa747525b6a687f1b62005c12d867d",
+    "intake/nsfsumr-2026-10/test_module4_fit.py": "66d3e5b61306e501e789e6852522d25fcaf68b98766e12faca9457c5c614db5b",
+    "intake/nsfsumr-2026-10/test_face_anchor.py": "40ed2d0fc6ac7f368533c7e60a72444d41e3edfad2354b94c7f73aa3ec5e03ac",
+    "scripts/blender/fit_module4.py": "2aa24665b0d7c292c959cdc083b23a4ebe3cfe1cfc4235252b3b5bb8b6bfaf77",
+    "scripts/blender/verify_module4_fit.py": "666ea67fb45608478d1287deae811cd4375ec6f746587d59943709c63d6a97c5"
+  }
+}
