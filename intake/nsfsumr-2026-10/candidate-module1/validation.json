@@ -1,0 +1,61 @@
+{
+  "source_rectangles_unmatched": [],
+  "candidate_rectangles_unmatched": [],
+  "selected_source_hash_mismatches": [],
+  "roof_wedges_match_accepted_source": true,
+  "changed_codes": [
+    "ER2C15",
+    "ER2C16",
+    "NR2C23",
+    "NR2C24",
+    "NR2C25",
+    "WR2C10",
+    "WR2C11"
+  ],
+  "front_opening_overlap_in2": 0.0,
+  "front_front_overlap_in2": 0.0,
+  "all_physical_overlap_in2": 0.0,
+  "roof_opening_overlap_in2": 0.0,
+  "opening_nominal_overlap_count": 4,
+  "opening_nominal_overlaps": [
+    [
+      "ER2C17",
+      "ER2C16",
+      2.25
+    ],
+    [
+      "ER3C21",
+      "ER2C16",
+      3.375
+    ],
+    [
+      "ER2C14",
+      "ER2C16",
+      2.25
+    ],
+    [
+      "ER3C20",
+      "ER2C16",
+      3.375
+    ]
+  ],
+  "east_door_jamb_clearance_in": [
+    0.1875,
+    0.1875
+  ],
+  "east_sill_to_opening_clearance_in": 0.25,
+  "seam_row_checks": 16,
+  "piece_counts": {
+    "panel": 334,
+    "strip": 51,
+    "wedge": 37,
+    "opening": 28
+  },
+  "accepted_source_sha256": {
+    "raw_pieces.json": "6e05c0e8327e51346c0105f00abbe8a807a2a0c4a8743aa98bfea38748fe7146",
+    "model_pieces.json": "370ee360754efb2b0bfc720c77806526382adfc7a6dd8ee4c49a33681b5e2061",
+    "perimeter_pieces.json": "5b8892f25915ea562d4ce1f1e1463e492d8eb6f483d2f75f678993c56095117a"
+  },
+  "accepted_source_tree_unchanged": true,
+  "warning": "East jamb clearance is 3/16 in, not the formerly assumed 1/4 in; physical joint detail remains unapproved."
+}

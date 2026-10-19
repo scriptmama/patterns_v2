@@ -3,11 +3,15 @@ Only isolated composition/preview data are written. No geometry engine is modifi
 """
 from pathlib import Path
 from collections import Counter
+from contextlib import contextmanager
 import copy
 import hashlib
 import json
 import math
+import os
 import random
+import secrets
+import stat
 import html
 import sys
 
@@ -36,7 +40,28 @@ def _parse_args():
 
 _ARGS = _parse_args()
 ROOT = validate_output_dir(_ARGS.output_dir, SCRIPTS_DIR.parent)
-ROOT.mkdir(parents=True, exist_ok=True)
+_inherited_fd = os.environ.get('SUMR_OUTPUT_DIR_FD')
+if _inherited_fd is None:
+    ROOT.mkdir(parents=True, exist_ok=True)
+    OUT_FD = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+else:
+    OUT_FD = int(_inherited_fd)
+if not stat.S_ISDIR(os.fstat(OUT_FD).st_mode):
+    raise RuntimeError('Renderer output descriptor is not a directory')
+
+@contextmanager
+def output_file(name, mode):
+    """Anchor all output to the opened directory, not mutable pathname components."""
+    temp = f'.{name}.{secrets.token_hex(16)}.tmp'
+    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                 0o600, dir_fd=OUT_FD)
+    try:
+        with os.fdopen(fd, mode, encoding='utf-8' if mode=='w' else None) as stream:
+            yield stream
+        os.replace(temp, name, src_dir_fd=OUT_FD, dst_dir_fd=OUT_FD)
+    finally:
+        try:os.unlink(temp, dir_fd=OUT_FD)
+        except FileNotFoundError:pass
 SOURCE = Path(_ARGS.model).resolve()
 RAW = Path(_ARGS.raw).resolve()
 SOUTH = Path(_ARGS.south).resolve()
@@ -392,9 +417,11 @@ for i,face in enumerate(ORDER):
             pixel_checks.append({'join':face+'|'+nxt,'row':row+1,'fraction':fraction,'rgb':a,'match':True})
 
 joint=render(True);plain=render(False)
-joint.save(ROOT/'MODULE1_unfolded_panelized.png');plain.save(ROOT/'MODULE1_unfolded_colour_field.png')
+with output_file('MODULE1_unfolded_panelized.png','wb') as stream:joint.save(stream,format='PNG')
+with output_file('MODULE1_unfolded_colour_field.png','wb') as stream:plain.save(stream,format='PNG')
 sheet=Image.new('RGB',(joint.width,joint.height+plain.height+14),'#E6E9EB')
-sheet.paste(joint,(0,0));sheet.paste(plain,(0,joint.height+14));sheet.save(ROOT/'MODULE1_unfolded_comparison.png')
+sheet.paste(joint,(0,0));sheet.paste(plain,(0,joint.height+14))
+with output_file('MODULE1_unfolded_comparison.png','wb') as stream:sheet.save(stream,format='PNG')
 
 # Zoomable vector sheet from the same piece records, with real wedges and openings.
 svg_w=PERIMETER+80;svg_h=RIDGE*2+170
@@ -420,12 +447,13 @@ for index,joints in enumerate((True,False)):
         x=30+offsets[f]
         out.append(f'<text x="{x+5}" y="{oy-8}" font-family="Arial" font-size="11">{NAMES[f]} / {widths[f]} in</text>')
         if f!='S':out.append(f'<line x1="{x}" x2="{x}" y1="{oy}" y2="{oy+RIDGE}" stroke="#9D5D43" stroke-width="0.7"/>')
-out.append('</svg>');(ROOT/'MODULE1_unfolded.svg').write_text('\n'.join(out))
+out.append('</svg>')
+with output_file('MODULE1_unfolded.svg','w') as stream:stream.write('\n'.join(out))
 
 result=copy.deepcopy(MODEL)
 result.update(name='Study 04 full Module 1 perimeter',units='inches',order=ORDER,reversed=[],palette=PAL,pieces=pieces,
               pattern_notes='One continuous periodic developed field; S retained exactly; all corners checked.')
-(ROOT/'perimeter_pieces.json').write_text(json.dumps(result,indent=2))
+with output_file('perimeter_pieces.json','w') as stream:stream.write(json.dumps(result,indent=2))
 manifest={'sources_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (SOURCE,RAW,SOUTH)},
           'geometry_preserved':True,'south_study04_preserved':True,'piece_counts':dict(Counter(p['kind'] for p in pieces)),
           'perimeter_in':PERIMETER,'order':ORDER,'seam_checks':seams,'seam_pixel_checks':pixel_checks,
@@ -434,6 +462,6 @@ manifest={'sources_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() fo
           'no_random_pale_lower_rows':True,'wedges_inherit_top_edge':True,
           'composition_guides':GUIDES,'face_columns':{f:len(columns[f])-1 for f in ORDER},
           'scope':'Colour/pattern continuity and preserved geometry, not a fabrication type/cost certification.'}
-(ROOT/'verification.json').write_text(json.dumps(manifest,indent=2))
+with output_file('verification.json','w') as stream:stream.write(json.dumps(manifest,indent=2))
 print(json.dumps({k:manifest[k] for k in ('piece_counts','perimeter_in','corner_row_matches','corner_pixel_matches',
                                        'geometry_preserved','south_study04_preserved','no_random_pale_lower_rows')},indent=2))

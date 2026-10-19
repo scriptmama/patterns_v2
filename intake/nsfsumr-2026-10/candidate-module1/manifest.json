@@ -1,0 +1,70 @@
+{
+  "status": "UNPROMOTED / PRELIMINARY / NOT FOR PRODUCTION",
+  "source": "intake/nsfsumr-2026-10/selected",
+  "generator_sha256": "a4f1760d46331526c9aebb0ea5b70e11a297b3417f5079da81637c31bad58221",
+  "unfold_generator_sha256": "c6bececdf7ce50e543c5833dee1a7eef37c1370e975c3227890db13f195c5d94",
+  "selected_module1_dxf": [
+    {
+      "module": 1,
+      "face": "SOUTH",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_SOUTH.dxf",
+      "sha256": "279ba56a054cd4a1c7f711d1b5ad06ba908076628b6d7e0882f4dd22332d6a52",
+      "bytes": 175040,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_SOUTH.dxf"
+    },
+    {
+      "module": 1,
+      "face": "EAST",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_EAST rev.dxf",
+      "sha256": "9e0b44e0246aaf100b865198b2600719b93ee9440d1699f52dcf2f622be81e4c",
+      "bytes": 159256,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_EAST rev.dxf",
+      "superseded_in_inbox": {
+        "path": "MODULE 01/MODULE_01-ELEVATION_EAST.dxf",
+        "sha256": "207b27e44832ebdd1fe59610d0a0e3c46a1a8a3b9c49743aff9a2cc0576323b0"
+      }
+    },
+    {
+      "module": 1,
+      "face": "NORTH",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_NORTH rev.dxf",
+      "sha256": "d5f2fab403d117c1cffae14988c42e5d6989769b5e0805b053e701ae3aa41bcc",
+      "bytes": 167144,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_NORTH rev.dxf",
+      "superseded_in_inbox": {
+        "path": "MODULE 01/MODULE_01-ELEVATION_NORTH.dxf",
+        "sha256": "1a0a3d78c4bab644ad8eb2411c7d39b9f1b72e6e2f07ac03ee5ef03c4de34b63"
+      }
+    },
+    {
+      "module": 1,
+      "face": "WEST",
+      "selected": "selected/MODULE 01/MODULE_01-ELEVATION_WEST.dxf",
+      "sha256": "522b8d32c5a86fa0507b16a3d57cedcdce53155811320dd8e92926a6747db2db",
+      "bytes": 244708,
+      "supplied_path": "MODULE 01/MODULE_01-ELEVATION_WEST.dxf"
+    }
+  ],
+  "changed_codes": [
+    "ER2C15",
+    "ER2C16",
+    "NR2C23",
+    "NR2C24",
+    "NR2C25",
+    "WR2C10",
+    "WR2C11"
+  ],
+  "artifacts": {
+    "raw_pieces.json": "7e1b002674d1c3b7f8e61f1f993bb509cedffee7ce5323d44bf335170aff391f",
+    "model_pieces.json": "396f3e416c3da17b993854031d48dca8f18ab28bff0b77409309795d5a0a9dd2",
+    "validation.json": "43c1ce9e849800745ff15125a68152f6bda5a5c099f55f575d7a78c5e35c2e49",
+    "perimeter_pieces.json": "d47e6d42a9b3c137178972c81e184499b099ccd23d87faa40e9c1be9de21590a",
+    "perimeter_verification.json": "9c9cc017a65cb2d6587a554d40eb52be1f9025d6975b3febc958d3c9d7b0de59",
+    "MODULE1_unfolded_comparison.png": "c85190bbb4d3b3ec1c67f39631286f21ecd229884b28265a52796c08d25db764",
+    "MODULE1_unfolded.svg": "8684b022b6f3bfcb11c5d65658d44c34db4ad3f85170dc4f28e105688a49df98"
+  },
+  "design_note": "Study 04 re-fit changes only WR2C10 diagonal in addition to seven geometry records; Dario accepts 3/16 in east-jamb clearance for this candidate.",
+  "jamb_clearance_approved_by_dario_in": 0.1875,
+  "remaining_gate": "Live model fit and frame integration before any accepted-baseline promotion; fabrication and NSF/client approval are separate.",
+  "approval_gate": "East-jamb clearance approved for this unpromoted candidate only; not a blanket approval of 3D fit or manufacturing."
+}

@@ -1,0 +1,2506 @@
+{
+  "sources_sha256": {
+    "model_pieces.json": "396f3e416c3da17b993854031d48dca8f18ab28bff0b77409309795d5a0a9dd2",
+    "raw_pieces.json": "7e1b002674d1c3b7f8e61f1f993bb509cedffee7ce5323d44bf335170aff391f",
+    "study_pieces.json": "392bd11fa98f0ccc10cdf4fa2666a1aad5c8ddd2c5c35479e39e8e4ccb339f71"
+  },
+  "geometry_preserved": true,
+  "south_study04_preserved": true,
+  "piece_counts": {
+    "panel": 334,
+    "strip": 51,
+    "wedge": 37,
+    "opening": 28
+  },
+  "perimeter_in": 3387.5,
+  "order": [
+    "S",
+    "E",
+    "N",
+    "W"
+  ],
+  "seam_checks": [
+    {
+      "join": "S|E",
+      "row_from_bottom": 1,
+      "left_code": "SR1C28",
+      "right_code": "ER1C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row_from_bottom": 2,
+      "left_code": "SR2C28",
+      "right_code": "ER2C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row_from_bottom": 3,
+      "left_code": "SR3C54",
+      "right_code": "ER3C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row_from_bottom": 4,
+      "left_code": "SR4C28",
+      "right_code": "ER4C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row_from_bottom": 1,
+      "left_code": "ER1C16",
+      "right_code": "NR1C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row_from_bottom": 2,
+      "left_code": "ER2C17",
+      "right_code": "NR2C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row_from_bottom": 3,
+      "left_code": "ER3C21",
+      "right_code": "NR3C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row_from_bottom": 4,
+      "left_code": "ER4C16",
+      "right_code": "NR4C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row_from_bottom": 1,
+      "left_code": "NR1C28",
+      "right_code": "WR1C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row_from_bottom": 2,
+      "left_code": "NR2C29",
+      "right_code": "WR2C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row_from_bottom": 3,
+      "left_code": "NR3C28",
+      "right_code": "WR3C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row_from_bottom": 4,
+      "left_code": "NR4C28",
+      "right_code": "WR4C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row_from_bottom": 1,
+      "left_code": "WR1C19",
+      "right_code": "SR1C01",
+      "left_colour": "deep blue",
+      "right_colour": "deep blue",
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row_from_bottom": 2,
+      "left_code": "WR2C20",
+      "right_code": "SR2C01",
+      "left_colour": "white",
+      "right_colour": "white",
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row_from_bottom": 3,
+      "left_code": "WR3C34",
+      "right_code": "SR3C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row_from_bottom": 4,
+      "left_code": "WR4C19",
+      "right_code": "SR4C01",
+      "left_colour": "polar white",
+      "right_colour": "polar white",
+      "match": true
+    }
+  ],
+  "seam_pixel_checks": [
+    {
+      "join": "S|E",
+      "row": 1,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 1,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 1,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 1,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 1,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 2,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 2,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 2,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 2,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 2,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 3,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 3,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 3,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 3,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 3,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 4,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 4,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 4,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 4,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "S|E",
+      "row": 4,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 1,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 1,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 1,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 1,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 1,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 2,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 2,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 2,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 2,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 2,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 3,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 3,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 3,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 3,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 3,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 4,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 4,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 4,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 4,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "E|N",
+      "row": 4,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 1,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 1,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 1,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 1,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 1,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 2,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 2,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 2,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 2,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 2,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 3,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 3,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 3,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 3,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 3,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 4,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 4,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 4,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 4,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "N|W",
+      "row": 4,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 1,
+      "fraction": 0.1,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 1,
+      "fraction": 0.25,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 1,
+      "fraction": 0.5,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 1,
+      "fraction": 0.75,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 1,
+      "fraction": 0.9,
+      "rgb": [
+        13,
+        50,
+        111
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 2,
+      "fraction": 0.1,
+      "rgb": [
+        240,
+        241,
+        243
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 2,
+      "fraction": 0.25,
+      "rgb": [
+        240,
+        241,
+        243
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 2,
+      "fraction": 0.5,
+      "rgb": [
+        240,
+        241,
+        243
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 2,
+      "fraction": 0.75,
+      "rgb": [
+        240,
+        241,
+        243
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 2,
+      "fraction": 0.9,
+      "rgb": [
+        240,
+        241,
+        243
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 3,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 3,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 3,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 3,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 3,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 4,
+      "fraction": 0.1,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 4,
+      "fraction": 0.25,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 4,
+      "fraction": 0.5,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 4,
+      "fraction": 0.75,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    },
+    {
+      "join": "W|S",
+      "row": 4,
+      "fraction": 0.9,
+      "rgb": [
+        183,
+        217,
+        229
+      ],
+      "match": true
+    }
+  ],
+  "corner_row_matches": 16,
+  "corner_pixel_matches": 80,
+  "seed": 20261010,
+  "new_face_variation": [
+    {
+      "code": "ER1C14",
+      "face": "E",
+      "triangle": "a",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "ER3C16",
+      "face": "E",
+      "triangle": "b",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "ER3C18",
+      "face": "E",
+      "triangle": "b",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "ER4C03",
+      "face": "E",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "ER1C04",
+      "face": "E",
+      "triangle": "a",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "ER2C08",
+      "face": "E",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "ER2C12",
+      "face": "E",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "corten steel",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "ER3C15",
+      "face": "E",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "ER2C09",
+      "face": "E",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "ER4C12",
+      "face": "E",
+      "triangle": "b",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "ER2C05",
+      "face": "E",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "ER2C10",
+      "face": "E",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "NR1C11",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "NR4C15",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR2C15",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "ocher",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "NR2C16",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "ocher",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "NR4C05",
+      "face": "N",
+      "triangle": "b",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR4C10",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR1C04",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "coral brown",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "NR3C20",
+      "face": "N",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "NR4C07",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR3C14",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "NR4C23",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR1C24",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "corten steel",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "NR4C11",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR2C08",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "NR1C06",
+      "face": "N",
+      "triangle": "a",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "NR3C23",
+      "face": "N",
+      "triangle": "b",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "NR4C26",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "NR1C25",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "NR2C24",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "NR3C11",
+      "face": "N",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "NR2C18",
+      "face": "N",
+      "triangle": "a",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "NR4C06",
+      "face": "N",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "WR2C07",
+      "face": "W",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "WR4C04",
+      "face": "W",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "WR1C05",
+      "face": "W",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "WR4C12",
+      "face": "W",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "WR2C03",
+      "face": "W",
+      "triangle": "a",
+      "role": "warm",
+      "from": "sand",
+      "to": "ocher",
+      "row_from_bottom": 2
+    },
+    {
+      "code": "WR4C08",
+      "face": "W",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "WR4C17",
+      "face": "W",
+      "triangle": "b",
+      "role": "sky",
+      "from": "polar white",
+      "to": "white",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "WR3C13",
+      "face": "W",
+      "triangle": "b",
+      "role": "intermediate",
+      "from": "white",
+      "to": "polar white",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "WR3C17",
+      "face": "W",
+      "triangle": "b",
+      "role": "warm",
+      "from": "clay",
+      "to": "terracota",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "WR3C18",
+      "face": "W",
+      "triangle": "a",
+      "role": "warm",
+      "from": "clay",
+      "to": "corten steel",
+      "row_from_bottom": 3
+    },
+    {
+      "code": "WR4C03",
+      "face": "W",
+      "triangle": "a",
+      "role": "sky",
+      "from": "polar white",
+      "to": "polar grey",
+      "row_from_bottom": 4
+    },
+    {
+      "code": "WR1C16",
+      "face": "W",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 1
+    },
+    {
+      "code": "WR1C14",
+      "face": "W",
+      "triangle": "b",
+      "role": "foreground",
+      "from": "deep blue",
+      "to": "blue",
+      "row_from_bottom": 1
+    }
+  ],
+  "boundary_constraints": [
+    {
+      "code": "ER1C16",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "ER2C17",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "ER3C21",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "ER4C16",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "ER1C01",
+      "edge_colours": {
+        "False": "polar white"
+      }
+    },
+    {
+      "code": "ER2C01",
+      "edge_colours": {
+        "False": "polar white"
+      }
+    },
+    {
+      "code": "ER3C01",
+      "edge_colours": {
+        "False": "polar white"
+      }
+    },
+    {
+      "code": "ER4C01",
+      "edge_colours": {
+        "False": "polar white"
+      }
+    },
+    {
+      "code": "NR1C28",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "NR2C29",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "NR4C28",
+      "edge_colours": {
+        "True": "polar white"
+      }
+    },
+    {
+      "code": "NR3C28",
+      "edge_colours": {
+        "True": "polar white"
+      }
+    },
+    {
+      "code": "NR3C01",
+      "edge_colours": {
+        "False": "deep blue"
+      }
+    },
+    {
+      "code": "NR4C01",
+      "edge_colours": {
+        "False": "deep blue"
+      }
+    },
+    {
+      "code": "NR2C01",
+      "edge_colours": {
+        "False": "deep blue"
+      }
+    },
+    {
+      "code": "NR1C01",
+      "edge_colours": {
+        "False": "deep blue"
+      }
+    },
+    {
+      "code": "WR1C01",
+      "edge_colours": {
+        "False": "deep blue"
+      }
+    },
+    {
+      "code": "WR2C01",
+      "edge_colours": {
+        "False": "deep blue"
+      }
+    },
+    {
+      "code": "WR3C01",
+      "edge_colours": {
+        "False": "polar white"
+      }
+    },
+    {
+      "code": "WR4C01",
+      "edge_colours": {
+        "False": "polar white"
+      }
+    },
+    {
+      "code": "WR1C19",
+      "edge_colours": {
+        "True": "deep blue"
+      }
+    },
+    {
+      "code": "WR2C20",
+      "edge_colours": {
+        "True": "white"
+      }
+    },
+    {
+      "code": "WR3C34",
+      "edge_colours": {
+        "True": "polar white"
+      }
+    },
+    {
+      "code": "WR4C19",
+      "edge_colours": {
+        "True": "polar white"
+      }
+    }
+  ],
+  "no_random_pale_lower_rows": true,
+  "wedges_inherit_top_edge": true,
+  "composition_guides": [
+    [
+      "sand",
+      [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          6,
+          0
+        ]
+      ]
+    ],
+    [
+      "clay",
+      [
+        [
+          4,
+          0
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          12,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          10,
+          0
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          16,
+          0
+        ]
+      ]
+    ],
+    [
+      "coral brown",
+      [
+        [
+          16,
+          0
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          20,
+          0
+        ]
+      ]
+    ],
+    [
+      "clay",
+      [
+        [
+          20,
+          0
+        ],
+        [
+          23,
+          3
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          24,
+          0
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          28,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          28,
+          0
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          34,
+          0
+        ]
+      ]
+    ],
+    [
+      "clay",
+      [
+        [
+          33,
+          0
+        ],
+        [
+          37,
+          4
+        ],
+        [
+          41,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          39,
+          0
+        ],
+        [
+          42,
+          3
+        ],
+        [
+          45,
+          0
+        ]
+      ]
+    ],
+    [
+      "clay",
+      [
+        [
+          49,
+          0
+        ],
+        [
+          53,
+          4
+        ],
+        [
+          57,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          46,
+          0
+        ],
+        [
+          49,
+          3
+        ],
+        [
+          52,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          56,
+          0
+        ],
+        [
+          59,
+          3
+        ],
+        [
+          62,
+          0
+        ]
+      ]
+    ],
+    [
+      "coral brown",
+      [
+        [
+          62,
+          0
+        ],
+        [
+          64,
+          2
+        ],
+        [
+          66,
+          0
+        ]
+      ]
+    ],
+    [
+      "clay",
+      [
+        [
+          65,
+          0
+        ],
+        [
+          68,
+          3
+        ],
+        [
+          71,
+          0
+        ]
+      ]
+    ],
+    [
+      "sand",
+      [
+        [
+          73,
+          0
+        ],
+        [
+          76,
+          3
+        ],
+        [
+          79,
+          0
+        ]
+      ]
+    ],
+    [
+      "clay",
+      [
+        [
+          78,
+          0
+        ],
+        [
+          82,
+          4
+        ],
+        [
+          86,
+          0
+        ]
+      ]
+    ],
+    [
+      "coral brown",
+      [
+        [
+          85,
+          0
+        ],
+        [
+          87,
+          2
+        ],
+        [
+          89,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    ],
+    [
+      "polar grey",
+      [
+        [
+          8,
+          0
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          12,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          14,
+          0
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          20,
+          0
+        ]
+      ]
+    ],
+    [
+      "polar grey",
+      [
+        [
+          18,
+          0
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          22,
+          0
+        ]
+      ]
+    ],
+    [
+      "polar grey",
+      [
+        [
+          23,
+          0
+        ],
+        [
+          25,
+          2
+        ],
+        [
+          27,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          30,
+          0
+        ],
+        [
+          33,
+          3
+        ],
+        [
+          36,
+          0
+        ]
+      ]
+    ],
+    [
+      "polar grey",
+      [
+        [
+          38,
+          0
+        ],
+        [
+          41,
+          3
+        ],
+        [
+          44,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          47,
+          0
+        ],
+        [
+          50,
+          3
+        ],
+        [
+          53,
+          0
+        ]
+      ]
+    ],
+    [
+      "polar grey",
+      [
+        [
+          55,
+          0
+        ],
+        [
+          57,
+          2
+        ],
+        [
+          59,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          60,
+          0
+        ],
+        [
+          63,
+          3
+        ],
+        [
+          66,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          75,
+          0
+        ],
+        [
+          78,
+          3
+        ],
+        [
+          81,
+          0
+        ]
+      ]
+    ],
+    [
+      "polar grey",
+      [
+        [
+          81,
+          0
+        ],
+        [
+          83,
+          2
+        ],
+        [
+          85,
+          0
+        ]
+      ]
+    ],
+    [
+      "white",
+      [
+        [
+          89,
+          0
+        ],
+        [
+          91,
+          2
+        ],
+        [
+          93,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          2,
+          0
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          8,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          14,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          13,
+          0
+        ],
+        [
+          17,
+          4
+        ],
+        [
+          21,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          22,
+          0
+        ],
+        [
+          24,
+          2
+        ],
+        [
+          26,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          26,
+          0
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          28,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          30,
+          0
+        ],
+        [
+          33,
+          3
+        ],
+        [
+          36,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          35,
+          0
+        ],
+        [
+          37,
+          2
+        ],
+        [
+          39,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          40,
+          0
+        ],
+        [
+          44,
+          4
+        ],
+        [
+          48,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          48,
+          0
+        ],
+        [
+          50,
+          2
+        ],
+        [
+          52,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          53,
+          0
+        ],
+        [
+          54,
+          1
+        ],
+        [
+          55,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          58,
+          0
+        ],
+        [
+          61,
+          3
+        ],
+        [
+          64,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          65,
+          0
+        ],
+        [
+          66,
+          1
+        ],
+        [
+          67,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          70,
+          0
+        ],
+        [
+          73,
+          3
+        ],
+        [
+          76,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          76,
+          0
+        ],
+        [
+          78,
+          2
+        ],
+        [
+          80,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          80,
+          0
+        ],
+        [
+          83,
+          3
+        ],
+        [
+          86,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          86,
+          0
+        ],
+        [
+          87,
+          1
+        ],
+        [
+          88,
+          0
+        ]
+      ]
+    ],
+    [
+      "deep blue",
+      [
+        [
+          90,
+          0
+        ],
+        [
+          92,
+          2
+        ],
+        [
+          94,
+          0
+        ]
+      ]
+    ]
+  ],
+  "face_columns": {
+    "S": 28,
+    "E": 16,
+    "N": 28,
+    "W": 19
+  },
+  "scope": "Colour/pattern continuity and preserved geometry, not a fabrication type/cost certification."
+}
