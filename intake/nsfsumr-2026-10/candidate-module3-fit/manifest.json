@@ -1,0 +1,30 @@
+{
+  "status": "UNPROMOTED / PRELIMINARY / NOT FOR PRODUCTION",
+  "source_directory": "../selected/MODULE 03",
+  "artifacts_sha256": {
+    "module3_geometry.json": "2797d723cbd49430b714910b2b66cbcd27b8d6e2ded43a5041e473b0fea21444",
+    "fit_report.json": "2ef46ea2a658824fc90a6df598ffa521f5715e5af8e3f81dee312c1a08cc7a73",
+    "MODULE3_PRELIMINARY_FIT.blend": "fefeb87359c79134fd49171440863f2bf1e8d42a68893cc1d79dc5b520e45940",
+    "MODULE3_CONTEXT_SW.png": "92452953c257ec3e57d57446f4fc30d7c405b5f137fff4914df9fe59fd3b8dcc",
+    "proof_projections.json": "102b96e54e76732ac292d45c48b26596e33ef34733026e48d13910590a569b1a",
+    "MODULE3_PROOF_S.png": "6ccbaf85a3c12018283529f5090790d5472b6c9505725a6c0f08a35dbcd09287",
+    "MODULE3_PROOF_E.png": "206c47a5df746aa1adec97da539bb2b18f2ed2fdb1c64d9043560b1dfa9b1571",
+    "MODULE3_PROOF_N.png": "f25fbc1f3a9d964d48819bab79bc28b8725b92bddf97bf9fe7c417324d1d6e6e",
+    "MODULE3_PROOF_W.png": "e2998fc51985d222a51698b575948c438968df5c723362c6581e6e48a7a34c4a",
+    "MODULE3_CONTROL_S.png": "40d9bd87a34d954b92c5f918a1e94bfa64ec8f07e08bf565cc097fdd3586f4a5",
+    "MODULE3_CONTROL_E.png": "b2894710141bbae855fcca43643552641322fbfbee99e23796d7698ae2a8d1e7",
+    "MODULE3_CONTROL_N.png": "22ddbb4fd3f20358f3f0b0b162ca083a86270303bf30aae00dd776d18e8e73f3",
+    "MODULE3_CONTROL_W.png": "6a41e0bb4bd51ac688e8e015d925ddf9df47797db49009c4293cccd38a5389ef"
+  },
+  "generator_sha256": {
+    "scripts/blender/face_anchor.py": "b401507a4dd6878b51bf6a2b690a694884c16ae0f614176d5baad885591408df",
+    "scripts/blender/_anchor_wiring_probe_m3.py": "16912054d23c7bd42fb4b7aa4dae565c96825f411e8a0394c635f43e2965f72b",
+    "intake/nsfsumr-2026-10/fitlib.py": "81bbc2c064fa0741f6bf5e32487d8cbfc3f53954e86b4edbc818728d796bcf6f",
+    "intake/nsfsumr-2026-10/derive_module3_fit.py": "6b7d62136b4e2a5620bc04dc8ffb3b7db4ba5db63e87d98861ebf54b2e719fe1",
+    "intake/nsfsumr-2026-10/build_module3_fit.py": "ac5147e72c072979bbae8d06731a2759733291966a1b5143c66a286189ab1354",
+    "intake/nsfsumr-2026-10/test_module3_fit.py": "e62c0320121c56344f5fd9d786d908196385b0c7f994f558049b2127a4b65858",
+    "intake/nsfsumr-2026-10/test_face_anchor.py": "40ed2d0fc6ac7f368533c7e60a72444d41e3edfad2354b94c7f73aa3ec5e03ac",
+    "scripts/blender/fit_module3.py": "372ec5ecbe5ead1c68437bd29bf8b65f055ef5548e10df1efc784e39e79b8ade",
+    "scripts/blender/verify_module3_fit.py": "add9e120864b2aa053c4c5e69c79350e4ed624b877e718c1b748da4019051a42"
+  }
+}
