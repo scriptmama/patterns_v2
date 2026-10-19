@@ -1,0 +1,82 @@
+{
+  "status": "UNPROMOTED / GEOMETRY ONLY / FRAME MISMATCHES / NOT FOR PRODUCTION",
+  "source_sha256": {
+    "SOUTH": "13b3ea2181d13be12383fd2fdb29393c497419e0894ee0010af42b6df3a42202",
+    "EAST": "6b876557be67038404680edb924ea33baf4e566042a533120671095bee188895",
+    "NORTH": "e75b5fe989d8c4f66dec26596d9be4c69df6d053b2a90cfaaa8603361bc10671",
+    "WEST": "675fa67c9f125ff6e1e390e86a8dceadc94a036b4400590a7efc58484e81a0d9"
+  },
+  "geometry_sha256": "45a391c7c6b9ea293d61595919446a180e4e0f6401b88882483903b5d7fa1a1f",
+  "base_blend_sha256": "ea1bc504965f3a51930521820220892272473a4ceb73fb812e2fe2c06332a443",
+  "roof_object": "Basic Roof Roof Assembly_Elevated Structures [865239]",
+  "roof_bbox_m": [
+    34.959922790527344,
+    65.28752899169922,
+    -0.7217458486557007,
+    15.146904945373535,
+    11.277600288391113,
+    12.093939781188965
+  ],
+  "cladding_origin_m": [
+    34.959922790527344,
+    -0.7217458486557007,
+    5.715000152587891
+  ],
+  "cladding_extents_in": {
+    "S": 1193.999999999969,
+    "E": 624.7499999998857,
+    "N": 1193.999999999999,
+    "W": 624.749999999979
+  },
+  "counts": {
+    "panel": 343,
+    "strip": 57,
+    "wedge": 32
+  },
+  "openings_not_modelled": {
+    "S": 13,
+    "E": 2,
+    "N": 11,
+    "W": 4
+  },
+  "strip_flush_edges": 57,
+  "door_infill_strips": [
+    "E-S001",
+    "E-S002",
+    "W-S001"
+  ],
+  "window_frame_check": {
+    "S": {
+      "cad_24in_openings": 13,
+      "fbx_fixed_typ_frames": 13,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    },
+    "E": {
+      "cad_24in_openings": 0,
+      "fbx_fixed_typ_frames": 1,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": [
+        [
+          251.38,
+          275.37
+        ]
+      ]
+    },
+    "N": {
+      "cad_24in_openings": 11,
+      "fbx_fixed_typ_frames": 11,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    },
+    "W": {
+      "cad_24in_openings": 3,
+      "fbx_fixed_typ_frames": 3,
+      "cad_without_matching_frame_in": [],
+      "frame_without_matching_cad_opening_in": []
+    }
+  },
+  "strip_convention": "An opening-adjacent strip edge is flush with no 1/4-in inset; the other strip edges are inset 1/4 in. This reproduces 50 of the 51 accepted Module 1 strips, all of them window jambs. The three door-infill strips (E-S001 and E-S002 at 42x18 in, W-S001 at 42x18.25 in) are flush on their top edge because the opening is above them; the single accepted door-infill precedent ER2C15 is instead flush on its right edge with its opening above. That one-plate divergence is unresolved and waits on Dario, so the exact infill convention is NOT claimed.",
+  "reproducibility": "The geometry JSON reproduces byte-for-byte from its inputs. The .blend and PNG containers embed paths and metadata, so their manifest hashes are as-built provenance, not a reproducibility check. The verifier reopens the saved .blend in a fresh process and compares meshes, context and placement against the accepted baseline.",
+  "note": "Fixed Typ check covers only 24-inch window-frame subsets. Door and other frame subcomponents are not validated. Existing FBX context, frames, and accepted Module 1 objects are unchanged."
+}

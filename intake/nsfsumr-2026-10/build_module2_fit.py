@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""End-to-end Module 2 fit: derive, build in Blender, verify the saved scene, stage the package.
+
+Run from the repository root:
+    /Users/openclaw/.hermes/venvs/dxf/bin/python intake/nsfsumr-2026-10/build_module2_fit.py
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import secrets
+import shutil
+import subprocess
+import sys
+
+HERE=Path(__file__).resolve().parent
+REPO=HERE.parents[1]
+BUILD=REPO/'build/module2-fit'
+PKG=HERE/'candidate-module2-fit'
+BLENDER='/Applications/Blender.app/Contents/MacOS/Blender'
+NAMES=['module2_geometry.json','fit_report.json','MODULE2_PRELIMINARY_FIT.blend','MODULE2_CONTEXT_SW.png',
+       'proof_projections.json']+[f'MODULE2_PROOF_{f}.png' for f in 'SENW']+[
+       f'MODULE2_CONTROL_{f}.png' for f in 'SENW']
+
+def run(cmd):
+    proc=subprocess.run(cmd,cwd=REPO,text=True,capture_output=True)
+    if proc.returncode:
+        sys.stderr.write(proc.stdout+proc.stderr)
+        raise SystemExit(f'step failed: {cmd[-1]}')
+    return proc
+
+def guard(target):
+    """Refuse a symlinked or multiplied target."""
+    if target.is_symlink() or (target.exists() and target.is_file() and target.stat().st_nlink!=1):
+        raise SystemExit('refusing redirected package output: '+str(target))
+
+def commit(tmp,target):
+    """Re-check the target immediately before the atomic replace."""
+    guard(target)
+    os.replace(tmp,target)
+
+def temp_for(target):
+    return target.with_name('.%s.%s%s'%(target.stem,secrets.token_hex(16),target.suffix))
+
+def prepare_dir(path,label):
+    """Refuse a symlinked directory; mkdir(exist_ok=True) silently accepts one."""
+    if path.is_symlink():
+        raise SystemExit('refusing symlinked %s: %s'%(label,path))
+    path.mkdir(parents=True,exist_ok=True)
+    if path.is_symlink() or not path.is_dir():
+        raise SystemExit('refusing redirected %s: %s'%(label,path))
+    return path
+
+def copy_atomic(src,target):
+    tmp=temp_for(target)
+    # Open the source first so a failure there cannot leak the temp descriptor.
+    with open(src,'rb') as source:
+        fd=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o644)
+        try:
+            # Write through the already-open descriptor: reopening tmp by name would follow a
+            # symlink substituted between creation and the copy.
+            with os.fdopen(fd,'wb') as stream:
+                shutil.copyfileobj(source,stream)
+            commit(tmp,target)
+        finally:
+            try:os.unlink(tmp)
+            except FileNotFoundError:pass
+
+def write_atomic(target,text):
+    tmp=temp_for(target)
+    fd=os.open(tmp,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o644)
+    try:
+        with os.fdopen(fd,'w',encoding='utf-8') as stream:stream.write(text)
+        commit(tmp,target)
+    finally:
+        try:os.unlink(tmp)
+        except FileNotFoundError:pass
+
+def main():
+    prepare_dir(BUILD,'build directory')
+    for name in NAMES:
+        (BUILD/name).unlink(missing_ok=True)
+    run([sys.executable,str(HERE/'derive_module2_fit.py'),'--output',str(BUILD/'module2_geometry.json')])
+    run([BLENDER,'--background','--factory-startup','--python-exit-code','1',
+         '--python',str(REPO/'scripts/blender/fit_module2.py'),'--',
+         '--geometry',str(BUILD/'module2_geometry.json'),'--output-dir',str(BUILD)])
+    run([BLENDER,'--background','--factory-startup','--python-exit-code','1',
+         '--python',str(REPO/'scripts/blender/verify_module2_fit.py'),'--',
+         '--blend',str(BUILD/'MODULE2_PRELIMINARY_FIT.blend'),
+         '--geometry',str(BUILD/'module2_geometry.json'),
+         '--report',str(BUILD/'fit_report.json')])
+    prepare_dir(PKG,'package directory')
+    for name in NAMES:
+        copy_atomic(BUILD/name,PKG/name)
+    manifest={'status':'UNPROMOTED / PRELIMINARY / NOT FOR PRODUCTION',
+              'source_directory':'../selected/MODULE 02',
+              'artifacts_sha256':{n:hashlib.sha256((PKG/n).read_bytes()).hexdigest() for n in NAMES},
+              'generator_sha256':{str(p.relative_to(REPO)):
+                  hashlib.sha256(p.read_bytes()).hexdigest() for p in
+                  (REPO/'intake/nsfsumr-2026-10/derive_module2_fit.py',
+                   REPO/'intake/nsfsumr-2026-10/build_module2_fit.py',
+                   REPO/'intake/nsfsumr-2026-10/test_module2_fit.py',
+                   REPO/'scripts/blender/fit_module2.py',
+                   REPO/'scripts/blender/verify_module2_fit.py')}}
+    write_atomic(PKG/'manifest.json',json.dumps(manifest,indent=2)+'\n')
+    print('MODULE2_PACKAGE_BUILT',len(NAMES),'artifacts',PKG)
+
+if __name__=='__main__':main()

@@ -376,6 +376,7 @@ class GeneratorCli(unittest.TestCase):
             REPO / 'scripts' / 'blender' / 'apply_pattern.py',
             REPO / 'scripts' / 'blender' / 'verify_saved_scene.py',
             REPO / 'scripts' / 'blender' / 'verify_pixels.py',
+            REPO / 'scripts' / 'blender' / 'verify_module2_fit.py',
             REPO / 'tests' / 'test_reproduction.py',
             REPO / 'tests' / 'test_blender_contract.py',
         ]
