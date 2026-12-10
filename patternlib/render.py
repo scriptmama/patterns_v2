@@ -20,6 +20,8 @@ JOINT = '#D9D9D7'
 VOID = '#282E33'
 TEXT = '#263137'
 MARK = '#E4002B'
+EDGE_RGBA = (38, 49, 55, 95)   # faint piece outline: cut edges only, never the graphic diagonal
+EDGE_MIN_SCALE = 0.3           # below this (thumbnails) outlines would swamp the pattern
 
 
 @lru_cache(maxsize=1)
@@ -55,14 +57,17 @@ def _shapes(pieces, faces):
     return out
 
 
-def render_png(pieces, faces=ORDER, scale=1.0, labels=True, highlight=(), face_gap=None, codes=False):
+def render_png(pieces, faces=ORDER, scale=1.0, labels=True, highlight=(), face_gap=None, codes=False, edges=True):
     """PIL image. scale = pixels per inch. highlight: piece codes to outline.
-    codes: print each panel's ID on it (useful on a single zoomed face)."""
+    codes: print each panel's ID on it (useful on a single zoomed face).
+    edges: faint outline on every piece's cut edge, so panels read at any zoom."""
     base, widths, ridge = _frame()
     gap = (24 if len(faces) > 1 else 0) if face_gap is None else face_gap
     offsets, total = _layout(faces, gap)
-    pad = round(16 * max(scale, 0.6)) if labels else 0
-    top = round(30 * max(scale, 0.6)) if labels else 0
+    # Label size follows the image width, so labels stay legible when the image is fitted to a page.
+    font_px = max(10, round(total * scale / 80))
+    pad = round(font_px * 1.1) if labels else 0
+    top = round(font_px * 2.0) if labels else 0
     w, h = round(total * scale) + 2 * pad, round(ridge * scale) + top + pad
     img = Image.new('RGB', (w, h), BG)
     d = ImageDraw.Draw(img)
@@ -78,6 +83,15 @@ def render_png(pieces, faces=ORDER, scale=1.0, labels=True, highlight=(), face_g
         if o.face in faces:
             x0, y0, x1, y1 = o.rect
             d.rectangle([pt(o.face, x0, y1), pt(o.face, x1, y0)], fill=VOID)
+    if edges and scale >= EDGE_MIN_SCALE:
+        overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        od = ImageDraw.Draw(overlay)
+        for p in pieces:
+            if p.face in faces:
+                od.polygon([pt(p.face, x, y) for x, y in p.outline], outline=EDGE_RGBA,
+                           width=max(1, round(0.6 * scale)))
+        img = Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB')
+        d = ImageDraw.Draw(img)
     marked = set(highlight)
     for p in pieces:
         if p.code in marked and p.face in faces:
@@ -91,7 +105,7 @@ def render_png(pieces, faces=ORDER, scale=1.0, labels=True, highlight=(), face_g
                 d.text((cx, cy), p.code[-4:], fill='#000000', font=small, anchor='mm',
                        stroke_width=max(1, round(2 * scale)), stroke_fill='#FFFFFF')
     if labels:
-        font = ImageFont.load_default(size=max(10, round(14 * max(scale, 0.6))))
+        font = ImageFont.load_default(size=font_px)
         for face in faces:
             d.text(pt(face, 0, ridge), f'{NAMES[face]}  {widths[face]:g} in', fill=TEXT, font=font,
                    anchor='lb')
@@ -104,7 +118,7 @@ def png_bytes(pieces, **kw):
     return buf.getvalue()
 
 
-def render_svg(pieces, faces=ORDER, title='', status=''):
+def render_svg(pieces, faces=ORDER, title='', status='', edges=True):
     """Vector elevation in inches (1 user unit = 1 in), y flipped so the top edge is up."""
     base, widths, ridge = _frame()
     gap = 24
@@ -133,5 +147,11 @@ def render_svg(pieces, faces=ORDER, title='', status=''):
         if o.face in faces:
             x0, y0, x1, y1 = o.rect
             out.append(f'<polygon points="{pts(o.face, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])}" fill="{VOID}"/>')
+    if edges:
+        r, g, b, a = EDGE_RGBA
+        out.append(f'<g fill="none" stroke="rgb({r},{g},{b})" stroke-opacity="{a / 255:.2f}" stroke-width="0.6" '
+                   'stroke-linejoin="round">')
+        out += [f'<polygon points="{pts(p.face, p.outline)}"/>' for p in pieces if p.face in faces]
+        out.append('</g>')
     out.append('</svg>')
     return '\n'.join(out) + '\n'

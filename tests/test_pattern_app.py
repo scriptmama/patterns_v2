@@ -198,7 +198,17 @@ class Candidates(unittest.TestCase):
         png = render.png_bytes(pieces, scale=0.3)
         self.assertTrue(png.startswith(b'\x89PNG'))
         svg = render.render_svg(pieces, title='t', status='PRELIMINARY')
-        self.assertEqual(svg.count('<polygon'), 334 * 2 + 51 + 37 + 28)
+        self.assertEqual(svg.count('<polygon'), 334 * 2 + 51 + 37 + 28 + 422)   # regions, voids, outlines
+        self.assertEqual(render.render_svg(pieces, edges=False).count('<polygon'), 334 * 2 + 51 + 37 + 28)
+        # Outlines change pixels only on cut edges: a panel centre keeps its fill colour.
+        p = next(q for q in pieces if q.face == 'S' and q.kind == 'panel' and q.a == q.b)
+        x0, y0, x1, y1 = p.bounds
+        plain = render.render_png(pieces, faces=('S',), scale=1.0, labels=False, edges=False)
+        lined = render.render_png(pieces, faces=('S',), scale=1.0, labels=False)
+        ridge = max(y for q in pieces if q.kind == 'wedge' for _, y in q.outline)
+        centre = (round((x0 + x1) / 2), round(ridge - (y0 + y1) / 2))
+        self.assertEqual(plain.getpixel(centre), lined.getpixel(centre))
+        self.assertNotEqual(list(plain.getdata()), list(lined.getdata()))
 
 
 @unittest.skipIf(importlib.util.find_spec('plotly') is None, 'Plotly not installed (requirements-app.txt)')

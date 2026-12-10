@@ -209,7 +209,7 @@ with tab_view:
     view = v1.segmented_control('View', list(FACES), default='All faces', key='view_faces') or 'All faces'
     mark = v2.toggle('Outline changes from Study 04', key='view_mark')
     faces = FACES[view]
-    scale = 0.55 if len(faces) > 1 else 1.6
+    scale = 1.1 if len(faces) > 1 else 2.4   # rendered sharp, fitted to the page by the browser
     st.image(render.render_png(cur.pieces, faces=faces, scale=scale,
                                highlight=[r['piece_id'] for r in changed] if mark else ()), width='stretch')
     used = [r['colour'] for r in summary['colour_area']]
@@ -283,13 +283,13 @@ with tab_short:
         st.session_state.shortlist.append(dataclasses.replace(cur, name=cand.name_or(cur.name, label)))
         st.rerun()
     st.markdown('**Study 04 (accepted)**')
-    st.image(render.render_png(gallery.get('study-04').pieces, scale=0.5), width='stretch')
+    st.image(render.render_png(gallery.get('study-04').pieces, scale=0.8), width='stretch')
     for i, item in enumerate(st.session_state.shortlist):
         s = cand.summary(item.pieces)
         st.markdown(f"**{i + 1}. {item.name}**: {s['two_colour_panels']} two-colour panels, "
                     f"{s['panel_colour_pairs']} colour pairs, {s['types']} types, "
                     f'{len(cand.changes(item.pieces))} pieces changed from Study 04')
-        st.image(render.render_png(item.pieces, scale=0.5), width='stretch')
+        st.image(render.render_png(item.pieces, scale=0.8), width='stretch')
         b1, b2, _ = st.columns([1, 1, 4])
         if b1.button('Open', key=f'short_open_{i}'):
             start_from(item)
