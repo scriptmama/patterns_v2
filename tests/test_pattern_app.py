@@ -429,30 +429,146 @@ class AppSmoke(unittest.TestCase):
         self.assertFalse(at.exception)
         self.assertFalse(at.error)
 
-    def test_switching_modules_keeps_each_modules_work(self):
+    def test_extend_to_the_site_and_save(self):
         from streamlit.testing.v1 import AppTest
         at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=300).run()
-        at.selectbox(key='module').set_value(3).run()
+        at.button(key='to_step2').click().run()
         self.assertFalse(at.exception)
-        self.assertEqual(at.title[0].value, 'SuMR Module 3: facade pattern explorer')
-        self.assertEqual(at.subheader[0].value, 'Roofscape seed 20261010')
-        self.assertNotIn('Gallery', at.radio(key='mode').options)
-        self.assertEqual(at.radio(key='mode').value, 'Generate')
-        at.selectbox(key='gen_preset').set_value('Ice light').run()
-        at.button(key='gen_go').click().run()
-        self.assertEqual(at.session_state.current.module, 3)
-        self.assertTrue(at.subheader[0].value.startswith('Ice light seed'))
-        at.button(key='short_add').click().run()
-        at.selectbox(key='module').set_value(1).run()
-        self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
-        at.selectbox(key='module').set_value(3).run()
-        self.assertTrue(at.subheader[0].value.startswith('Ice light seed'))    # Module 3 work kept
-        at.selectbox(key='module').set_value(1).run()
-        at.button(key='short_open_0').click().run()                           # a Module 3 option
+        at.button(key='ext_go').click().run()
         self.assertFalse(at.exception)
-        self.assertEqual(at.selectbox(key='module').value, 3)
-        self.assertTrue(at.subheader[0].value.startswith('Ice light seed'))
+        site = at.session_state.site
+        self.assertEqual([c.module for c in site.modules], [1, 2, 3, 4])
+        self.assertEqual(site.modules[0].assignments(), at.session_state.current.assignments())
+        at.button(key='regrow_3').click().run()
+        after = at.session_state.site.by_module()
+        self.assertEqual(after[2].pieces, site.by_module()[2].pieces)
+        self.assertNotEqual(after[3].pieces, site.by_module()[3].pieces)
+        at.button(key='site_undo').click().run()
+        self.assertEqual(at.session_state.site.by_module()[3].pieces, site.by_module()[3].pieces)
+        at.selectbox(key='site_swap_new').set_value('terracota').run()
+        at.button(key='site_swap_go').click().run()
+        self.assertFalse(at.exception)
+        self.assertTrue(at.session_state.current.name.endswith(', edited'))   # Module 1 changed with the site
+        self.assertTrue(at.session_state.site.report()['ok'])
+        at.button(key='to_step3').click().run()
+        self.assertFalse(at.exception)
         self.assertFalse(at.error)
+        self.assertTrue(any('All site checks pass' in s.value for s in at.success))
+        at.segmented_control(key='site_look').set_value('Along the row').run()
+        self.assertFalse(at.exception)
+        at.segmented_control(key='step').set_value('1. Module 1 pattern').run()   # a new Module 1 makes the site stale
+        at.radio(key='mode').set_value('Generate').run()
+        at.button(key='gen_go').click().run()
+        at.segmented_control(key='step').set_value('2. Extend to Modules 2 to 4').run()
+        self.assertTrue(any('has changed since' in w.value for w in at.warning))
+        self.assertIn('Re-grow from the recipe', at.radio(key='ext_method').options)
+
+
+class SiteGrowth(unittest.TestCase):
+    """Growing Module 1 onto Modules 2 to 4, the site checks, the site files and the context."""
+
+    def test_recovered_field_refits_module_1(self):
+        from patternlib import grow
+        """Every gallery pattern, read back into a field and fitted again, looks identical: the
+        only differences allowed are diagonals of single-colour panels, which do not show."""
+        for entry in gallery.entries():
+            field = grow.recover_field(entry.pieces)
+            self.assertFalse((field == grow.UNKNOWN).any())
+            refit = compose.fit(field, compose.lattice(1))
+            for a, b in zip(refit, entry.pieces):
+                if (a.diag, a.a, a.b) != (b.diag, b.a, b.b):
+                    self.assertTrue(a.kind == 'panel' and a.a == a.b == b.a == b.b, (entry.id, a.code))
+
+    def test_grown_modules_verify_keep_module_1_and_use_its_colours(self):
+        from patternlib import site as sitelib
+        for entry in ('study-04', 'free-ten-15'):
+            m1 = cand.from_gallery(gallery.get(entry))
+            for continuous in (True, False):
+                s = sitelib.extend(m1, seeds={2: 4, 3: 5, 4: 6}, continuous=continuous)
+                self.assertTrue(s.report()['ok'], (entry, continuous))
+                self.assertIs(s.by_module()[1], m1)
+                self.assertTrue(all('accepted' not in c.name for c in s.modules[1:]) and 'accepted' not in s.name)
+                m1_colours = {c for p in m1.pieces for c in (p.a, p.b) if c}
+                for c in s.modules[1:]:
+                    self.assertLessEqual({x for p in c.pieces for x in (p.a, p.b) if x}, m1_colours)
+            again = sitelib.extend(m1, seeds={2: 4, 3: 5, 4: 6})
+            self.assertEqual([c.pieces for c in again.modules], [c.pieces for c in sitelib.extend(
+                m1, seeds={2: 4, 3: 5, 4: 6}).modules])                     # same seeds, same site
+
+    def test_recipe_method_only_for_unedited_roofscapes(self):
+        from patternlib import site as sitelib
+        pieces, s = generate.roofscape(generate.PRESETS['Tundra'])
+        m1 = cand.Candidate('Tundra', pieces, {'kind': 'roofscape', 'settings': s})
+        self.assertTrue(sitelib.extend(m1, method='recipe').report()['ok'])
+        with self.assertRaises(ValueError):
+            sitelib.extend(cand.from_gallery(gallery.get('study-04')), method='recipe')
+        with self.assertRaises(ValueError):
+            sitelib.extend(dataclasses.replace(m1, source=dict(m1.source, edited=True)), method='recipe')
+
+    def test_regrow_recolour_and_site_checks(self):
+        from patternlib import site as sitelib
+        s = sitelib.extend(cand.from_gallery(gallery.get('study-04')), seeds={2: 1, 3: 2, 4: 3})
+        r = sitelib.regrow(s, 3, 77)
+        self.assertEqual((r.by_module()[2].pieces, r.by_module()[4].pieces),
+                         (s.by_module()[2].pieces, s.by_module()[4].pieces))
+        self.assertNotEqual(r.by_module()[3].pieces, s.by_module()[3].pieces)
+        self.assertEqual(r.extension['seeds']['3'], 77)
+        swapped = sitelib.recolour(r, {'clay': 'terracota'})
+        self.assertTrue(swapped.report()['ok'])
+        self.assertNotIn('clay', {x for c in swapped.modules for p in c.pieces for x in (p.a, p.b)})
+        tampered = dataclasses.replace(s, modules=(swapped.modules[0],) + s.modules[1:])
+        failed = [c['name'] for c in tampered.report()['checks'] if not c['ok']]
+        self.assertEqual(failed, ['Module 1 is exactly the pattern that was extended'])
+        with self.assertRaises(ValueError):
+            sitelib.replace_module(s, s.modules[0])
+        summ = sitelib.summary(s)
+        self.assertEqual(summ['pieces'], 422 + 432 + 415 + 449)
+        self.assertLess(summ['types'], summ['types_if_separate'])   # identical pieces share types
+
+    def test_site_zip_round_trips_and_refuses_tampering(self):
+        from patternlib import site as sitelib
+        s = sitelib.extend(cand.from_gallery(gallery.get('greenland-ten-02')), seeds={2: 1, 3: 2, 4: 3})
+        renders = {c.module: (b'png', '<svg/>') for c in s.modules}
+        renders['site'] = b'png'
+        data = sitelib.bundle(s, '2026-12-10', renders)
+        z = zipfile.ZipFile(io.BytesIO(data))
+        names = z.namelist()
+        for m in (1, 2, 3, 4):
+            self.assertTrue(any(n.endswith(f'module{m}/pattern.json') for n in names))
+        self.assertEqual(sum(n.endswith('changes_from_study_04.csv') for n in names), 1)
+        back = sitelib.load_bundle(data)
+        self.assertEqual([c.assignments() for c in back.modules], [c.assignments() for c in s.modules])
+        meta = json.loads(z.read(next(n for n in names if n.endswith('site.json'))))
+        self.assertEqual(meta['status'], 'PRELIMINARY / NOT NSF COLOUR APPROVAL / NOT FOR PRODUCTION')
+        # Swap Module 3's file for another seed's: the site.json hashes no longer match.
+        other = sitelib.extend(s.modules[0], seeds={2: 1, 3: 99, 4: 3}).by_module()[3]
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as out:
+            for n in names:
+                body = cand.pattern_json(other, '2026-12-10') if n.endswith('module3/pattern.json') else z.read(n)
+                out.writestr(n, body)
+        with self.assertRaises(ValueError):
+            sitelib.load_bundle(buf.getvalue())
+
+    def test_context_and_site_figure(self):
+        from patternlib import placement, view3d
+        boxes = view3d.context_boxes()
+        self.assertGreater(len(boxes), 1000)
+        frames = [placement.load_frame(m) for m in (1, 2, 3, 4)]
+        legs = [b for b in boxes if b[2] < 3]                 # members low down: legs, footings, bracing
+        for f in frames:                                      # every module stands on some
+            self.assertTrue(any(f.origin_m[0] <= b[0] <= f.origin_m[0] + f.span_x_m for b in legs))
+        gaps = [(a.origin_m[0] + a.span_x_m, b.origin_m[0]) for a, b in zip(frames, frames[1:])]
+        for x0, x1 in gaps:                                   # and something links each pair
+            self.assertTrue(any(x0 < b[0] < x1 and b[2] > 5 for b in boxes))
+        from patternlib import site as sitelib
+        s = sitelib.extend(cand.from_gallery(gallery.get('study-04')), seeds={2: 1, 3: 2, 4: 3})
+        fig = view3d.site_figure({c.module: c.pieces for c in s.modules})
+        self.assertEqual(list(fig.data[3].text), ['MODULE 1', 'MODULE 2', 'MODULE 3', 'MODULE 4'])
+        self.assertEqual(len(fig.data[1].i), 12 * len(boxes))
+        for view in view3d.SITE_VIEWS:
+            eye = view3d.site_scene()[2][view]['eye']
+            self.assertTrue(eye['x'] and eye['y'], view)
 
 
 if __name__ == '__main__':

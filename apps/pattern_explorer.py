@@ -1,17 +1,23 @@
-"""SuMR facade pattern explorer, Modules 1 to 4 (Streamlit).
+"""SuMR facade pattern explorer (Streamlit).
 
     streamlit run apps/pattern_explorer.py
 
-Choose from the curated series (Module 1), generate a roofscape, or re-cut an image
-onto the accepted panel grid; then recolour, compare, shortlist and export. Modules 2
-to 4 have accepted geometry-only fits and no accepted pattern, so every pattern on
-them is an exploration made here. Geometry is
-fixed: only diagonals and the two colours per panel change. Every export is
+Three steps:
+
+1. Module 1: choose from the curated series, generate a roofscape, or re-cut an image
+   onto the accepted panel grid; then recolour, compare, shortlist and export.
+2. Extend: grow the Module 1 pattern onto Modules 2, 3 and 4 (patternlib.grow). Module 1
+   never changes; each other module can be grown again on its own and touched up.
+3. Site: the four modules in 3D on their legs with the links between them, checks
+   across the site, and a pattern.json per module plus a site zip.
+
+Geometry is fixed: only diagonals and the two colours per panel change. Every export is
 verified first. This app is not the design authority and not an approval step.
 """
 import dataclasses
 import datetime
 import hashlib
+import io
 import sys
 from pathlib import Path
 
@@ -23,25 +29,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from patternlib import STATUS, __version__  # noqa: E402
 from patternlib import candidate as cand  # noqa: E402
-from patternlib import compose, gallery, generate, render, view3d  # noqa: E402
+from patternlib import compose, gallery, generate, grow, render, view3d  # noqa: E402
+from patternlib import site as sitelib  # noqa: E402
 from patternlib.palette import HEX_CAVEAT, load_board1  # noqa: E402
 from patternlib.verify import VerificationFailed  # noqa: E402
 
 FACES = {'All faces': ('S', 'E', 'N', 'W'), 'South': ('S',), 'East': ('E',), 'North': ('N',), 'West': ('W',)}
 SHORTLIST_MAX = 6
+STEPS = ('1. Module 1 pattern', '2. Extend to Modules 2 to 4', '3. Site view, check and save')
+METHODS = {'Grow from Module 1': 'grow', 'Re-grow from the recipe': 'recipe'}
 
 st.set_page_config(page_title='SuMR facade pattern explorer', layout='wide')
 
 PALETTE = load_board1()
 ALLOWED = PALETTE.allowed_names()
-
-
-@st.cache_resource
-def module_counts(module):
-    """(pieces, openings) of a module's geometry."""
-    from patternlib.model import load
-    mp = load(module)
-    return len(mp.pieces), len(mp.openings)
 
 
 def swatch(colour):
@@ -56,7 +57,7 @@ def edited_name(name):
 
 
 def set_current(c, note):
-    """Replace the working pattern, keeping the previous one for undo."""
+    """Replace the working Module 1 pattern, keeping the previous one for undo."""
     if 'current' in st.session_state:
         st.session_state.history.append(st.session_state.current)
         del st.session_state.history[:-20]
@@ -75,70 +76,87 @@ def start_from(c):
     st.session_state.start = c
 
 
-@st.cache_resource(show_spinner='Fitting a first pattern to this module...')
-def first_pattern(module):
-    """Where a module starts: Study 04 on Module 1, the default roofscape elsewhere."""
-    if module == 1:
-        return cand.from_gallery(gallery.get('study-04'))
-    pieces, s = generate.roofscape(generate.PRESETS['Roofscape'], module)
-    return cand.Candidate(f'Roofscape seed {s["seed"]}', pieces,
-                          {'kind': 'roofscape', 'preset': 'Roofscape', 'settings': s})
+def go_to(step):
+    st.session_state.step = step
 
 
-def switch_module(module):
-    """Park the working pattern (with its undo history) and pick up the other module's."""
-    ss = st.session_state
-    ss.work[ss.current.module] = (ss.current, ss.history, ss.start)
-    if module in ss.work:
-        ss.current, ss.history, ss.start = ss.work[module]
-    else:
-        ss.history = []
-        ss.current = ss.start = first_pattern(module)
-    ss.flash = None
+def has_recipe(c):
+    return c.source.get('kind') == 'roofscape' and not c.source.get('edited')
 
 
-def open_pattern(c):
-    """Open a pattern, switching to its module first if needed (on the next run)."""
-    if c.module != st.session_state.current.module:
-        st.session_state.module_next = c.module
-        st.session_state.pending_open = c
-    else:
-        start_from(c)
+def site_is_current(s):
+    return s is not None and s.extension.get('module1_sha256') == grow.assignments_sha256(
+        st.session_state.current.pieces)
+
+
+def panel_editor(pieces, key, face_key):
+    """Face picker, labelled face elevation and an editable table of its panels.
+    Returns {piece code: (diag, a, b)} of the pending edits."""
+    face = st.segmented_control('Face', ['S', 'E', 'N', 'W'], default='S', key=face_key) or 'S'
+    st.image(render.render_png(pieces, faces=(face,), scale=1.6, codes=True), width='stretch')
+    st.caption('Labels are the last four characters of each panel ID.')
+    rows = [{'piece': p.code, 'course': round(p.nominal[1] / 54) + 1, 'from left (in)': round(p.nominal[0], 2),
+             'diagonal': p.diag, 'A': p.a, 'B': p.b}
+            for p in pieces if p.face == face and p.kind == 'panel']
+    table = pd.DataFrame(rows).sort_values(['course', 'from left (in)'], ascending=[False, True])
+    state = hashlib.sha256(repr([(p.code, p.diag, p.a, p.b) for p in pieces]).encode()).hexdigest()[:8]
+    edited = st.data_editor(
+        table, hide_index=True, key=f'{key}_{face}_{state}', disabled=['piece', 'course', 'from left (in)'],
+        column_config={'diagonal': st.column_config.SelectboxColumn(options=['slash', 'backslash'], required=True),
+                       'A': st.column_config.SelectboxColumn(options=ALLOWED, required=True,
+                                                             help='slash: top-left triangle; backslash: top-right'),
+                       'B': st.column_config.SelectboxColumn(options=ALLOWED, required=True)})
+    by_code = {p.code: p for p in pieces}
+    edits = {r['piece']: (r['diagonal'], r['A'], r['B']) for r in edited.to_dict('records')}
+    return {k: v for k, v in edits.items() if v != (by_code[k].diag, by_code[k].a, by_code[k].b)}
+
+
+def apply_edits(pieces, pending):
+    return compose.reinherit(tuple(dataclasses.replace(p, diag=pending[p.code][0], a=pending[p.code][1],
+                                                       b=pending[p.code][2]) if p.code in pending else p
+                                   for p in pieces))
+
+
+@st.cache_data(show_spinner='Drawing the elevations...', max_entries=4)
+def site_renders(_site, key, title_name, today):
+    """PNG and SVG per module and one stacked PNG of the four, for the site downloads."""
+    out = {}
+    imgs = []
+    for c in _site.modules:
+        out[c.module] = (render.png_bytes(c.pieces, scale=2.0),
+                         render.render_svg(c.pieces, title=f'SuMR Module {c.module} / {c.name}',
+                                           status=f'{STATUS} / exported {today}'))
+        imgs.append(render.render_png(c.pieces, scale=0.6))
+    sheet = Image.new('RGB', (max(i.width for i in imgs), sum(i.height for i in imgs)), render.BG)
+    y = 0
+    for i in imgs:
+        sheet.paste(i, (0, y))
+        y += i.height
+    buf = io.BytesIO()
+    sheet.save(buf, format='PNG', optimize=True)
+    out['site'] = buf.getvalue()
+    return out
 
 
 # --- state -------------------------------------------------------------------------
 if 'current' not in st.session_state:
     st.session_state.history = []
     st.session_state.shortlist = []
-    st.session_state.work = {}
-    start_from(first_pattern(1))
-if 'module_next' in st.session_state:          # set by open_pattern before the picker exists
-    st.session_state.module = st.session_state.pop('module_next')
+    st.session_state.site = None
+    st.session_state.site_history = []
+    start_from(cand.from_gallery(gallery.get('study-04')))
 
-with st.sidebar:
-    module = st.selectbox('Module', [1, 2, 3, 4], format_func=lambda m: f'Module {m}', key='module',
-                          help='Module 1 is the leftmost module, Module 4 the rightmost.')
-if st.session_state.current.module != module:
-    switch_module(module)
-if 'pending_open' in st.session_state:
-    start_from(st.session_state.pop('pending_open'))
-base_info = module_counts(module)
-
-st.title(f'SuMR Module {module}: facade pattern explorer')
+st.title('SuMR facade pattern explorer')
 st.warning(f'**{STATUS}.** A tool for exploring and discussing options. The issued design stays a curated '
            'shortlist; NSF holds the design selection. Colours are named Onyx Solar Board 1 materials; '
            'on-screen colours are approximate digital samples.', icon=':material/info:')
-if module != 1:
-    st.info(f'Module {module} has an accepted geometry-only fit and no accepted pattern. Every pattern '
-            'here is an exploration on that geometry, not a proposed design.', icon=':material/explore:')
+step = st.segmented_control('Step', STEPS, default=STEPS[0], key='step', label_visibility='collapsed') or STEPS[0]
 
-# --- sidebar: where the pattern comes from -------------------------------------------
+# --- sidebar: where the Module 1 pattern comes from ------------------------------------
 with st.sidebar:
-    st.header('Start from')
-    modes = (['Gallery'] if module == 1 else []) + ['Generate', 'From image', 'Open saved pattern']
-    if st.session_state.get('mode', modes[0]) not in modes:   # the gallery is Module 1 only
-        st.session_state.mode = 'Generate'
-    mode = st.radio('Source', modes, label_visibility='collapsed', key='mode')
+    st.header('Module 1 pattern')
+    mode = st.radio('Source', ['Gallery', 'Generate', 'From image', 'Open saved'],
+                    label_visibility='collapsed', key='mode')
 
     if mode == 'Gallery':
         entries = gallery.entries()
@@ -192,7 +210,7 @@ with st.sidebar:
         if st.button('Generate', type='primary', key='gen_go'):
             settings = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
             try:
-                pieces, s = generate.roofscape(settings, module)
+                pieces, s = generate.roofscape(settings)
                 start_from(cand.Candidate(f'{preset} seed {s["seed"]}', pieces,
                                           {'kind': 'roofscape', 'preset': preset, 'settings': s}))
             except ValueError as exc:
@@ -211,7 +229,7 @@ with st.sidebar:
                 image = Image.open(up)
                 pieces, s = generate.from_image(image, {'colours': st.session_state.img_colours,
                                                         'repeats': st.session_state.img_repeats,
-                                                        'mirror': st.session_state.img_mirror}, module)
+                                                        'mirror': st.session_state.img_mirror})
                 start_from(cand.Candidate(f'Image {Path(up.name).stem}', pieces,
                                           {'kind': 'image', 'image_sha256': hashlib.sha256(raw).hexdigest(),
                                            'image_name': up.name, 'settings': s}))
@@ -219,189 +237,339 @@ with st.sidebar:
                 st.error(f'Could not use this image: {exc}')
 
     else:
-        up = st.file_uploader('pattern.json exported from this app', type=['json'], key='load_file')
+        st.caption('A Module 1 pattern.json, or a site zip saved in step 3 (restores all four modules).')
+        up = st.file_uploader('File exported from this app', type=['json', 'zip'], key='load_file')
         if up is not None and st.button('Open', type='primary', key='load_go'):
             try:
-                opened = cand.load_pattern_json(up.getvalue().decode('utf-8'))
-                open_pattern(opened)
-                if opened.module != module:
-                    st.rerun()
+                if up.name.lower().endswith('.zip'):
+                    loaded = sitelib.load_bundle(up.getvalue())
+                    start_from(loaded.by_module()[1])
+                    st.session_state.site = loaded
+                    st.session_state.site_history = []
+                else:
+                    opened = cand.load_pattern_json(up.getvalue().decode('utf-8'))
+                    if opened.module != 1:
+                        raise ValueError(f'this is a Module {opened.module} file; open the site zip to restore '
+                                         'Modules 2 to 4 together')
+                    start_from(opened)
             except (ValueError, KeyError, VerificationFailed) as exc:
                 st.error(f'Not opened: {exc}')
 
     st.divider()
-    st.caption(f'patternlib {__version__} / Module {module} / {base_info[0]} pieces, {base_info[1]} openings')
+    st.caption(f'patternlib {__version__} / Module 1: 422 pieces, 28 openings')
 
-# --- main area -----------------------------------------------------------------------
 cur = st.session_state.current
-report = cur.report()
-summary = cand.summary(cur.pieces)
-ref_label = 'Study 04' if module == 1 else 'start'
-changed = cand.changes(cur.pieces) if module == 1 else cand.changes(cur.pieces, st.session_state.start.pieces)
+site = st.session_state.site
 
-head1, head2 = st.columns([3, 1])
-head1.subheader(cur.name)
-with head2:
-    u1, u2 = st.columns(2)
-    if u1.button('Undo', disabled=not st.session_state.history, width='stretch', key='undo'):
-        st.session_state.current = st.session_state.history.pop()
-        st.rerun()
-    if u2.button('Reset', help='Back to where this pattern started, before edits', width='stretch', key='reset'):
-        set_current(st.session_state.start, 'reset')
-        st.rerun()
-if st.session_state.get('flash'):
-    st.success(st.session_state.flash)
-if not report['ok']:
-    st.error('This pattern fails verification and cannot be exported: ' +
-             '; '.join(f"{c['name']} {c['detail']}" for c in report['checks'] if not c['ok']))
+# =====================================================================================
+# Step 1: the Module 1 pattern
+# =====================================================================================
+if step == STEPS[0]:
+    report = cur.report()
+    summary = cand.summary(cur.pieces)
+    changed = cand.changes(cur.pieces)
 
-m = st.columns(5)
-m[0].metric('Two-colour panels', f"{summary['two_colour_panels']} / {summary['panels']}")
-m[1].metric('Panel colour pairs', summary['panel_colour_pairs'], help='Unique ordered A/B pairs: a pricing driver')
-m[2].metric('Piece types', summary['types'], help='Geometry + diagonal + colours, no rotation or mirror credit')
-m[3].metric('Colours used', summary['colours_used'])
-m[4].metric(f'Changed from {ref_label}', len(changed),
-            help=f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m² of pieces affected")
+    head1, head2 = st.columns([3, 1])
+    head1.subheader(cur.name)
+    with head2:
+        u1, u2 = st.columns(2)
+        if u1.button('Undo', disabled=not st.session_state.history, width='stretch', key='undo'):
+            st.session_state.current = st.session_state.history.pop()
+            st.rerun()
+        if u2.button('Reset', help='Back to where this pattern started, before edits', width='stretch', key='reset'):
+            set_current(st.session_state.start, 'reset')
+            st.rerun()
+    if st.session_state.get('flash'):
+        st.success(st.session_state.flash)
+    if not report['ok']:
+        st.error('This pattern fails verification and cannot be exported or extended: ' +
+                 '; '.join(f"{c['name']} {c['detail']}" for c in report['checks'] if not c['ok']))
 
-tab_view, tab_edit, tab_numbers, tab_short, tab_export = st.tabs(
-    ['Elevation', 'Edit', 'Numbers', 'Compare & shortlist', 'Export'], key='main_tab', on_change='rerun')
+    m = st.columns(5)
+    m[0].metric('Two-colour panels', f"{summary['two_colour_panels']} / {summary['panels']}")
+    m[1].metric('Panel colour pairs', summary['panel_colour_pairs'], help='Unique ordered A/B pairs: a pricing driver')
+    m[2].metric('Piece types', summary['types'], help='Geometry + diagonal + colours, no rotation or mirror credit')
+    m[3].metric('Colours used', summary['colours_used'])
+    m[4].metric('Changed from Study 04', len(changed),
+                help=f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m² of pieces affected")
 
-with tab_view:
-    v1, v2 = st.columns([2, 1])
-    view = v1.segmented_control('View', list(FACES), default='All faces', key='view_faces') or 'All faces'
-    mark = v2.toggle(f'Outline changes from {ref_label}', key='view_mark')
-    faces = FACES[view]
-    scale = 1.1 if len(faces) > 1 else 2.4   # rendered sharp, fitted to the page by the browser
-    st.image(render.render_png(cur.pieces, faces=faces, scale=scale,
-                               highlight=[r['piece_id'] for r in changed] if mark else ()), width='stretch')
-    used = [r['colour'] for r in summary['colour_area']]
-    st.markdown(' &nbsp; '.join(swatch(c) for c in used), unsafe_allow_html=True)
-    st.caption(f'Exterior view, top edge up, unfolded South, East, North, West. Dark rectangles are openings. {HEX_CAVEAT}')
-    if module == 1:
+    tab_view, tab_edit, tab_numbers, tab_short, tab_export = st.tabs(
+        ['Elevation', 'Edit', 'Numbers', 'Compare & shortlist', 'Export'], key='main_tab', on_change='rerun')
+
+    with tab_view:
+        v1, v2 = st.columns([2, 1])
+        view = v1.segmented_control('View', list(FACES), default='All faces', key='view_faces') or 'All faces'
+        mark = v2.toggle('Outline changes from Study 04', key='view_mark')
+        faces = FACES[view]
+        scale = 1.1 if len(faces) > 1 else 2.4   # rendered sharp, fitted to the page by the browser
+        st.image(render.render_png(cur.pieces, faces=faces, scale=scale,
+                                   highlight=[r['piece_id'] for r in changed] if mark else ()), width='stretch')
+        used = [r['colour'] for r in summary['colour_area']]
+        st.markdown(' &nbsp; '.join(swatch(c) for c in used), unsafe_allow_html=True)
+        st.caption(f'Exterior view, top edge up, unfolded South, East, North, West. Dark rectangles are openings. '
+                   f'{HEX_CAVEAT}')
         with st.expander('Accepted Study 04 for comparison'):
             st.image(render.render_png(gallery.get('study-04').pieces, faces=faces, scale=scale), width='stretch')
 
-with tab_edit:
-    st.markdown('**Swap a colour everywhere.** Strips and roof wedges follow automatically.')
-    s1, s2, s3 = st.columns([2, 2, 1])
-    old = s1.selectbox('Replace', [r['colour'] for r in summary['colour_area']], key='swap_old')
-    new = s2.selectbox('With', ALLOWED, key='swap_new')
-    if s3.button('Swap', key='swap_go', width='stretch') and old != new:
-        set_current(dataclasses.replace(cur, pieces=cand.recolour(cur.pieces, {old: new}),
-                                        name=edited_name(cur.name), source=dict(cur.source, edited=True)), 'edit')
-        st.session_state.flash = f'Replaced {old} with {new}.'
-        st.rerun()
+    with tab_edit:
+        st.markdown('**Swap a colour everywhere.** Strips and roof wedges follow automatically.')
+        s1, s2, s3 = st.columns([2, 2, 1])
+        old = s1.selectbox('Replace', [r['colour'] for r in summary['colour_area']], key='swap_old')
+        new = s2.selectbox('With', ALLOWED, key='swap_new')
+        if s3.button('Swap', key='swap_go', width='stretch') and old != new:
+            set_current(dataclasses.replace(cur, pieces=cand.recolour(cur.pieces, {old: new}),
+                                            name=edited_name(cur.name), source=dict(cur.source, edited=True)), 'edit')
+            st.session_state.flash = f'Replaced {old} with {new}.'
+            st.rerun()
 
-    st.markdown('**Edit individual panels.** Change the diagonal or either triangle; then apply. '
-                'Strips and wedges are re-derived from their neighbours. Corner seams must stay continuous '
-                'or the pattern cannot be exported.')
-    face = st.segmented_control('Face', ['S', 'E', 'N', 'W'], default='S', key='edit_face') or 'S'
-    st.image(render.render_png(cur.pieces, faces=(face,), scale=1.6, codes=True), width='stretch')
-    st.caption('Labels are the last four characters of each panel ID (R = course, top is R4; C = column).'
-               if module == 1 else 'Labels are the last four characters of each panel ID (P = panel number).')
-    rows = [{'piece': p.code, 'course': round(p.nominal[1] / 54) + 1, 'from left (in)': round(p.nominal[0], 2),
-             'diagonal': p.diag, 'A': p.a, 'B': p.b}
-            for p in cur.pieces if p.face == face and p.kind == 'panel']
-    table = pd.DataFrame(rows).sort_values(['course', 'from left (in)'], ascending=[False, True])
-    edited = st.data_editor(
-        table, hide_index=True, key=f'editor_{face}_{hashlib.sha256(repr(cur.assignments()).encode()).hexdigest()[:8]}',
-        disabled=['piece', 'course', 'from left (in)'],
-        column_config={'diagonal': st.column_config.SelectboxColumn(options=['slash', 'backslash'], required=True),
-                       'A': st.column_config.SelectboxColumn(options=ALLOWED, required=True,
-                                                             help='slash: top-left triangle; backslash: top-right'),
-                       'B': st.column_config.SelectboxColumn(options=ALLOWED, required=True)})
-    edits = {r['piece']: (r['diagonal'], r['A'], r['B']) for r in edited.to_dict('records')}
-    pending = {k: v for k, v in edits.items() if v != (lambda p: (p.diag, p.a, p.b))(
-        next(q for q in cur.pieces if q.code == k))}
-    if st.button(f'Apply {len(pending)} panel edit(s)', disabled=not pending, type='primary', key='apply_edits'):
-        pieces = tuple(dataclasses.replace(p, diag=pending[p.code][0], a=pending[p.code][1], b=pending[p.code][2])
-                       if p.code in pending else p for p in cur.pieces)
-        set_current(dataclasses.replace(cur, pieces=compose.reinherit(pieces), name=edited_name(cur.name), source=dict(cur.source, edited=True)),
-                    'edit')
-        st.session_state.flash = f'Applied {len(pending)} panel edit(s).'
-        st.rerun()
+        st.markdown('**Edit individual panels.** Change the diagonal or either triangle; then apply. '
+                    'Strips and wedges are re-derived from their neighbours. Corner seams must stay continuous '
+                    'or the pattern cannot be exported.')
+        pending = panel_editor(cur.pieces, 'editor', 'edit_face')
+        if st.button(f'Apply {len(pending)} panel edit(s)', disabled=not pending, type='primary', key='apply_edits'):
+            set_current(dataclasses.replace(cur, pieces=apply_edits(cur.pieces, pending), name=edited_name(cur.name),
+                                            source=dict(cur.source, edited=True)), 'edit')
+            st.session_state.flash = f'Applied {len(pending)} panel edit(s).'
+            st.rerun()
 
-with tab_numbers:
-    n1, n2 = st.columns([3, 2])
-    df = pd.DataFrame(summary['colour_area'])
-    n1.markdown(f'**Front area per colour** (net installed, Module {module})')
-    n1.bar_chart(df, x='colour', y='area_m2', y_label='m²', x_label='', sort='-area_m2', horizontal=True)
-    n2.dataframe(df.rename(columns={'area_sq_in': 'in²', 'area_m2': 'm²', 'share_pct': '%'}), hide_index=True)
-    st.markdown(f"**Total front area** {summary['total_area_m2']:.1f} m² ({summary['total_area_sq_in']:,.0f} in²). "
-                f"Diagonals: {', '.join(f'{k} {v}' for k, v in summary['diagonals'].items())}.")
-    st.markdown(f'**Changed from {ref_label}:** {len(changed)} pieces, '
-                f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m².")
-    if changed:
-        st.dataframe(pd.DataFrame(changed), hide_index=True, height=260)
-    with st.expander('Verification'):
-        for c in report['checks']:
-            st.markdown(f"{'✅' if c['ok'] else '❌'} {c['name']}")
+    with tab_numbers:
+        n1, n2 = st.columns([3, 2])
+        df = pd.DataFrame(summary['colour_area'])
+        n1.markdown('**Front area per colour** (net installed, Module 1)')
+        n1.bar_chart(df, x='colour', y='area_m2', y_label='m²', x_label='', sort='-area_m2', horizontal=True)
+        n2.dataframe(df.rename(columns={'area_sq_in': 'in²', 'area_m2': 'm²', 'share_pct': '%'}), hide_index=True)
+        st.markdown(f"**Total front area** {summary['total_area_m2']:.1f} m² ({summary['total_area_sq_in']:,.0f} in²). "
+                    f"Diagonals: {', '.join(f'{k} {v}' for k, v in summary['diagonals'].items())}.")
+        st.markdown(f'**Changed from Study 04:** {len(changed)} pieces, '
+                    f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m².")
+        if changed:
+            st.dataframe(pd.DataFrame(changed), hide_index=True, height=260)
+        with st.expander('Verification'):
+            for c in report['checks']:
+                st.markdown(f"{'✅' if c['ok'] else '❌'} {c['name']}")
 
-with tab_short:
-    st.markdown(f'Keep up to {SHORTLIST_MAX} options side by side. The shortlist lives in this browser '
-                'session only: export anything you want to keep.')
-    a1, a2 = st.columns([3, 1])
-    label = a1.text_input('Name for the shortlist', value=cur.name, key=f'short_name_{cur.name}')
-    full = len(st.session_state.shortlist) >= SHORTLIST_MAX
-    if a2.button('Add current', disabled=full or not report['ok'], width='stretch', key='short_add'):
-        st.session_state.shortlist.append(dataclasses.replace(cur, name=cand.name_or(cur.name, label)))
-        st.rerun()
-    st.markdown(f'**Working pattern: {cur.name}**')
-    st.image(render.render_png(cur.pieces, scale=0.8), width='stretch')
-    if module == 1:
+    with tab_short:
+        st.markdown(f'Keep up to {SHORTLIST_MAX} options side by side. The shortlist lives in this browser '
+                    'session only: export anything you want to keep.')
+        a1, a2 = st.columns([3, 1])
+        label = a1.text_input('Name for the shortlist', value=cur.name, key=f'short_name_{cur.name}')
+        full = len(st.session_state.shortlist) >= SHORTLIST_MAX
+        if a2.button('Add current', disabled=full or not report['ok'], width='stretch', key='short_add'):
+            st.session_state.shortlist.append(dataclasses.replace(cur, name=cand.name_or(cur.name, label)))
+            st.rerun()
+        st.markdown(f'**Working pattern: {cur.name}**')
+        st.image(render.render_png(cur.pieces, scale=0.8), width='stretch')
         st.markdown('**Reference: Study 04 (accepted)**, always shown here for comparison')
         st.image(render.render_png(gallery.get('study-04').pieces, scale=0.8), width='stretch')
-    if st.session_state.shortlist:
-        st.markdown('**Shortlist**')
-    for i, item in enumerate(st.session_state.shortlist):
-        s = cand.summary(item.pieces)
-        vs = f', {len(cand.changes(item.pieces))} pieces changed from Study 04' if item.module == 1 else ''
-        st.markdown(f"**{i + 1}. Module {item.module}, {item.name}**: {s['two_colour_panels']} two-colour panels, "
-                    f"{s['panel_colour_pairs']} colour pairs, {s['types']} types{vs}")
-        st.image(render.render_png(item.pieces, scale=0.8), width='stretch')
-        b1, b2, _ = st.columns([1, 1, 4])
-        if b1.button('Open', key=f'short_open_{i}'):
-            open_pattern(item)
-            st.rerun()
-        if b2.button('Remove', key=f'short_rm_{i}'):
-            st.session_state.shortlist.pop(i)
-            st.rerun()
+        if st.session_state.shortlist:
+            st.markdown('**Shortlist**')
+        for i, item in enumerate(st.session_state.shortlist):
+            s = cand.summary(item.pieces)
+            st.markdown(f"**{i + 1}. {item.name}**: {s['two_colour_panels']} two-colour panels, "
+                        f"{s['panel_colour_pairs']} colour pairs, {s['types']} types, "
+                        f'{len(cand.changes(item.pieces))} pieces changed from Study 04')
+            st.image(render.render_png(item.pieces, scale=0.8), width='stretch')
+            b1, b2, _ = st.columns([1, 1, 4])
+            if b1.button('Open', key=f'short_open_{i}'):
+                start_from(item)
+                st.rerun()
+            if b2.button('Remove', key=f'short_rm_{i}'):
+                st.session_state.shortlist.pop(i)
+                st.rerun()
 
-with tab_export:
-    if not report['ok']:
-        st.error('Fix the verification failures above before exporting.')
-    else:
-        today = datetime.date.today().isoformat()
-        name = cand.name_or(cur.name, st.text_input('Name on the exports', value=cur.name, key='export_name'))
-        c = dataclasses.replace(cur, name=name)
-        slug = ''.join(ch if ch.isalnum() else '-' for ch in name.lower()).strip('-') or 'pattern'
-        png = render.png_bytes(c.pieces, scale=2.0)
-        svg = render.render_svg(c.pieces, title=f'SuMR Module {module} / {name}', status=f'{STATUS} / exported {today}')
-        st.download_button('Download everything (zip)', cand.bundle(c, today, png, svg),
-                           file_name=f'{slug}.zip', mime='application/zip', type='primary')
-        e1, e2, e3 = st.columns(3)
-        e1.download_button('pattern.json (reopen later)', cand.pattern_json(c, today),
-                           file_name=f'{slug}.pattern.json', mime='application/json')
-        e1.download_button('Panel schedule (CSV)', cand.panel_schedule_csv(c, today),
-                           file_name=f'{slug}_panel_schedule.csv', mime='text/csv')
-        e2.download_button('Colour summary (CSV)', cand.colour_summary_csv(c, today),
-                           file_name=f'{slug}_colour_summary.csv', mime='text/csv')
-        if module == 1:
+    with tab_export:
+        st.caption('Module 1 on its own. To save all four modules, extend in step 2 and save in step 3.')
+        if not report['ok']:
+            st.error('Fix the verification failures above before exporting.')
+        else:
+            today = datetime.date.today().isoformat()
+            name = cand.name_or(cur.name, st.text_input('Name on the exports', value=cur.name, key='export_name'))
+            c = dataclasses.replace(cur, name=name)
+            slug = cand.slug(name)
+            png = render.png_bytes(c.pieces, scale=2.0)
+            svg = render.render_svg(c.pieces, title=f'SuMR Module 1 / {name}', status=f'{STATUS} / exported {today}')
+            st.download_button('Download everything (zip)', cand.bundle(c, today, png, svg),
+                               file_name=f'{slug}.zip', mime='application/zip', type='primary')
+            e1, e2, e3 = st.columns(3)
+            e1.download_button('pattern.json (reopen later)', cand.pattern_json(c, today),
+                               file_name=f'{slug}.pattern.json', mime='application/json')
+            e1.download_button('Panel schedule (CSV)', cand.panel_schedule_csv(c, today),
+                               file_name=f'{slug}_panel_schedule.csv', mime='text/csv')
+            e2.download_button('Colour summary (CSV)', cand.colour_summary_csv(c, today),
+                               file_name=f'{slug}_colour_summary.csv', mime='text/csv')
             e2.download_button('Changes from Study 04 (CSV)', cand.changes_csv(c, today),
                                file_name=f'{slug}_changes.csv', mime='text/csv')
-        e3.download_button('Elevation (PNG)', png, file_name=f'{slug}.png', mime='image/png')
-        e3.download_button('Elevation (SVG)', svg, file_name=f'{slug}.svg', mime='image/svg+xml')
-        st.caption(f'Every file carries "{STATUS}" and the export date. Candidate type IDs in the schedule are '
-                   'for comparison only; they are not fabrication types.')
+            e3.download_button('Elevation (PNG)', png, file_name=f'{slug}.png', mime='image/png')
+            e3.download_button('Elevation (SVG)', svg, file_name=f'{slug}.svg', mime='image/svg+xml')
+            st.caption(f'Every file carries "{STATUS}" and the export date. Candidate type IDs in the schedule are '
+                       'for comparison only; they are not fabrication types.')
 
-# --- 3D view (bottom of the page, always shows the working pattern) ------------------
-st.divider()
-st.subheader('3D view')
-st.caption('Drag to orbit, right-drag to pan; to zoom, pick the magnifier in the chart toolbar and drag up or down (the mouse wheel scrolls the page). Hover a piece for its ID and colours. The straight-on views match the elevations above. '
-           'Dark lines are the 1/2 in joints, dark rectangles the openings; the grey roof is shown for '
-           'context only. Approximate digital colours.')
-look = st.segmented_control('Look at', list(view3d.VIEW_NAMES), default='South-east corner', key='view3d_look') \
-    or 'South-east corner'
-st.plotly_chart(view3d.figure(cur.pieces, view=look), key=f'view3d_{module}_{look}', theme=None,   # fresh chart per view
-                config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage'],
-                        'scrollZoom': False})   # page scrolling over the chart must not zoom it away
+    st.button('Next: extend to Modules 2 to 4', type='primary', key='to_step2', on_click=go_to, args=(STEPS[1],),
+              disabled=not report['ok'])
+
+    # 3D view of Module 1 (bottom of the page, always shows the working pattern)
+    st.divider()
+    st.subheader('3D view')
+    st.caption('Drag to orbit, right-drag to pan; to zoom, pick the magnifier in the chart toolbar and drag up or '
+               'down (the mouse wheel scrolls the page). Hover a piece for its ID and colours. The straight-on '
+               'views match the elevations above. Dark lines are the 1/2 in joints, dark rectangles the '
+               'openings; the grey roof is shown for context only. Approximate digital colours.')
+    look = st.segmented_control('Look at', list(view3d.VIEW_NAMES), default='South-east corner', key='view3d_look') \
+        or 'South-east corner'
+    st.plotly_chart(view3d.figure(cur.pieces, view=look), key=f'view3d_{look}', theme=None,   # fresh chart per view
+                    config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage'],
+                            'scrollZoom': False})   # page scrolling over the chart must not zoom it away
+
+# =====================================================================================
+# Step 2: extend to Modules 2 to 4
+# =====================================================================================
+elif step == STEPS[1]:
+    st.subheader(f'Extend "{cur.name}" to Modules 2 to 4')
+    st.markdown('Module 1 stays exactly as it is. Modules 2 to 4 have accepted geometry-only fits and no '
+                'accepted pattern: what grows on them is an exploration, continuing the Module 1 pattern.')
+    ok1 = cur.report()['ok']
+    recipe_ok = has_recipe(cur)
+    options = list(METHODS) if recipe_ok else list(METHODS)[:1]
+    if st.session_state.get('ext_method', options[0]) not in options:
+        st.session_state.ext_method = options[0]
+    c1, c2 = st.columns([2, 2])
+    method = c1.radio('How', options, key='ext_method',
+                      help='Grow from Module 1: new arrangements built from stretches of the Module 1 pattern, '
+                           'for any pattern. Re-grow from the recipe: the same roofscape settings run on each '
+                           'module (only for an unedited generated roofscape).')
+    continuous = c2.toggle('Continue across the walkways', value=True, key='ext_cont',
+                           help='Each module\'s south frontage continues from the end of its western neighbour\'s, '
+                                'and its north frontage leads into its neighbour\'s, so the row reads as one '
+                                'landscape.')
+    if not recipe_ok:
+        c1.caption('Re-grow from the recipe is offered for unedited generated roofscapes.')
+    stale = site is not None and not site_is_current(site)
+    if stale:
+        st.warning('Module 1 has changed since this site was extended. Extend again to grow Modules 2 to 4 from '
+                   'the current Module 1.')
+    label = 'Extend again' if site is not None else 'Extend to Modules 2 to 4'
+    if st.button(label, type='primary', key='ext_go', disabled=not ok1):
+        with st.spinner('Growing Modules 2 to 4...'):
+            seeds = dict(site.extension['seeds']) if site is not None else {}
+            st.session_state.site = sitelib.extend(cur, METHODS[method], {int(k): v for k, v in seeds.items()},
+                                                   continuous)
+            st.session_state.site_history = []
+        st.rerun()
+    if not ok1:
+        st.error('The Module 1 pattern fails verification: fix it in step 1 first.')
+
+    if site is not None:
+        by = site.by_module()
+        u1, _ = st.columns([1, 5])
+        if u1.button('Undo', key='site_undo', disabled=not st.session_state.site_history, width='stretch'):
+            st.session_state.site = st.session_state.site_history.pop()
+            st.rerun()
+        for mod in (1, 2, 3, 4):
+            c = by[mod]
+            h1, h2 = st.columns([4, 1])
+            h1.markdown(f'**Module {mod}**: {c.name}' + (' (unchanged)' if mod == 1 else ''))
+            if mod != 1 and h2.button('Try another growth', key=f'regrow_{mod}', width='stretch',
+                                      help='Grow this module again with a new seed. The other modules stay as they are.'):
+                st.session_state.site_history.append(site)
+                seed = grow.module_seed(int(site.extension['seeds'][str(mod)]) + 1, mod)
+                st.session_state.site = sitelib.regrow(site, mod, seed)
+                st.rerun()
+            st.image(render.render_png(c.pieces, scale=0.7), width='stretch')
+
+        with st.expander('Touch up Modules 2 to 4'):
+            st.markdown('**Swap a colour on all four modules.** Module 1 changes too, and becomes the edited '
+                        'pattern in step 1.')
+            used = sorted({col for c in site.modules for p in c.pieces for col in (p.a, p.b) if col})
+            t1, t2, t3 = st.columns([2, 2, 1])
+            old = t1.selectbox('Replace', used, key='site_swap_old')
+            new = t2.selectbox('With', ALLOWED, key='site_swap_new')
+            if t3.button('Swap', key='site_swap_go', width='stretch') and old != new:
+                st.session_state.site_history.append(site)
+                swapped = sitelib.recolour(site, {old: new})
+                m1 = swapped.by_module()[1]
+                m1 = dataclasses.replace(m1, name=edited_name(m1.name))
+                swapped = dataclasses.replace(swapped, modules=(m1,) + swapped.modules[1:], name=f'{m1.name} site')
+                set_current(m1, 'edit')
+                st.session_state.site = swapped
+                st.rerun()
+            st.markdown('**Edit panels on one module.** Strips and wedges follow; edited modules are marked.')
+            emod = st.segmented_control('Module', [2, 3, 4], default=2, key='site_edit_module',
+                                        format_func=lambda x: f'Module {x}') or 2
+            target = by[emod]
+            pending = panel_editor(target.pieces, f'site_editor_{emod}', f'site_edit_face_{emod}')
+            if st.button(f'Apply {len(pending)} panel edit(s) to Module {emod}', disabled=not pending,
+                         type='primary', key='site_apply'):
+                st.session_state.site_history.append(site)
+                edited = dataclasses.replace(target, pieces=apply_edits(target.pieces, pending),
+                                             name=edited_name(target.name), source=dict(target.source, edited=True))
+                st.session_state.site = sitelib.replace_module(site, edited)
+                st.rerun()
+
+        st.button('Next: site view, check and save', type='primary', key='to_step3', on_click=go_to,
+                  args=(STEPS[2],))
+
+# =====================================================================================
+# Step 3: the site
+# =====================================================================================
+else:
+    if site is None:
+        st.info('Nothing to show yet: extend the Module 1 pattern in step 2 first.')
+        st.button('Go to step 2', key='to_step2b', on_click=go_to, args=(STEPS[1],))
+    else:
+        if not site_is_current(site):
+            st.warning('Module 1 has changed since this site was extended; this is the site as extended. '
+                       'Extend again in step 2 to include the change.')
+        srep = sitelib.Site.report(site)
+        ssum = sitelib.summary(site)
+        st.subheader(f'Site: {site.name}')
+        m = st.columns(5)
+        m[0].metric('Pieces', f"{ssum['pieces']:,}")
+        m[1].metric('Two-colour panels', f"{ssum['two_colour_panels']} / {ssum['panels']}")
+        m[2].metric('Panel colour pairs', ssum['panel_colour_pairs'], help='Across all four modules')
+        m[3].metric('Piece types', ssum['types'],
+                    help=f"Counted once across the site; {ssum['types_if_separate']} if each module were counted on "
+                         'its own. No rotation or mirror credit.')
+        m[4].metric('Front area', f"{ssum['total_area_m2']:,.0f} m²")
+        if srep['ok']:
+            st.success('All site checks pass.', icon=':material/check_circle:')
+        else:
+            st.error('The site fails its checks and cannot be saved: ' +
+                     '; '.join(f"{c['name']} {c['detail']}" for c in srep['checks'] if not c['ok']))
+        with st.expander('Checks'):
+            for c in srep['checks']:
+                st.markdown(f"{'✅' if c['ok'] else '❌'} {c['name']}")
+            rows = [{'module': f'Module {mod}', 'pieces': s['pieces'], 'two-colour panels': s['two_colour_panels'],
+                     'colour pairs': s['panel_colour_pairs'], 'types': s['types']}
+                    for mod, s in sorted(ssum['modules'].items())]
+            st.dataframe(pd.DataFrame(rows), hide_index=True)
+
+        st.markdown('**3D view of the site.** The legs, under-floor framing and links come from the accepted '
+                    'context model, simplified to plain members. Drag to orbit, right-drag to pan; zoom with the '
+                    'magnifier in the chart toolbar.')
+        look = st.segmented_control('Look from', list(view3d.SITE_VIEWS), default='South-east', key='site_look') \
+            or 'South-east'
+        with st.spinner('Building the site model...'):
+            st.plotly_chart(view3d.site_figure({c.module: c.pieces for c in site.modules}, view=look),
+                            key=f'site3d_{look}', theme=None,
+                            config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage'], 'scrollZoom': False})
+
+        st.markdown('**Save**')
+        if not srep['ok']:
+            st.error('Fix the failures above before saving.')
+        else:
+            today = datetime.date.today().isoformat()
+            name = cand.name_or(site.name, st.text_input('Name on the exports', value=site.name, key='site_name'))
+            named = dataclasses.replace(site, name=name)
+            key = grow.assignments_sha256([p for c in site.modules for p in c.pieces])
+            renders = site_renders(named, key, name, today)
+            slug = cand.slug(name)
+            st.download_button('Download the site (zip: every module, site.json, elevations)',
+                               sitelib.bundle(named, today, renders), file_name=f'{slug}_site.zip',
+                               mime='application/zip', type='primary', key='site_zip')
+            cols = st.columns(4)
+            for col, c in zip(cols, site.modules):
+                col.download_button(f'Module {c.module} pattern.json', cand.pattern_json(c, today),
+                                    file_name=f'{slug}_module{c.module}.pattern.json', mime='application/json',
+                                    key=f'site_json_{c.module}')
+            st.caption(f'Every file carries "{STATUS}" and the export date. The site zip reopens all four modules '
+                       'from the sidebar (Open saved). Module 1 alone is saved from step 1, Export.')

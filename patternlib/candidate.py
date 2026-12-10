@@ -193,20 +193,29 @@ def changes_csv(c, exported):
     return _csv(rows, cols)
 
 
+def bundle_files(c, exported, png_bytes, svg_text):
+    """[(file name, text or bytes)] of every export of one candidate."""
+    files = [('pattern.json', pattern_json(c, exported)),
+             ('panel_schedule.csv', panel_schedule_csv(c, exported)),
+             ('colour_summary.csv', colour_summary_csv(c, exported)),
+             ('elevation.svg', svg_text),
+             ('elevation.png', png_bytes)]
+    if c.module == 1:
+        files.insert(3, ('changes_from_study_04.csv', changes_csv(c, exported)))
+    return files
+
+
+def slug(name):
+    return ''.join(ch if ch.isalnum() else '-' for ch in name.lower()).strip('-') or 'pattern'
+
+
 def bundle(c, exported, png_bytes, svg_text):
     """One zip with every export, so a shortlisted option travels as a unit."""
-    slug = ''.join(ch if ch.isalnum() else '-' for ch in c.name.lower()).strip('-') or 'pattern'
+    folder = slug(c.name)
     buf = _io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
-        files = [('pattern.json', pattern_json(c, exported)),
-                 ('panel_schedule.csv', panel_schedule_csv(c, exported)),
-                 ('colour_summary.csv', colour_summary_csv(c, exported)),
-                 ('elevation.svg', svg_text)]
-        if c.module == 1:
-            files.insert(3, ('changes_from_study_04.csv', changes_csv(c, exported)))
-        for name, text in files:
-            z.writestr(f'{slug}/{name}', text)
-        z.writestr(f'{slug}/elevation.png', png_bytes)
+        for name, data in bundle_files(c, exported, png_bytes, svg_text):
+            z.writestr(f'{folder}/{name}', data)
     return buf.getvalue()
 
 
