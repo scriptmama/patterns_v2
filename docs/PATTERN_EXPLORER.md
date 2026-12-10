@@ -78,9 +78,26 @@ its field with `patternlib` and requires exactly the committed records for all 3
 
 ## Sharing it
 
-Keep it private. The preferred route is a machine on the project Tailscale network
-running the command above with `--server.address` set to its Tailscale address, so only
-invited reviewers can reach it. Do not publish it to a public host without agreement.
+Agreed route (December 2026): Streamlit Community Cloud, with the app set so anyone
+with the link can open it. The GitHub repository stays private; only the running app
+is public. Every image and export it produces stays marked PRELIMINARY / NOT FOR
+PRODUCTION, and the app is not an approval mechanism.
+
+To deploy (repository owner, once):
+
+1. Sign in at https://share.streamlit.io with the GitHub account that owns the
+   repository and allow Streamlit to read it.
+2. Create app, then choose: repository `scriptmama/patterns_v2`, branch
+   `app/pattern-explorer` (or `main` once merged), main file `apps/pattern_explorer.py`.
+3. In Advanced settings pick Python 3.11. No secrets are needed.
+4. Deploy. Streamlit reads `apps/requirements.txt`, which sits next to the entrypoint
+   and takes precedence over the root `requirements.txt`.
+5. In App settings, Sharing, set the app to public, then send the app URL.
+
+Each push to the deployed branch redeploys the app. Streamlit allows one app from a
+private repository at a time unless that app is public. To switch to a private route
+later, set the app back to private (viewers invited by email) or run it on the project
+Tailscale network with `--server.address` set to the machine's Tailscale address.
 
 ## Not yet
 
