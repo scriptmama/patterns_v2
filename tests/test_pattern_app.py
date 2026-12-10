@@ -390,6 +390,16 @@ class AppSmoke(unittest.TestCase):
         at.button(key='gen_go').click().run()
         self.assertFalse(at.exception)
         self.assertTrue(at.subheader[0].value.startswith('Roofscape seed'))
+        at.radio(key='gen_grammar').set_value('Greenlandic bands').run()
+        at.selectbox(key='gl_preset').set_value('Kamik top').run()
+        at.button(key='gl_go').click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.subheader[0].value, 'Kamik top (Greenlandic bands)')
+        at.radio(key='mode').set_value('Gallery').run()
+        at.radio(key='mode').set_value('Generate').run()                       # grammar and preset survive
+        self.assertEqual(at.radio(key='gen_grammar').value, 'Greenlandic bands')
+        self.assertEqual(at.selectbox(key='gl_preset').value, 'Kamik top')
+        at.radio(key='gen_grammar').set_value('Roofscape').run()
         at.selectbox(key='swap_new').set_value('coral brown').run()
         at.button(key='swap_go').click().run()
         at.button(key='short_add').click().run()
@@ -504,6 +514,44 @@ class Design75(unittest.TestCase):
         r = sitelib.regrow(s, 4, 12345)
         self.assertTrue(r.report()['ok'])
         self.assertEqual(r.by_module()[3].pieces, s.by_module()[3].pieces)
+
+
+class Greenlandic(unittest.TestCase):
+    """Greenlandic bands: whole and half panels, every preset and module, recipe growth."""
+
+    def test_every_preset_verifies_on_every_module_and_is_drawn_exactly(self):
+        from patternlib import greenlandic
+        for name, preset in greenlandic.PRESETS.items():
+            for module in (1, 2, 3, 4):
+                f, s = greenlandic.field(preset, module)
+                pieces = compose.fit(f, compose.lattice(module))
+                r = cand.Candidate(name, pieces, {}).report()
+                self.assertTrue(r['ok'], (name, module, [c for c in r['checks'] if not c['ok']]))
+            if name in ('Collar', 'Ice diamonds'):            # field edges on joints and diagonals only
+                from patternlib.grow import recover_field
+                f1, _ = greenlandic.field(preset, 1)
+                back = recover_field(compose.fit(f1, compose.lattice(1)))
+                self.assertGreater((back == f1).mean(), 0.94, name)   # openings and strips account for the rest
+
+    def test_rules_refuse_what_does_not_fit(self):
+        from patternlib import greenlandic
+        with self.assertRaises(ValueError):
+            greenlandic.normalise(dict(greenlandic.DEFAULTS, border='diamonds'))      # 2 courses in a 1-course border
+        with self.assertRaises(ValueError):
+            greenlandic.normalise(dict(greenlandic.DEFAULTS, figure=['yellow']))
+        with self.assertRaises(ValueError):
+            greenlandic.normalise(dict(greenlandic.DEFAULTS, figure=[]))
+        with self.assertRaises(ValueError):
+            greenlandic.normalise(dict(greenlandic.DEFAULTS, layout='Five bands'))
+
+    def test_site_by_recipe_and_seeds_vary_the_modules(self):
+        from patternlib import greenlandic, site as sitelib
+        pieces, s = greenlandic.generate(greenlandic.PRESETS['Bead rows'])
+        m1 = cand.Candidate('Bead rows', pieces, {'kind': 'greenlandic', 'settings': dict(s, grammar='greenlandic')})
+        site = sitelib.extend(m1, method='recipe')
+        self.assertTrue(site.report()['ok'])
+        self.assertEqual(site.by_module()[1].pieces, pieces)
+        self.assertEqual(len({greenlandic.generate(greenlandic.PRESETS['Bead rows'], 3, sd)[0] for sd in range(4)}), 4)
 
 
 class SiteGrowth(unittest.TestCase):

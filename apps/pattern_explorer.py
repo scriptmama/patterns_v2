@@ -5,7 +5,7 @@
 Three steps:
 
 1. Module 1: start from the 75% design (the default), choose from the curated series,
-   generate a roofscape, or re-cut an image
+   generate a roofscape or Greenlandic bands, or re-cut an image
    onto the accepted panel grid; then recolour, compare, shortlist and export.
 2. Extend: grow the Module 1 pattern onto Modules 2, 3 and 4 (patternlib.grow). Module 1
    never changes; each other module can be grown again on its own and touched up.
@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from patternlib import STATUS, __version__  # noqa: E402
 from patternlib import candidate as cand  # noqa: E402
-from patternlib import compose, gallery, generate, grow, render, view3d  # noqa: E402
+from patternlib import compose, gallery, generate, greenlandic, grow, render, view3d  # noqa: E402
 from patternlib import site as sitelib  # noqa: E402
 from patternlib.palette import HEX_CAVEAT, load_board1  # noqa: E402
 from patternlib.verify import VerificationFailed  # noqa: E402
@@ -171,51 +171,97 @@ with st.sidebar:
             start_from(cand.from_gallery(entry))
 
     elif mode == 'Generate':
-        # Streamlit forgets a widget's value while it is off screen (another mode chosen), so the
-        # chosen preset and settings are also kept under plain keys and restored on return.
-        if 'gen_preset' not in st.session_state and 'gen_kept_preset' in st.session_state:
-            st.session_state.gen_preset = st.session_state.gen_kept_preset
-        preset = st.selectbox('Preset', list(generate.PRESETS), key='gen_preset')
-        st.session_state.gen_kept_preset = preset
-        if st.session_state.get('gen_loaded') != preset:   # new preset: load its values into the controls
-            st.session_state.gen_loaded = preset
-            st.session_state.gen_kept = dict(generate.PRESETS[preset])
+        if 'gen_grammar' not in st.session_state and 'gen_kept_grammar' in st.session_state:
+            st.session_state.gen_grammar = st.session_state.gen_kept_grammar
+        grammar = st.radio('Grammar', ['Roofscape', 'Greenlandic bands'], key='gen_grammar', horizontal=True,
+                           help='Roofscape: layered mountains and houses. Greenlandic bands: the logic of '
+                                'avittat skin mosaic and bead collars, built from whole and half panels.')
+        st.session_state.gen_kept_grammar = grammar
+        if grammar == 'Greenlandic bands':
+            if 'gl_preset' not in st.session_state and 'gl_kept_preset' in st.session_state:
+                st.session_state.gl_preset = st.session_state.gl_kept_preset
+            gpreset = st.selectbox('Preset', list(greenlandic.PRESETS), key='gl_preset')
+            st.session_state.gl_kept_preset = gpreset
+            if st.session_state.get('gl_loaded') != gpreset:
+                st.session_state.gl_loaded = gpreset
+                st.session_state.gl_kept = dict(greenlandic.PRESETS[gpreset])
+                for k, v in st.session_state.gl_kept.items():
+                    st.session_state[f'gl_{k}'] = v
+            for k, v in st.session_state.gl_kept.items():
+                if f'gl_{k}' not in st.session_state:
+                    st.session_state[f'gl_{k}'] = v
+            st.caption('Bands of small mirror-symmetric motifs, a figure on a ground, as in avittat and bead '
+                       'collars. A panel is the square, its diagonal the half square.')
+            st.selectbox('Layout (base to top)', list(greenlandic.LAYOUTS), key='gl_layout')
+            motif_help = lambda m: f'{m} ({greenlandic.MOTIFS[m][0]} course{"s" if greenlandic.MOTIFS[m][0] > 1 else ""})'
+            with st.expander('Main band', expanded=True):
+                st.selectbox('Motif', list(greenlandic.MOTIFS), key='gl_main', format_func=motif_help)
+                st.caption(greenlandic.MOTIFS[st.session_state.gl_main][2])
+                st.selectbox('Ground', ALLOWED, key='gl_ground')
+                st.multiselect('Figure (alternates repeat by repeat)', ALLOWED, key='gl_figure')
+                st.selectbox('Accent (nested diamonds)', ALLOWED, key='gl_accent')
+            with st.expander('Borders', expanded=True):
+                st.selectbox('Motif', [m for m in greenlandic.MOTIFS if greenlandic.MOTIFS[m][0] == 1],
+                             key='gl_border', format_func=motif_help)
+                st.selectbox('Ground', ALLOWED, key='gl_border_ground')
+                st.selectbox('Figure', ALLOWED, key='gl_border_figure')
+            st.number_input('Shift along the building (columns)', 0, 5, step=1, key='gl_offset')
+            st.session_state.gl_kept = {k: st.session_state[f'gl_{k}'] for k in greenlandic.DEFAULTS}
+            if st.button('Generate', type='primary', key='gl_go'):
+                settings = {k: st.session_state[f'gl_{k}'] for k in greenlandic.DEFAULTS}
+                try:
+                    pieces, s = greenlandic.generate(settings)
+                    start_from(cand.Candidate(f'{gpreset} (Greenlandic bands)', pieces,
+                                              {'kind': 'greenlandic', 'preset': gpreset,
+                                               'settings': dict(s, grammar='greenlandic')}))
+                except ValueError as exc:
+                    st.error(str(exc))
+        else:
+            # Streamlit forgets a widget's value while it is off screen (another mode chosen), so the
+            # chosen preset and settings are also kept under plain keys and restored on return.
+            if 'gen_preset' not in st.session_state and 'gen_kept_preset' in st.session_state:
+                st.session_state.gen_preset = st.session_state.gen_kept_preset
+            preset = st.selectbox('Preset', list(generate.PRESETS), key='gen_preset')
+            st.session_state.gen_kept_preset = preset
+            if st.session_state.get('gen_loaded') != preset:   # new preset: load its values into the controls
+                st.session_state.gen_loaded = preset
+                st.session_state.gen_kept = dict(generate.PRESETS[preset])
+                for k, v in st.session_state.gen_kept.items():
+                    st.session_state[f'gen_{k}'] = v
             for k, v in st.session_state.gen_kept.items():
-                st.session_state[f'gen_{k}'] = v
-        for k, v in st.session_state.gen_kept.items():
-            if f'gen_{k}' not in st.session_state:
-                st.session_state[f'gen_{k}'] = v
-        c1, c2 = st.columns([3, 2])
-        c1.number_input('Seed', min_value=0, max_value=2**31 - 1, step=1, key='gen_seed')
-        c2.button('New seed', key='gen_reseed', on_click=new_seed)   # callback: runs before the widget exists
-        st.selectbox('Sky', ALLOWED, key='gen_sky')
-        with st.expander('Distant hills'):
-            st.selectbox('Colour', [None] + ALLOWED, key='gen_far', format_func=lambda c: 'none' if c is None else c)
-            st.slider('Height (courses)', 0, 3, key='gen_far_height')
-        with st.expander('Warm masses', expanded=True):
-            st.multiselect('Colours', ALLOWED, key='gen_warm')
-            st.slider('How many', 0, 40, key='gen_warm_count')
-            st.slider('Tallest (courses)', 1, 4, key='gen_warm_height')
-        with st.expander('Pale masses'):
-            st.multiselect('Colours', ALLOWED, key='gen_pale')
-            st.slider('How many', 0, 30, key='gen_pale_count')
-            st.slider('Tallest (courses)', 1, 4, key='gen_pale_height')
-        with st.expander('Accents (upper two courses)'):
-            st.multiselect('Colours', ALLOWED, key='gen_accents')
-            st.slider('How many', 0, 30, key='gen_accent_count')
-        with st.expander('Foreground silhouettes', expanded=True):
-            st.multiselect('Colours', ALLOWED, key='gen_fore')
-            st.slider('How many', 0, 40, key='gen_fore_count')
-            st.slider('Tallest (courses)', 1, 4, key='gen_fore_height')
-        st.session_state.gen_kept = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
-        if st.button('Generate', type='primary', key='gen_go'):
-            settings = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
-            try:
-                pieces, s = generate.roofscape(settings)
-                start_from(cand.Candidate(f'{preset} seed {s["seed"]}', pieces,
-                                          {'kind': 'roofscape', 'preset': preset, 'settings': s}))
-            except ValueError as exc:
-                st.error(str(exc))
+                if f'gen_{k}' not in st.session_state:
+                    st.session_state[f'gen_{k}'] = v
+            c1, c2 = st.columns([3, 2])
+            c1.number_input('Seed', min_value=0, max_value=2**31 - 1, step=1, key='gen_seed')
+            c2.button('New seed', key='gen_reseed', on_click=new_seed)   # callback: runs before the widget exists
+            st.selectbox('Sky', ALLOWED, key='gen_sky')
+            with st.expander('Distant hills'):
+                st.selectbox('Colour', [None] + ALLOWED, key='gen_far', format_func=lambda c: 'none' if c is None else c)
+                st.slider('Height (courses)', 0, 3, key='gen_far_height')
+            with st.expander('Warm masses', expanded=True):
+                st.multiselect('Colours', ALLOWED, key='gen_warm')
+                st.slider('How many', 0, 40, key='gen_warm_count')
+                st.slider('Tallest (courses)', 1, 4, key='gen_warm_height')
+            with st.expander('Pale masses'):
+                st.multiselect('Colours', ALLOWED, key='gen_pale')
+                st.slider('How many', 0, 30, key='gen_pale_count')
+                st.slider('Tallest (courses)', 1, 4, key='gen_pale_height')
+            with st.expander('Accents (upper two courses)'):
+                st.multiselect('Colours', ALLOWED, key='gen_accents')
+                st.slider('How many', 0, 30, key='gen_accent_count')
+            with st.expander('Foreground silhouettes', expanded=True):
+                st.multiselect('Colours', ALLOWED, key='gen_fore')
+                st.slider('How many', 0, 40, key='gen_fore_count')
+                st.slider('Tallest (courses)', 1, 4, key='gen_fore_height')
+            st.session_state.gen_kept = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
+            if st.button('Generate', type='primary', key='gen_go'):
+                settings = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
+                try:
+                    pieces, s = generate.roofscape(settings)
+                    start_from(cand.Candidate(f'{preset} seed {s["seed"]}', pieces,
+                                              {'kind': 'roofscape', 'preset': preset, 'settings': s}))
+                except ValueError as exc:
+                    st.error(str(exc))
 
     elif mode == 'From image':
         st.caption('The image is stretched (or repeated) around all four faces, reduced to the colours you '
@@ -431,21 +477,21 @@ elif step == STEPS[1]:
     ok1 = cur.report()['ok']
     recipe_ok = has_recipe(cur)
     options = list(METHODS) if recipe_ok else list(METHODS)[:1]
-    if cur.source.get('kind') == 'design75':
-        options = options[::-1]       # the 75% design's own rules keep its look on every module
+    if recipe_ok and cur.source.get('kind') in ('design75', 'greenlandic'):
+        options = options[::-1]       # their own rules keep bands and diamonds whole on every module
     if st.session_state.get('ext_method', options[0]) not in options:
         st.session_state.ext_method = options[0]
     c1, c2 = st.columns([2, 2])
     method = c1.radio('How', options, key='ext_method',
                       help='Grow from Module 1: new arrangements built from stretches of the Module 1 pattern, '
                            'for any pattern. Re-grow from the recipe: the same rules run on each module (only for '
-                           'an unedited generated roofscape or the 75% design).')
+                           'an unedited generated pattern or the 75% design).')
     continuous = c2.toggle('Continue across the walkways', value=True, key='ext_cont',
                            help='Each module\'s south frontage continues from the end of its western neighbour\'s, '
                                 'and its north frontage leads into its neighbour\'s, so the row reads as one '
                                 'landscape.')
     if not recipe_ok:
-        c1.caption('Re-grow from the recipe is offered for unedited generated roofscapes and the 75% design.')
+        c1.caption('Re-grow from the recipe is offered for unedited generated patterns and the 75% design.')
     stale = site is not None and not site_is_current(site)
     if stale:
         st.warning('Module 1 has changed since this site was extended. Extend again to grow Modules 2 to 4 from '
