@@ -201,6 +201,37 @@ class Candidates(unittest.TestCase):
         self.assertEqual(svg.count('<polygon'), 334 * 2 + 51 + 37 + 28)
 
 
+@unittest.skipIf(importlib.util.find_spec('plotly') is None, 'Plotly not installed (requirements-app.txt)')
+class View3D(unittest.TestCase):
+    def test_every_piece_is_placed_on_its_face_with_its_colours(self):
+        from patternlib import placement, view3d
+        pieces = gallery.get('greenland-ten-01').pieces
+        by_code = {p.code: p for p in pieces}
+        tris, solid = view3d._geometry()
+        self.assertEqual({c for c, *_ in tris}, set(by_code))
+        proud = view3d.PROUD_IN * view3d.IN_M
+        L, D = 1069 * view3d.IN_M, 624.75 * view3d.IN_M
+        plane = {'S': (1, -proud), 'N': (1, D + proud), 'E': (0, L + proud), 'W': (0, -proud)}
+        for code, face, key, tri in tris:
+            axis, value = plane[face]
+            for v in tri:
+                self.assertAlmostEqual(v[axis], value, places=9, msg=code)
+        # Triangle areas per piece equal the cut area (no gaps or overlaps in the mesh).
+        area = defaultdict(float)
+        for code, face, key, tri in tris:
+            a, b, c = (np.array(v) for v in tri)
+            area[code] += np.linalg.norm(np.cross(b - a, c - a)) / 2
+        for code, p in by_code.items():
+            self.assertAlmostEqual(area[code], p.area * view3d.IN_M ** 2, places=9, msg=code)
+        fig = view3d.figure(pieces)
+        mesh = fig.data[0]
+        hexes = palette.load_board1().colours
+        want = [hexes[getattr(by_code[c], k)] for c, _, k, _ in tris]
+        self.assertEqual(list(mesh.facecolor[:len(tris)]), want)
+        self.assertEqual(len(mesh.i), len(tris) + len(solid))
+        self.assertEqual(placement.NORMALS['S'], (0, -1, 0))
+
+
 @unittest.skipIf(importlib.util.find_spec('streamlit') is None, 'Streamlit not installed (requirements-app.txt)')
 class AppSmoke(unittest.TestCase):
     def test_app_paths_run_without_exceptions(self):
@@ -208,6 +239,7 @@ class AppSmoke(unittest.TestCase):
         at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=180).run()
         self.assertFalse(at.exception)
         self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
+        self.assertIn('3D view', [s.value for s in at.subheader])
         at.selectbox(key='swap_new').set_value('terracota').run()
         at.button(key='swap_go').click().run()
         self.assertEqual(at.subheader[0].value, 'Study 04, edited')   # never still called accepted

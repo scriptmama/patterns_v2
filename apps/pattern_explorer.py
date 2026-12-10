@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from patternlib import STATUS, __version__  # noqa: E402
 from patternlib import candidate as cand  # noqa: E402
-from patternlib import compose, gallery, generate, render  # noqa: E402
+from patternlib import compose, gallery, generate, render, view3d  # noqa: E402
 from patternlib.palette import HEX_CAVEAT, load_board1  # noqa: E402
 from patternlib.verify import VerificationFailed  # noqa: E402
 
@@ -323,3 +323,12 @@ with tab_export:
         e3.download_button('Elevation (SVG)', svg, file_name=f'{slug}.svg', mime='image/svg+xml')
         st.caption(f'Every file carries "{STATUS}" and the export date. Candidate type IDs in the schedule are '
                    'for comparison only; they are not fabrication types.')
+
+# --- 3D view (bottom of the page, always shows the working pattern) ------------------
+st.divider()
+st.subheader('3D view')
+st.caption('Drag to orbit, scroll to zoom, right-drag to pan; hover a piece for its ID and colours. '
+           'Dark lines are the 1/2 in joints, dark rectangles the openings; the grey roof is shown for '
+           'context only. Approximate digital colours.')
+st.plotly_chart(view3d.figure(cur.pieces), key='view3d', theme=None,
+                config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage']})

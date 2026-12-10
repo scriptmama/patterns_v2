@@ -40,6 +40,8 @@ It opens at http://localhost:8501. No accounts, keys or network services are nee
   pairs, piece types and the list of pieces changed from Study 04.
 * **Compare and shortlist.** Up to six options side by side with Study 04, for the
   browser session.
+* **3D view.** At the bottom of the page: the module with the working pattern, to orbit, zoom
+  and pan, with piece ID and colours on hover. The roof is plain grey context.
 * **Export.** A zip with `pattern.json` (reopens the pattern exactly), panel schedule,
   colour summary and change list CSVs, and PNG and SVG elevations. Every file carries the
   status line and export date.
@@ -71,6 +73,7 @@ its field with `patternlib` and requires exactly the committed records for all 3
 | `patternlib/generate.py` | Roofscape grammar, presets, image route |
 | `patternlib/candidate.py` | Summary, change list, exports, reload |
 | `patternlib/render.py` | Unfolded PNG and SVG elevations |
+| `patternlib/view3d.py` | Orbitable 3D view (Plotly), same face mapping as the Revit placement export |
 | `apps/pattern_explorer.py` | The Streamlit interface |
 
 ## Sharing it
