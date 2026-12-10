@@ -14,9 +14,10 @@ Two methods:
   Every local stretch already exists on Module 1; the arrangement and length are new.
   The last stretch is matched to the first, so the field still closes at the
   south-west corner.
-* ``recipe``: for generated roofscapes and the 75% design. The same grammar and settings
+* ``recipe``: for generated roofscapes, Greenlandic bands and the 75% design. The same grammar and settings
   run on the module's own lattice, with a seed derived from the original (for the 75%
-  design the seed rotates each face's sequence of diamonds).
+  design the seed rotates each face's sequence of diamonds; for Greenlandic bands it
+  shifts which figure colour starts the cycle).
 
 ``continuous=True`` also pulls each module towards its western neighbour across the
 walkway: the start of its south face continues the end of the neighbour's south face,
@@ -205,10 +206,13 @@ def grow_module(m1_pieces, module, seed, method='grow', continuous=True, west_pi
         raise ValueError(f'unknown method {method!r}')
     if method == 'recipe':
         if recipe is None:
-            raise ValueError('the recipe method needs the settings of a generated roofscape or the 75% design')
+            raise ValueError('the recipe method needs the settings of a generated pattern or the 75% design')
         if recipe.get('grammar') == 'design75':
             from .design75 import field as design75_field
             field = design75_field(module, seed)
+        elif recipe.get('grammar') == 'greenlandic':
+            from .greenlandic import field as greenlandic_field
+            field, _ = greenlandic_field({k: v for k, v in recipe.items() if k != 'grammar'}, module, seed)
         else:
             from .generate import roofscape_field
             field, _ = roofscape_field(dict(recipe, seed=module_seed(recipe['seed'], module) ^ seed), module)

@@ -34,7 +34,19 @@ It opens at http://localhost:8501. No accounts, keys or network services are nee
 * **Gallery.** The 75% design (the default, see below), Study 04 (accepted) and the 30
   art explorations in `explorations/` (Greenland, Free form, Feininger). Explorations
   are labelled as such.
-* **Generate.** A roofscape grammar with a few controls: sky, distant hills, warm and
+* **Generate, Greenlandic bands.** The logic of avittat skin mosaic and bead collars
+  (`patternlib/greenlandic.py`): a stack of horizontal bands, a main band framed by
+  narrow borders, each band repeating one small mirror-symmetric motif in two
+  contrasting colours, the figure colour alternating repeat by repeat. A panel plays the
+  square and its diagonal the half square, so the motifs fall exactly on the panels.
+  Layouts fill the four courses: border, 2-course band, border; two 2-course bands; one
+  4-course band; or four borders. Motifs: solid, teeth, triangles, checker (1 course);
+  diamonds, chevron, hourglass, steps (2 courses); nested diamonds (4 courses). Six
+  presets. Where a module's column count is not a whole number of repeats, the leftover
+  columns form a joining strip in the border colour across the south-west corner, as a
+  hem closes on itself. Extending by recipe re-runs the bands on each module; a seed
+  slides the motif and shifts the colour cycle.
+* **Generate, roofscape.** A roofscape grammar with a few controls: sky, distant hills, warm and
   pale masses, small accents in the upper two courses, and foreground silhouettes, each
   with its colours, count and height in courses. Four presets and a seed. The same
   settings always give the same pattern.
@@ -84,10 +96,11 @@ Module 1 stays exactly as it is. Each other module gets a pattern that continues
   local stretch already exists on Module 1; the arrangement and the length are new. The
   last stretch is matched to the first, so each module still closes at its south-west
   corner.
-* **Re-grow from the recipe** (only for an unedited generated roofscape or the 75%
-  design; the default for the 75% design). The same settings or rules run on each
-  module's own lattice, with a seed derived from the original. For the 75% design the
-  seed rotates each face's sequence of diamonds.
+* **Re-grow from the recipe** (only for an unedited generated pattern or the 75% design;
+  the default for Greenlandic bands and the 75% design). The same settings or rules run
+  on each module's own lattice, with a seed derived from the original. For the 75%
+  design the seed rotates each face's sequence of diamonds; for Greenlandic bands it
+  slides the motif and shifts the colour cycle.
 * **Continue across the walkways** (on by default). Each module's south frontage picks
   up where its western neighbour's ends, and its north frontage leads into its
   neighbour's, so the row reads as one landscape from the south and from the north.
@@ -145,6 +158,7 @@ diagonals of single-colour panels, which do not show, may differ).
 | `patternlib/design75.py` | The 75% design as rules on any module's lattice |
 | `patternlib/gallery.py` | The 75% design, Study 04 and the 30 explorations (hash-checked against their manifests) |
 | `patternlib/generate.py` | Roofscape grammar, presets, image route |
+| `patternlib/greenlandic.py` | Greenlandic bands: motifs, layouts, presets |
 | `patternlib/grow.py` | Field recovery from pieces, growth onto Modules 2 to 4 |
 | `patternlib/site.py` | The four-module site: checks, totals, site zip and reload |
 | `patternlib/candidate.py` | Summary, change list, exports, reload of one module |
