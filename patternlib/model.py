@@ -31,6 +31,9 @@ class Piece:
     a: Optional[str]          # colour A (exact Onyx name) or None
     b: Optional[str]          # colour B for panels, None for solid pieces
     type_id: Optional[str] = None
+    # Nominal grid cell (x0, y0, x1, y1) before joint insets: drives neighbour
+    # and course logic in composition. Not a cut dimension.
+    nominal: Optional[Tuple[float, float, float, float]] = None
 
     @property
     def bounds(self):
@@ -97,6 +100,30 @@ class ModulePattern:
         return [p for p in self.pieces if p.face == face]
 
 
+def strip_neighbour(strip, pieces):
+    """(piece, side) a strip takes its colour from: the panel to its left ('right' edge of
+    that panel), else the panel to its right ('left' edge), else, for a strip with no panel
+    beside it (Modules 2 and 3 have these between two openings), the piece below it
+    ('top' edge), as a wedge does. Raises ValueError if none or more than one fits."""
+    x0, y0, x1, _ = strip.nominal
+    same = [q for q in pieces if q.face == strip.face and q.code != strip.code]
+    panels = [q for q in same if q.kind == 'panel' and abs(q.nominal[1] - y0) < 1e-3]
+    left = [q for q in panels if abs(q.nominal[2] - x0) < 1e-3]
+    right = [q for q in panels if abs(q.nominal[0] - x1) < 1e-3]
+    if len(left) > 1 or len(right) > 1:
+        raise ValueError(f'strip neighbour: {strip.code}')
+    if left:
+        return left[0], 'right'
+    if right:
+        return right[0], 'left'
+    mid = (x0 + x1) / 2
+    below = [q for q in same if q.kind in ('panel', 'strip') and abs(q.nominal[3] - y0) < 1e-3
+             and q.nominal[0] - 1e-4 <= mid <= q.nominal[2] + 1e-4]
+    if len(below) != 1:
+        raise ValueError(f'strip neighbour: {strip.code}')
+    return below[0], 'top'
+
+
 def polygon_area(points):
     """Signed shoelace area; positive for CCW."""
     total = 0.0
@@ -145,7 +172,8 @@ def load_module1():
             raise ValueError(f'{r["code"]}: fabrication outline disagrees with perimeter geometry')
         pieces.append(Piece(module=1, code=r['code'], face=r['face'], kind=r['kind'],
                             outline=outline, diag=r['diag'], a=r['a'], b=r['b'] or None,
-                            type_id=fab_row['type_id']))
+                            type_id=fab_row['type_id'],
+                            nominal=(r['x0'], r['y0'], r['x1'], r['y1'])))
     return ModulePattern(
         module=1, faces=dict(data['faces']), pieces=tuple(pieces), openings=tuple(openings),
         palette=dict(data['palette']), has_composition=True,
@@ -173,7 +201,8 @@ def load_fit(module):
     if data['module'] != module:
         raise ValueError(f'{relpath} declares module {data["module"]}')
     pieces = tuple(Piece(module=module, code=r['code'], face=r['face'], kind=r['kind'],
-                         outline=ccw(r['front']), diag=None, a=None, b=None)
+                         outline=ccw(r['front']), diag=None, a=None, b=None,
+                         nominal=tuple(r['source_bounds']))
                    for r in data['pieces'])
     openings = tuple(Opening(module, None, o['face'], tuple(o['rect'])) for o in data['openings'])
     return ModulePattern(

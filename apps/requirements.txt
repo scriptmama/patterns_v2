@@ -1,0 +1,9 @@
+# Dependencies for hosting the Module 1 pattern explorer (Streamlit Community Cloud
+# reads this file because it sits next to the entrypoint, apps/pattern_explorer.py).
+# Only what the app imports; the full pipeline uses ../requirements.txt.
+# Keep these pins in step with ../requirements.txt and ../requirements-app.txt.
+numpy==2.0.2
+Pillow==11.3.0
+streamlit==1.68.0
+pandas==3.1.2
+plotly==7.2.0

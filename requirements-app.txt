@@ -1,0 +1,6 @@
+# Optional: the Module 1 pattern explorer app (apps/pattern_explorer.py).
+# The reproduction pipeline needs only requirements.txt.
+-r requirements.txt
+streamlit==1.68.0
+pandas==3.1.2
+plotly==7.2.0
