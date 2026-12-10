@@ -8,6 +8,7 @@ if not __debug__:
     raise SystemExit('refusing to run contract tests with Python optimization enabled')
 
 import dataclasses
+import hashlib
 import json
 import math
 import subprocess
@@ -21,7 +22,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from patternlib import export_revit, model, palette, placement, verify  # noqa: E402
-from patternlib.io import SourceChanged, read_pinned_json, sha256_file  # noqa: E402
+from patternlib.io import SourceChanged, canonical_json_bytes, read_pinned_json, sha256_file  # noqa: E402
 
 MODULES = (1, 2, 3, 4)
 
@@ -34,6 +35,19 @@ class FrozenSources(unittest.TestCase):
     def test_changed_source_is_refused(self):
         with self.assertRaises(SourceChanged):
             read_pinned_json(model.PERIMETER_PATH, '0' * 64)
+
+    def test_fit_geometry_pins_match_their_own_fit_reports(self):
+        """Independent record: each fit report states the geometry hash it was built from."""
+        for m in (2, 3, 4):
+            relpath, pinned = model.FIT_GEOMETRY[m]
+            report = read_pinned_json(*placement.FIT_REPORTS[m])
+            self.assertEqual(report['geometry_sha256'], pinned, relpath)
+
+    def test_pins_ignore_checkout_line_endings(self):
+        """core.autocrlf checkouts hold CRLF copies; the pin is on the committed LF bytes."""
+        committed = b'{\n  "a": 1\n}\n'
+        self.assertEqual(canonical_json_bytes(committed.replace(b'\n', b'\r\n')), committed)
+        self.assertEqual(canonical_json_bytes(committed), committed)
 
     def test_every_module_loads_and_verifies(self):
         pal = palette.load_board1()
@@ -239,7 +253,8 @@ class RevitExport(unittest.TestCase):
             self.assertIn('NOT FOR PRODUCTION', manifest['status'])
             self.assertTrue(manifest['verification']['ok'])
             for rel, sha in manifest['sources_sha256'].items():
-                self.assertEqual(sha256_file(REPO / rel), sha, rel)
+                committed = canonical_json_bytes((REPO / rel).read_bytes())
+                self.assertEqual(hashlib.sha256(committed).hexdigest(), sha, rel)
 
     def test_export_is_deterministic_and_lf_only(self):
         with tempfile.TemporaryDirectory() as tmp:

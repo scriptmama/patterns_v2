@@ -31,11 +31,11 @@ BLENDER_M1_PATH = 'reference/module1/blender/application_verification.json'
 BLENDER_M1_SHA256 = '9a756e3c25a1e769984281ca3d4a3cf52f36c3f56861eca684454a7fd7b8cce3'
 FIT_REPORTS = {
     2: ('intake/nsfsumr-2026-10/candidate-module2-fit/fit_report.json',
-        '5fb19927070c4b0f2704ee9ed42aa18468d4d4d20e7564ed71efbdb358de6a84'),
+        '592606b6c84ebd4a598ab24ef6c8cccaec3180656537145827c8c3d40c5b1b72'),
     3: ('intake/nsfsumr-2026-10/candidate-module3-fit/fit_report.json',
-        'c40529b7b67f33dca075aa24c6c7b3ef2ac003dfb3db977ef2ca780280115284'),
+        '2ef46ea2a658824fc90a6df598ffa521f5715e5af8e3f81dee312c1a08cc7a73'),
     4: ('intake/nsfsumr-2026-10/candidate-module4-fit/fit_report.json',
-        '0b4b7358abec5d339580cbe825655408fe092ebd1112987223f5313c5fdaf3ee'),
+        'b17aa6f38d8b47aca064045707ccce1bb76a205d30288caf798a41ce03b5a433'),
 }
 
 

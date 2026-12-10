@@ -25,10 +25,17 @@ def sha256_file(path):
     return sha256_bytes(Path(path).read_bytes())
 
 
+def canonical_json_bytes(data):
+    """Committed form of a JSON file. Files outside the -text trees are checked
+    out with CRLF on Windows (core.autocrlf); JSON never contains a raw CR, so
+    folding CRLF to LF recovers the committed bytes on every checkout."""
+    return data.replace(b'\r\n', b'\n')
+
+
 def read_pinned_json(relpath, expected_sha256):
-    """Load a repository JSON file only if its bytes match the pinned hash."""
+    """Load a repository JSON file only if its committed bytes match the pinned hash."""
     path = REPO_ROOT / relpath
-    data = path.read_bytes()
+    data = canonical_json_bytes(path.read_bytes())
     actual = sha256_bytes(data)
     if actual != expected_sha256:
         raise SourceChanged(f'{relpath}: sha256 {actual} != pinned {expected_sha256}')

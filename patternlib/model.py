@@ -158,11 +158,11 @@ def load_module1():
 
 FIT_GEOMETRY = {
     2: ('intake/nsfsumr-2026-10/candidate-module2-fit/module2_geometry.json',
-        '1bc46bab0332ac359f1cf47d5b1e4841f5a6311c5a17dc92bfc2dbbe6c8af95b'),
+        '45a391c7c6b9ea293d61595919446a180e4e0f6401b88882483903b5d7fa1a1f'),
     3: ('intake/nsfsumr-2026-10/candidate-module3-fit/module3_geometry.json',
-        '4e4caff84351f169f715190bdfa022f0370541e69a043accbf8060f46ad236b8'),
+        '2797d723cbd49430b714910b2b66cbcd27b8d6e2ded43a5041e473b0fea21444'),
     4: ('intake/nsfsumr-2026-10/candidate-module4-fit/module4_geometry.json',
-        '4082d919138c71f812b0f958edc8acea9f5d3f726631d2471803ae5a73dd29c8'),
+        '75ead7a912a52f22a97d867e3e5c566843a2ea73138cd889f2a0f2e666486858'),
 }
 
 
