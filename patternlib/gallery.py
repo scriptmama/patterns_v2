@@ -1,4 +1,5 @@
-"""The curated series to choose from: accepted Study 04 plus the 30 exploration studies.
+"""The curated series to choose from: the 75% design (the default), accepted Study 04 and
+the 30 exploration studies.
 
 Everything is loaded from committed records. Each exploration manifest is pinned
 here, and each study file must match the hash its manifest records.
@@ -40,8 +41,11 @@ def _title(text):
 
 @lru_cache(maxsize=1)
 def entries():
+    from . import design75
     base = load_module1()
-    items = [Entry('study-04', 'Study 04 (accepted)', 'Accepted',
+    items = [Entry('design-75', design75.NAME, 'Default', design75.DESCRIPTION, design75.STATUS, False,
+                   'patternlib/design75.py', design75.pieces(1)),
+             Entry('study-04', 'Study 04 (accepted)', 'Accepted',
                    'The accepted roofscape: warm masses behind unequal deep blue silhouettes, '
                    'pale accents in the upper courses, one continuous field around the module.',
                    ACCEPTED_STATUS, True, 'reference/module1/perimeter_pieces.json', base.pieces)]

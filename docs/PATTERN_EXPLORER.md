@@ -8,8 +8,8 @@ repository: that app sampled pictures onto a generic 3 or 6 row grid. This one w
 only on the accepted geometry and the Onyx Solar Board 1 palette, so whatever someone
 makes here is buildable in principle.
 
-Module 1 carries the accepted Study 04 and the 30 art explorations, so the work starts
-there. A Module 1 pattern is then extended to Modules 2, 3 and 4, which have visually
+Module 1 carries the 75% design (the app's default start), the accepted Study 04 and the
+30 art explorations, so the work starts there. A Module 1 pattern is then extended to Modules 2, 3 and 4, which have visually
 accepted geometry-only fits and no accepted pattern. Dario authorised exploratory colour
 on Modules 2 to 4 in this app on 10 December 2026; that covers the explorer only, not
 the records, the Revit bridge or any issued drawing.
@@ -31,8 +31,9 @@ It opens at http://localhost:8501. No accounts, keys or network services are nee
 
 ### 1. Module 1 pattern
 
-* **Gallery.** Study 04 (accepted) and the 30 art explorations in `explorations/`
-  (Greenland, Free form, Feininger). Explorations are labelled as such.
+* **Gallery.** The 75% design (the default, see below), Study 04 (accepted) and the 30
+  art explorations in `explorations/` (Greenland, Free form, Feininger). Explorations
+  are labelled as such.
 * **Generate.** A roofscape grammar with a few controls: sky, distant hills, warm and
   pale masses, small accents in the upper two courses, and foreground silhouettes, each
   with its colours, count and height in courses. Four presets and a seed. The same
@@ -46,6 +47,32 @@ It opens at http://localhost:8501. No accounts, keys or network services are nee
 * **Export** saves Module 1 on its own: `pattern.json` (reopens the pattern exactly),
   panel schedule, colour summary and change list CSVs, and PNG and SVG elevations.
 
+### The 75% design
+
+Jacobs asked to keep the facade pattern and colours as close as possible to the 75%
+design renderings NSF reviewed, accepting only minor variance for panel dimensions. Those
+renderings were drawn without the panel grid. `patternlib/design75.py` rebuilds the
+reviewed one as rules on each module's lattice, so every edge follows a panel diagonal or
+a joint:
+
+* deep blue mountains along the base, a sky of small white and polar white triangles
+  hanging from the top, and between them a row of feature diamonds, 4 columns wide and
+  the full four courses tall: pale, grey, or sand with a clay flank, lit from the left;
+* 7 diamonds per Module 1 long face where the rendering shows about 10, the main
+  variance; a 2-column version (14 per face) was drawn and set aside because it flattens
+  the top and bottom courses into bands;
+* colours mapped from the rendering: pale to white, light to polar white, mid to polar
+  grey, deep to deep blue, amber to sand (yellow is excluded), red to clay;
+* the windows are the real Module 1 openings, not the rendering's;
+* the east, north and west faces are not visible in the rendering; the same sequence of
+  shapes continues round them.
+
+The rendering is not in the repository. The file it was traced from had SHA-256
+`bc085ada37bc3c0e2b656c529bb354125077723565476893598c0b948a9c8e2f`. The tests pin the
+Module 1 result. The 75% design is the default start, not an acceptance: Study 04 stays
+the accepted record, and the roofscape generator and the explorations stay available as
+the alternative track.
+
 ### 2. Extend to Modules 2 to 4
 
 Module 1 stays exactly as it is. Each other module gets a pattern that continues it:
@@ -57,8 +84,10 @@ Module 1 stays exactly as it is. Each other module gets a pattern that continues
   local stretch already exists on Module 1; the arrangement and the length are new. The
   last stretch is matched to the first, so each module still closes at its south-west
   corner.
-* **Re-grow from the recipe** (only for an unedited generated roofscape). The same
-  settings run on each module's own lattice, with a seed derived from the original.
+* **Re-grow from the recipe** (only for an unedited generated roofscape or the 75%
+  design; the default for the 75% design). The same settings or rules run on each
+  module's own lattice, with a seed derived from the original. For the 75% design the
+  seed rotates each face's sequence of diamonds.
 * **Continue across the walkways** (on by default). Each module's south frontage picks
   up where its western neighbour's ends, and its north frontage leads into its
   neighbour's, so the row reads as one landscape from the south and from the north.
@@ -113,7 +142,8 @@ diagonals of single-colour panels, which do not show, may differ).
 | Module | Role |
 | --- | --- |
 | `patternlib/compose.py` | Lattice per module, field painting, fit, strip and wedge inheritance |
-| `patternlib/gallery.py` | Study 04 and the 30 explorations, hash-checked against their manifests |
+| `patternlib/design75.py` | The 75% design as rules on any module's lattice |
+| `patternlib/gallery.py` | The 75% design, Study 04 and the 30 explorations (hash-checked against their manifests) |
 | `patternlib/generate.py` | Roofscape grammar, presets, image route |
 | `patternlib/grow.py` | Field recovery from pieces, growth onto Modules 2 to 4 |
 | `patternlib/site.py` | The four-module site: checks, totals, site zip and reload |

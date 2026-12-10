@@ -239,6 +239,10 @@ def geometry_sha256(module):
 
 
 def from_gallery(entry):
+    if entry.id == 'design-75':
+        from .design75 import candidate
+        return dataclasses.replace(candidate(), source={'kind': 'design75', 'id': entry.id, 'record': entry.source,
+                                                        'settings': {'grammar': 'design75', 'version': 1}})
     return Candidate(entry.title, entry.pieces, {'kind': 'gallery', 'id': entry.id, 'record': entry.source})
 
 
