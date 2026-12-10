@@ -7,9 +7,10 @@ is the two planes the gable wedges describe: eave at the 216 in band top, ridge
 on the module centreline at the wedge peak. A presentation, not a model: no
 thickness, connections or roof build-up.
 """
+from dataclasses import replace
 from functools import lru_cache
 
-from .model import load_module1
+from .model import DIAGONALS, load_module1
 from .palette import load_board1
 from .placement import NORMALS, load_frame
 
@@ -31,17 +32,22 @@ _FY = (_D / 2) / _SPAN                                          # S/N face offse
 _FX = (_L / 2) / _SPAN                                          # E/W face offset from centre
 
 
-def _cam(x, y, z):
-    # Never exactly on an axis: Plotly draws nothing for a camera aligned exactly with one.
-    return dict(eye=dict(x=x or 1e-3, y=y or 1e-3, z=z), center=dict(x=0, y=0, z=_ZC - 0.035))
+def _cam(x, y, z=None):
+    """Corner views look down from z; straight-on views (z=None) are level with the band.
+    Plotly draws nothing for a straight-on camera that is exactly on an axis or tilted, so
+    those are level and nudged a hair off-axis."""
+    level = _ZC - 0.035
+    if z is None:
+        return dict(eye=dict(x=x or 1e-3, y=y or 1e-3, z=level), center=dict(x=0, y=0, z=level))
+    return dict(eye=dict(x=x, y=y, z=z), center=dict(x=0, y=0, z=level))
 
 
 VIEWS = {
     'South-east corner': _cam(0.62, -0.95, 0.32),
-    'South': _cam(0, -(_FY + 0.82), _ZC),
-    'East': _cam(_FX + 0.62, 0, _ZC),
-    'North': _cam(0, _FY + 0.82, _ZC),
-    'West': _cam(-(_FX + 0.62), 0, _ZC),
+    'South': _cam(0, -(_FY + 0.82)),
+    'East': _cam(_FX + 0.62, 0),
+    'North': _cam(0, _FY + 0.82),
+    'West': _cam(-(_FX + 0.62), 0),
     'North-west corner': _cam(-0.62, 0.95, 0.32),
 }
 FACE_NAMES = {'S': 'SOUTH', 'E': 'EAST', 'N': 'NORTH', 'W': 'WEST'}
@@ -49,6 +55,16 @@ FACE_NAMES = {'S': 'SOUTH', 'E': 'EAST', 'N': 'NORTH', 'W': 'WEST'}
 
 def _fan(poly):
     return [(poly[0], poly[i], poly[i + 1]) for i in range(1, len(poly) - 1)]
+
+
+def _facing(tri, outward):
+    """The triangle wound so its normal points `outward`. Plotly shades by winding, so a
+    mixed winding lights the two halves of one panel differently and draws a false
+    saw-tooth along every diagonal."""
+    (ax, ay, az), (bx, by, bz), (cx, cy, cz) = tri
+    ux, uy, uz, vx, vy, vz = bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az
+    n = (uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx)
+    return tri if sum(a * b for a, b in zip(n, outward)) > 0 else (tri[0], tri[2], tri[1])
 
 
 @lru_cache(maxsize=1)
@@ -64,12 +80,19 @@ def _geometry():
         nx, ny, nz = NORMALS[face]
         return ((mx + nx * proud) * IN_M, (my + ny * proud) * IN_M, (mz + nz * proud) * IN_M)
 
-    pieces = []   # (code, region key, triangle)
+    # (code, face, diagonal, region key, triangle). Panels get both splits: which one is
+    # drawn depends on the pattern's diagonal, never on the accepted record's.
+    pieces = []
     for p in base.pieces:
-        regions = (zip(('a', 'b'), p.triangles()) if p.kind == 'panel' else [('a', p.outline)])
-        for key, poly in regions:
-            for tri in _fan(list(poly)):
-                pieces.append((p.code, p.face, key, tuple(place(p.face, x, y, PROUD_IN) for x, y in tri)))
+        if p.kind == 'panel':
+            variants = [(d, zip(('a', 'b'), replace(p, diag=d).triangles())) for d in DIAGONALS]
+        else:
+            variants = [(None, [('a', p.outline)])]
+        for diag, regions in variants:
+            for key, poly in regions:
+                for tri in _fan(list(poly)):
+                    pieces.append((p.code, p.face, diag, key,
+                                   _facing(tuple(place(p.face, x, y, PROUD_IN) for x, y in tri), NORMALS[p.face])))
 
     solid = []    # (colour, triangle)
     for face, width in base.faces.items():
@@ -77,12 +100,12 @@ def _geometry():
         if face in ('E', 'W'):
             band = [(0, 0), (width, 0), (width, 216), (width / 2, ridge), (0, 216)]
         for tri in _fan(band):
-            solid.append((BACKING, tuple(place(face, x, y, 0.0) for x, y in tri)))
+            solid.append((BACKING, _facing(tuple(place(face, x, y, 0.0) for x, y in tri), NORMALS[face])))
     eave, top = 216 * IN_M, ridge * IN_M
     Lm, Dm = L * IN_M, D * IN_M
     for y0, y1 in ((0.0, Dm / 2), (Dm, Dm / 2)):
         quad = [(0, y0, eave), (Lm, y0, eave), (Lm, y1, top), (0, y1, top)]
-        solid += [(ROOF, t) for t in _fan(quad)]
+        solid += [(ROOF, _facing(t, (0, 0, 1))) for t in _fan(quad)]
     return tuple(pieces), tuple(solid)
 
 
@@ -106,8 +129,10 @@ def figure(pieces, view='South-east corner', height=520):
         i.append(n); j.append(n + 1); k.append(n + 2)
         colours.append(colour)
 
-    for code, face, key, tri in piece_tris:
+    for code, face, diag, key, tri in piece_tris:
         p = state[code]
+        if diag is not None and diag != p.diag:
+            continue
         colour = getattr(p, key)
         detail = f'{p.a} / {p.b}, {p.diag}' if p.kind == 'panel' else p.a
         add(tri, hexes[colour], f'{code} ({p.kind}, {face})<br>{detail}')

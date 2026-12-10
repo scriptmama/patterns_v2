@@ -213,11 +213,59 @@ class Candidates(unittest.TestCase):
 
 @unittest.skipIf(importlib.util.find_spec('plotly') is None, 'Plotly not installed (requirements-app.txt)')
 class View3D(unittest.TestCase):
+    @staticmethod
+    def _drawn(pieces):
+        """Triangles exactly as the figure draws them: (face, 2D face-local tri in inches, colour)."""
+        from patternlib import view3d
+        fig = view3d.figure(pieces)
+        m = fig.data[0]
+        xyz = np.c_[m.x, m.y, m.z] / view3d.IN_M
+        L, D = 1069.0, 624.75
+        out = []
+        for t, colour in zip(zip(m.i, m.j, m.k), m.facecolor):
+            pts = xyz[list(t)]
+            for face, (u, w) in (('S', (pts[:, 0], -pts[:, 1])), ('N', (L - pts[:, 0], pts[:, 1] - D)),
+                                 ('E', (pts[:, 1], pts[:, 0] - L)), ('W', (D - pts[:, 1], -pts[:, 0]))):
+                if np.allclose(w, view3d.PROUD_IN, atol=1e-6):
+                    out.append((face, np.c_[u, pts[:, 2]], colour))
+        return out
+
+    @staticmethod
+    def _inside(tri, pt):
+        (ax, ay), (bx, by), (cx, cy) = tri
+        d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        l1 = ((by - cy) * (pt[0] - cx) + (cx - bx) * (pt[1] - cy)) / d
+        l2 = ((cy - ay) * (pt[0] - cx) + (ax - cx) * (pt[1] - cy)) / d
+        return min(l1, l2, 1 - l1 - l2) > 1e-9
+
+    def test_3d_shows_the_same_colours_as_the_elevation(self):
+        """Every colour region's centre is covered, in the 3D mesh, by a triangle of that colour.
+        Uses patterns whose diagonals differ from Study 04 (the 3D view once kept Study 04's)."""
+        hexes = palette.load_board1().colours
+        cases = [model.load_module1().pieces, gallery.get('free-ten-12').pieces,
+                 generate.roofscape(generate.PRESETS['Roofscape'])[0],
+                 generate.roofscape({'seed': 3, 'fore': ['blue', 'clay']})[0]]
+        base = {p.code: p.diag for p in cases[0]}
+        self.assertTrue(any(p.diag != base[p.code] for p in cases[2]))
+        for pieces in cases:
+            drawn = defaultdict(list)
+            for face, tri, colour in self._drawn(pieces):
+                drawn[face].append((tri, colour))
+            for p in pieces:
+                regions = list(zip((p.a, p.b), p.triangles())) if p.kind == 'panel' else [(p.a, None)]
+                for colour, tri in regions:
+                    if tri is None:   # strips and wedges: any interior point
+                        tri = view3d_fan_first(p.outline)
+                    centre = tuple(np.mean(np.asarray(tri), axis=0))
+                    hits = {c for t, c in drawn[p.face] if self._inside(t, centre)}
+                    self.assertEqual(hits, {hexes[colour]}, f'{p.code} {colour}')
+
     def test_every_piece_is_placed_on_its_face_with_its_colours(self):
         from patternlib import placement, view3d
         pieces = gallery.get('greenland-ten-01').pieces
         by_code = {p.code: p for p in pieces}
         tris, solid = view3d._geometry()
+        tris = [(c, f, k, t) for c, f, d, k, t in tris if d in (None, by_code[c].diag)]
         self.assertEqual({c for c, *_ in tris}, set(by_code))
         proud = view3d.PROUD_IN * view3d.IN_M
         L, D = 1069 * view3d.IN_M, 624.75 * view3d.IN_M
@@ -226,6 +274,8 @@ class View3D(unittest.TestCase):
             axis, value = plane[face]
             for v in tri:
                 self.assertAlmostEqual(v[axis], value, places=9, msg=code)
+            a, b, c = (np.array(v) for v in tri)
+            self.assertGreater(np.dot(np.cross(b - a, c - a), placement.NORMALS[face]), 0, code)   # faces out
         # Triangle areas per piece equal the cut area (no gaps or overlaps in the mesh).
         area = defaultdict(float)
         for code, face, key, tri in tris:
@@ -239,13 +289,16 @@ class View3D(unittest.TestCase):
         want = [hexes[getattr(by_code[c], k)] for c, _, k, _ in tris]
         self.assertEqual(list(mesh.facecolor[:len(tris)]), want)
         self.assertEqual(len(mesh.i), len(tris) + len(solid))
-        self.assertEqual(placement.NORMALS['S'], (0, -1, 0))
         names = list(fig.data[1].text)
         self.assertEqual(names, ['SOUTH', 'EAST', 'NORTH', 'WEST'])
         for view, cam in view3d.VIEWS.items():
             eye = cam['eye']
             self.assertTrue(eye['x'] and eye['y'], view)     # an axis-aligned camera renders blank
             self.assertEqual(view3d.figure(pieces, view=view).layout.scene.camera.eye.x, eye['x'])
+
+
+def view3d_fan_first(outline):
+    return list(outline[:3])
 
 
 @unittest.skipIf(importlib.util.find_spec('streamlit') is None, 'Streamlit not installed (requirements-app.txt)')

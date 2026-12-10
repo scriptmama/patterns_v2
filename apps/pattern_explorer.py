@@ -277,13 +277,17 @@ with tab_short:
     st.markdown(f'Keep up to {SHORTLIST_MAX} options side by side. The shortlist lives in this browser '
                 'session only: export anything you want to keep.')
     a1, a2 = st.columns([3, 1])
-    label = a1.text_input('Name for the shortlist', value=cur.name, key='short_name')
+    label = a1.text_input('Name for the shortlist', value=cur.name, key=f'short_name_{cur.name}')
     full = len(st.session_state.shortlist) >= SHORTLIST_MAX
     if a2.button('Add current', disabled=full or not report['ok'], width='stretch', key='short_add'):
         st.session_state.shortlist.append(dataclasses.replace(cur, name=cand.name_or(cur.name, label)))
         st.rerun()
-    st.markdown('**Study 04 (accepted)**')
+    st.markdown(f'**Working pattern: {cur.name}**')
+    st.image(render.render_png(cur.pieces, scale=0.8), width='stretch')
+    st.markdown('**Reference: Study 04 (accepted)**, always shown here for comparison')
     st.image(render.render_png(gallery.get('study-04').pieces, scale=0.8), width='stretch')
+    if st.session_state.shortlist:
+        st.markdown('**Shortlist**')
     for i, item in enumerate(st.session_state.shortlist):
         s = cand.summary(item.pieces)
         st.markdown(f"**{i + 1}. {item.name}**: {s['two_colour_panels']} two-colour panels, "
@@ -327,10 +331,11 @@ with tab_export:
 # --- 3D view (bottom of the page, always shows the working pattern) ------------------
 st.divider()
 st.subheader('3D view')
-st.caption('Drag to orbit, scroll to zoom, right-drag to pan; hover a piece for its ID and colours. The straight-on views match the elevations above. '
+st.caption('Drag to orbit, right-drag to pan; to zoom, pick the magnifier in the chart toolbar and drag up or down (the mouse wheel scrolls the page). Hover a piece for its ID and colours. The straight-on views match the elevations above. '
            'Dark lines are the 1/2 in joints, dark rectangles the openings; the grey roof is shown for '
            'context only. Approximate digital colours.')
 look = st.segmented_control('Look at', list(view3d.VIEWS), default='South-east corner', key='view3d_look') \
     or 'South-east corner'
-st.plotly_chart(view3d.figure(cur.pieces, view=look), key='view3d', theme=None,
-                config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage']})
+st.plotly_chart(view3d.figure(cur.pieces, view=look), key=f'view3d_{look}', theme=None,   # fresh chart per view
+                config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage'],
+                        'scrollZoom': False})   # page scrolling over the chart must not zoom it away
