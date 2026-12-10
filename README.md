@@ -2,7 +2,7 @@
 
 **Authoritative repository for the user-accepted Module 1 Study 04 pattern, its reproducible pipeline and preliminary fabrication package.**
 
-[Agent instructions](AGENTS.md) | [Design brief](docs/DESIGN_BRIEF.md) | [Data contract](docs/DATA_CONTRACT.md) | [2D reproduction](docs/REPRODUCTION_2D.md) | [Blender reproduction](docs/REPRODUCTION_BLENDER.md) | [Provenance](docs/PROVENANCE.md) | [Approval limits](docs/APPROVALS.md)
+[Agent instructions](AGENTS.md) | [Design brief](docs/DESIGN_BRIEF.md) | [Data contract](docs/DATA_CONTRACT.md) | [2D reproduction](docs/REPRODUCTION_2D.md) | [Blender reproduction](docs/REPRODUCTION_BLENDER.md) | [Provenance](docs/PROVENANCE.md) | [Approval limits](docs/APPROVALS.md) | [History and build brief](docs/PATTERNS_HISTORY_AND_BUILD_BRIEF.md)
 
 ## Start here
 
