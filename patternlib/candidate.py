@@ -1,4 +1,8 @@
-"""A candidate pattern for Module 1: summary, change list against Study 04, exports, reload.
+"""A candidate pattern for one module: summary, change list, exports, reload.
+
+Module 1 changes are counted against the accepted Study 04. Modules 2 to 4 have no
+accepted pattern (only accepted geometry-only fits), so their candidates are
+exploratory and carry no change list against a reference.
 
 A candidate never edits the accepted reference. Every export carries the geometry
 hash, palette hash, app version, status line and export date, and is refused if
@@ -16,7 +20,7 @@ from typing import Optional, Tuple
 
 from . import STATUS, __version__
 from .compose import apply_assignments
-from .model import PERIMETER_SHA256, Piece, load_module1
+from .model import FIT_GEOMETRY, PERIMETER_SHA256, Piece, load, load_module1
 from .palette import HEX_CAVEAT, PALETTE_SHA256, load_board1
 from .verify import VerificationFailed, verify
 
@@ -30,12 +34,16 @@ class Candidate:
     pieces: Tuple[Piece, ...]
     source: dict = field(default_factory=dict)   # kind + gallery id / settings / image hash
 
+    @property
+    def module(self):
+        return self.pieces[0].module
+
     def assignments(self):
         return {p.code: (p.diag, p.a, p.b) for p in self.pieces}
 
     def report(self):
-        base = load_module1()
-        mp = dataclasses.replace(base, pieces=self.pieces, palette=None)
+        base = load(self.module)
+        mp = dataclasses.replace(base, pieces=self.pieces, palette=None, has_composition=True)
         return verify(mp, load_board1(), reference=False)
 
 
@@ -77,13 +85,19 @@ def summary(pieces):
         'colour_area': [{'colour': c, 'area_sq_in': round(a, 4), 'area_m2': round(a * SQIN_M2, 4),
                          'share_pct': round(100 * a / total, 2)}
                         for c, a in sorted(area.items(), key=lambda kv: -kv[1])],
-        'basis': 'net installed front area, Module 1 only; types without rotation or mirror credit',
+        'basis': f'net installed front area, Module {pieces[0].module} only; '
+                 'types without rotation or mirror credit',
     }
 
 
 def changes(pieces, reference=None):
-    """Pieces whose diagonal or colours differ from the accepted Study 04."""
-    ref = {p.code: p for p in (reference or load_module1().pieces)}
+    """Pieces whose diagonal or colours differ from `reference` (default: the accepted
+    Study 04 for Module 1; Modules 2 to 4 have no accepted pattern, so no default)."""
+    if reference is None:
+        if pieces[0].module != 1:
+            return []
+        reference = load_module1().pieces
+    ref = {p.code: p for p in reference}
     rows = []
     for p in pieces:
         r = ref[p.code]
@@ -133,14 +147,14 @@ def pattern_json(c, exported):
         'app_version': __version__,
         'exported': exported,
         'name': c.name,
-        'module': 1,
-        'geometry_sha256': PERIMETER_SHA256,
+        'module': c.module,
+        'geometry_sha256': geometry_sha256(c.module),
         'palette_sha256': PALETTE_SHA256,
         'colour_note': HEX_CAVEAT,
         'source': c.source,
         'assignments_sha256': hashlib.sha256(canonical.encode('utf-8')).hexdigest(),
         'summary': summary(c.pieces),
-        'changed_from_study_04': len(changes(c.pieces)),
+        'changed_from_study_04': len(changes(c.pieces)) if c.module == 1 else None,
         'verification': report,
         'pieces': [{'code': p.code, 'diag': p.diag, 'a': p.a, 'b': p.b} for p in c.pieces],
     }
@@ -184,11 +198,13 @@ def bundle(c, exported, png_bytes, svg_text):
     slug = ''.join(ch if ch.isalnum() else '-' for ch in c.name.lower()).strip('-') or 'pattern'
     buf = _io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
-        for name, text in (('pattern.json', pattern_json(c, exported)),
-                           ('panel_schedule.csv', panel_schedule_csv(c, exported)),
-                           ('colour_summary.csv', colour_summary_csv(c, exported)),
-                           ('changes_from_study_04.csv', changes_csv(c, exported)),
-                           ('elevation.svg', svg_text)):
+        files = [('pattern.json', pattern_json(c, exported)),
+                 ('panel_schedule.csv', panel_schedule_csv(c, exported)),
+                 ('colour_summary.csv', colour_summary_csv(c, exported)),
+                 ('elevation.svg', svg_text)]
+        if c.module == 1:
+            files.insert(3, ('changes_from_study_04.csv', changes_csv(c, exported)))
+        for name, text in files:
             z.writestr(f'{slug}/{name}', text)
         z.writestr(f'{slug}/elevation.png', png_bytes)
     return buf.getvalue()
@@ -199,12 +215,18 @@ def load_pattern_json(text):
     data = json.loads(text)
     if data.get('schema') != SCHEMA:
         raise ValueError('not a SuMR pattern candidate file')
-    if data.get('geometry_sha256') != PERIMETER_SHA256:
+    module = data.get('module', 1)
+    if module not in (1, *FIT_GEOMETRY) or data.get('geometry_sha256') != geometry_sha256(module):
         raise ValueError('candidate was made on different geometry')
     assignments = {r['code']: (r['diag'], r['a'], r['b']) for r in data['pieces']}
-    c = Candidate(data['name'], apply_assignments(assignments), data.get('source', {}))
+    c = Candidate(data['name'], apply_assignments(assignments, module), data.get('source', {}))
     require_ok(c)
     return c
+
+
+def geometry_sha256(module):
+    """Hash of the geometry record a module's pieces come from."""
+    return PERIMETER_SHA256 if module == 1 else FIT_GEOMETRY[module][1]
 
 
 def from_gallery(entry):

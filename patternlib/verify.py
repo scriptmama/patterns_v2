@@ -1,7 +1,7 @@
 """Invariant checks on a loaded module. A failed check blocks every export."""
 from collections import Counter
 
-from .model import DIAGONALS, PHYSICAL_KINDS, polygon_area
+from .model import DIAGONALS, PHYSICAL_KINDS, polygon_area, strip_neighbour
 
 EPS = 1e-6
 
@@ -55,12 +55,11 @@ def _continuity(mp):
     inherit = []
     for p in mp.pieces:
         if p.kind == 'strip':
-            x0, y0, x1, _ = p.nominal
-            left = [q for q in panels if q.face == p.face and abs(q.nominal[2] - x0) < 1e-3
-                    and abs(q.nominal[1] - y0) < 1e-3]
-            right = [q for q in panels if q.face == p.face and abs(q.nominal[0] - x1) < 1e-3
-                     and abs(q.nominal[1] - y0) < 1e-3]
-            want = _edge(left[0], True) if left else _edge(right[0], False) if right else None
+            try:
+                q, side = strip_neighbour(p, mp.pieces)
+                want = q.a if side == 'top' or q.kind == 'strip' else _edge(q, side == 'right')
+            except ValueError:
+                want = None
             if p.a != want:
                 inherit.append((p.code, p.a, want))
         elif p.kind == 'wedge':

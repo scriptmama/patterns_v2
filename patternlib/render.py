@@ -10,7 +10,7 @@ from html import escape
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .model import load_module1
+from .model import load
 from .palette import load_board1
 
 ORDER = ('S', 'E', 'N', 'W')
@@ -24,16 +24,16 @@ EDGE_RGBA = (38, 49, 55, 95)   # faint piece outline: cut edges only, never the 
 EDGE_MIN_SCALE = 0.3           # below this (thumbnails) outlines would swamp the pattern
 
 
-@lru_cache(maxsize=1)
-def _frame():
-    base = load_module1()
+@lru_cache(maxsize=4)
+def _frame(module=1):
+    base = load(module)
     widths = base.faces
     ridge = max(y for p in base.pieces if p.kind == 'wedge' for _, y in p.outline)
     return base, widths, ridge
 
 
-def _layout(faces, gap):
-    _, widths, _ = _frame()
+def _layout(faces, gap, module=1):
+    _, widths, _ = _frame(module)
     offsets, x = {}, 0.0
     for f in faces:
         offsets[f] = x
@@ -61,9 +61,10 @@ def render_png(pieces, faces=ORDER, scale=1.0, labels=True, highlight=(), face_g
     """PIL image. scale = pixels per inch. highlight: piece codes to outline.
     codes: print each panel's ID on it (useful on a single zoomed face).
     edges: faint outline on every piece's cut edge, so panels read at any zoom."""
-    base, widths, ridge = _frame()
+    module = pieces[0].module
+    base, widths, ridge = _frame(module)
     gap = (24 if len(faces) > 1 else 0) if face_gap is None else face_gap
-    offsets, total = _layout(faces, gap)
+    offsets, total = _layout(faces, gap, module)
     # Label size follows the image width, so labels stay legible when the image is fitted to a page.
     font_px = max(10, round(total * scale / 80))
     pad = round(font_px * 1.1) if labels else 0
@@ -120,9 +121,10 @@ def png_bytes(pieces, **kw):
 
 def render_svg(pieces, faces=ORDER, title='', status='', edges=True):
     """Vector elevation in inches (1 user unit = 1 in), y flipped so the top edge is up."""
-    base, widths, ridge = _frame()
+    module = pieces[0].module
+    base, widths, ridge = _frame(module)
     gap = 24
-    offsets, total = _layout(faces, gap)
+    offsets, total = _layout(faces, gap, module)
     head = 40
     W, H = total + 32, ridge + head + 40
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:g} {H:g}" '

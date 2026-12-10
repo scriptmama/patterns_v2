@@ -1,4 +1,4 @@
-"""Module 1 pattern explorer: engine identity, gallery, generator, candidate exports, app smoke test.
+"""Pattern explorer: engine identity, gallery, generator, candidate exports, Modules 2-4, app smoke test.
 
 Run from the repository root::
 
@@ -13,7 +13,9 @@ import dataclasses
 import importlib.util
 import json
 import sys
+import io
 import unittest
+import zipfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -220,7 +222,9 @@ class View3D(unittest.TestCase):
         fig = view3d.figure(pieces)
         m = fig.data[0]
         xyz = np.c_[m.x, m.y, m.z] / view3d.IN_M
-        L, D = 1069.0, 624.75
+        from patternlib import placement
+        frame = placement.load_frame(pieces[0].module)   # the measured frame the 3D view places with
+        L, D = frame.span_x_m / view3d.IN_M, frame.span_y_m / view3d.IN_M
         out = []
         for t, colour in zip(zip(m.i, m.j, m.k), m.facecolor):
             pts = xyz[list(t)]
@@ -244,7 +248,8 @@ class View3D(unittest.TestCase):
         hexes = palette.load_board1().colours
         cases = [model.load_module1().pieces, gallery.get('free-ten-12').pieces,
                  generate.roofscape(generate.PRESETS['Roofscape'])[0],
-                 generate.roofscape({'seed': 3, 'fore': ['blue', 'clay']})[0]]
+                 generate.roofscape({'seed': 3, 'fore': ['blue', 'clay']})[0]] + \
+                [generate.roofscape({'seed': m}, m)[0] for m in (2, 3, 4)]
         base = {p.code: p.diag for p in cases[0]}
         self.assertTrue(any(p.diag != base[p.code] for p in cases[2]))
         for pieces in cases:
@@ -299,6 +304,64 @@ class View3D(unittest.TestCase):
 
 def view3d_fan_first(outline):
     return list(outline[:3])
+
+
+class OtherModules(unittest.TestCase):
+    """Modules 2 to 4: accepted geometry-only fits, coloured here only as explorations."""
+
+    def test_every_preset_verifies_on_every_module_without_moving_geometry(self):
+        for m, period in ((2, 94), (3, 88), (4, 106)):
+            self.assertEqual(compose.lattice(m).period, period)
+            base = {p.code: p for p in model.load(m).pieces}
+            for name, preset in generate.PRESETS.items():
+                pieces, _ = generate.roofscape(preset, m)
+                c = cand.Candidate(name, pieces)
+                report = c.report()
+                self.assertTrue(report['ok'], (m, name, [x for x in report['checks'] if not x['ok']]))
+                names = [x['name'] for x in report['checks']]
+                self.assertIn('corner seams continuous on all four corners and courses', names)
+                self.assertEqual({p.code for p in pieces}, set(base))
+                for p in pieces:
+                    self.assertEqual((p.outline, p.nominal, p.face, p.kind),
+                                     (base[p.code].outline, base[p.code].nominal, base[p.code].face, base[p.code].kind))
+            self.assertEqual(generate.roofscape({'seed': 9}, m)[0], generate.roofscape({'seed': 9}, m)[0])
+
+    def test_strips_between_two_openings_take_the_colour_below(self):
+        pieces = {p.code: p for p in generate.roofscape({'seed': 5}, 2)[0]}
+        for code, below in (('S-S010', 'S-P037'), ('S-S011', 'S-P034')):
+            q, side = model.strip_neighbour(pieces[code], pieces.values())
+            self.assertEqual((q.code, side), (below, 'top'))
+            self.assertEqual(pieces[code].a, pieces[below].a)
+        bad = dict(pieces)
+        bad['S-S010'] = dataclasses.replace(bad['S-S010'], a='clay' if bad['S-S010'].a != 'clay' else 'sand')
+        report = cand.Candidate('x', tuple(bad.values())).report()
+        self.assertFalse(report['ok'])
+
+    def test_image_route_and_recolour_on_module_4(self):
+        img = Image.new('RGB', (40, 10), '#0E2F6B')
+        img.paste(Image.new('RGB', (20, 10), '#F2F2EE'), (0, 0))
+        pieces, _ = generate.from_image(img, {'colours': ['deep blue', 'white']}, 4)
+        self.assertEqual({c for p in pieces for c in (p.a, p.b) if c}, {'deep blue', 'white'})
+        swapped = compose.reinherit(cand.recolour(pieces, {'white': 'sand'}))
+        self.assertTrue(cand.Candidate('x', swapped).report()['ok'])
+
+    def test_exports_round_trip_per_module_and_refuse_other_geometry(self):
+        for m in (2, 3, 4):
+            c = cand.Candidate(f'M{m}', generate.roofscape({'seed': 11}, m)[0])
+            data = json.loads(cand.pattern_json(c, '2026-12-10'))
+            self.assertEqual((data['module'], data['geometry_sha256']), (m, model.FIT_GEOMETRY[m][1]))
+            self.assertIsNone(data['changed_from_study_04'])
+            back = cand.load_pattern_json(json.dumps(data))
+            self.assertEqual((back.module, back.assignments()), (m, c.assignments()))
+            with self.assertRaises(ValueError):          # claims another module's geometry
+                cand.load_pattern_json(json.dumps(dict(data, module=1, geometry_sha256=model.PERIMETER_SHA256)))
+            self.assertEqual(cand.changes(c.pieces), [])   # no accepted pattern to compare with
+            z = zipfile.ZipFile(io.BytesIO(cand.bundle(c, '2026-12-10', b'png', '<svg/>')))
+            self.assertNotIn('changes_from_study_04.csv', ' '.join(z.namelist()))
+            png = render.render_png(c.pieces, scale=0.5, labels=False)
+            width = sum(model.load(m).faces.values()) + 3 * 24
+            self.assertAlmostEqual(png.width, round(width * 0.5), delta=1)
+            self.assertIn('<polygon', render.render_svg(c.pieces))
 
 
 @unittest.skipIf(importlib.util.find_spec('streamlit') is None, 'Streamlit not installed (requirements-app.txt)')
@@ -364,6 +427,31 @@ class AppSmoke(unittest.TestCase):
         at.radio(key='mode').set_value('Gallery').run()
         at.button(key='use_gallery').click().run()
         self.assertFalse(at.exception)
+        self.assertFalse(at.error)
+
+    def test_switching_modules_keeps_each_modules_work(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=300).run()
+        at.selectbox(key='module').set_value(3).run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.title[0].value, 'SuMR Module 3: facade pattern explorer')
+        self.assertEqual(at.subheader[0].value, 'Roofscape seed 20261010')
+        self.assertNotIn('Gallery', at.radio(key='mode').options)
+        self.assertEqual(at.radio(key='mode').value, 'Generate')
+        at.selectbox(key='gen_preset').set_value('Ice light').run()
+        at.button(key='gen_go').click().run()
+        self.assertEqual(at.session_state.current.module, 3)
+        self.assertTrue(at.subheader[0].value.startswith('Ice light seed'))
+        at.button(key='short_add').click().run()
+        at.selectbox(key='module').set_value(1).run()
+        self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
+        at.selectbox(key='module').set_value(3).run()
+        self.assertTrue(at.subheader[0].value.startswith('Ice light seed'))    # Module 3 work kept
+        at.selectbox(key='module').set_value(1).run()
+        at.button(key='short_open_0').click().run()                           # a Module 3 option
+        self.assertFalse(at.exception)
+        self.assertEqual(at.selectbox(key='module').value, 3)
+        self.assertTrue(at.subheader[0].value.startswith('Ice light seed'))
         self.assertFalse(at.error)
 
 

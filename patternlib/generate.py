@@ -1,4 +1,4 @@
-"""Guided generation for Module 1: a few meaningful controls, never a paint program.
+"""Guided generation for any module: a few meaningful controls, never a paint program.
 
 Two field sources, both fitted by compose.fit():
 
@@ -79,10 +79,10 @@ def _spread(rng, count, period):
     return [int(round(i * step + rng.random() * step)) for i in range(count)]
 
 
-def roofscape_field(settings):
+def roofscape_field(settings, module=1):
     s = normalise(settings)
     rng = random.Random(s['seed'])
-    lat = lattice()
+    lat = lattice(module)
     period = lat.period
     f = Field(s['sky'], lat)
     if s['far'] and s['far_height'] > 0:
@@ -115,9 +115,9 @@ def roofscape_field(settings):
     return f.array(), s
 
 
-def roofscape(settings):
-    field, s = roofscape_field(settings)
-    return fit(field), s
+def roofscape(settings, module=1):
+    field, s = roofscape_field(settings, module)
+    return fit(field, lattice(module)), s
 
 
 # --- Image route ------------------------------------------------------------------
@@ -141,11 +141,11 @@ IMAGE_DEFAULTS = {'colours': ['polar white', 'white', 'polar grey', 'sand', 'cla
                   'repeats': 1, 'mirror': False}
 
 
-def image_field(image, settings):
+def image_field(image, settings, module=1):
     """Palette-index field from a PIL image. settings: colours, repeats (1-8), mirror."""
     s = dict(IMAGE_DEFAULTS)
     s.update(settings)
-    lat = lattice()
+    lat = lattice(module)
     colours = list(s['colours'])
     bad = [c for c in colours if c not in lat.names]
     if bad or len(colours) < 2:
@@ -169,6 +169,6 @@ def image_field(image, settings):
     return index[choice], {'colours': colours, 'repeats': repeats, 'mirror': bool(s['mirror'])}
 
 
-def from_image(image, settings):
-    field, s = image_field(image, settings)
-    return fit(field), s
+def from_image(image, settings, module=1):
+    field, s = image_field(image, settings, module)
+    return fit(field, lattice(module)), s

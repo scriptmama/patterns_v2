@@ -1,4 +1,4 @@
-"""Orbitable 3D view of Module 1 with a pattern (Plotly mesh, works offline).
+"""Orbitable 3D view of a module with a pattern (Plotly mesh, works offline).
 
 Every piece is placed with the same face mapping as the Revit placement export
 (placement.ModuleFrame.to_module_in). Each piece sits a little proud of a dark
@@ -10,7 +10,7 @@ thickness, connections or roof build-up.
 from dataclasses import replace
 from functools import lru_cache
 
-from .model import DIAGONALS, load_module1
+from .model import DIAGONALS, load
 from .palette import load_board1
 from .placement import NORMALS, load_frame
 
@@ -20,36 +20,39 @@ ROOF = '#8E9396'
 IN_M = 0.0254
 
 
-# Scene box (module metres) and camera presets. The box is fixed so the camera positions
-# are in known units: x spans -0.5..0.5 along the 1069 in S/N side, y and z to scale.
+# Scene box (module metres) and camera presets, per module. The box is fixed so the camera
+# positions are in known units: x spans -0.5..0.5 along the long S/N side, y and z to scale.
 PAD_M = 2.0
-_L, _D, _H = 1069 * 0.0254, 624.75 * 0.0254, 232 * 0.0254
-RANGES = ((-PAD_M, _L + PAD_M), (-PAD_M, _D + PAD_M), (-1.2, _H + 0.4))
-_SPAN = RANGES[0][1] - RANGES[0][0]
-ASPECT = tuple((hi - lo) / _SPAN for lo, hi in RANGES)
-_ZC = (2.74 - (RANGES[2][0] + RANGES[2][1]) / 2) / _SPAN      # mid-band height in scene units
-_FY = (_D / 2) / _SPAN                                          # S/N face offset from centre
-_FX = (_L / 2) / _SPAN                                          # E/W face offset from centre
+VIEW_NAMES = ('South-east corner', 'South', 'East', 'North', 'West', 'North-west corner')
 
 
-def _cam(x, y, z=None):
-    """Corner views look down from z; straight-on views (z=None) are level with the band.
-    Plotly draws nothing for a straight-on camera that is exactly on an axis or tilted, so
-    those are level and nudged a hair off-axis."""
-    level = _ZC - 0.035
-    if z is None:
-        return dict(eye=dict(x=x or 1e-3, y=y or 1e-3, z=level), center=dict(x=0, y=0, z=level))
-    return dict(eye=dict(x=x, y=y, z=z), center=dict(x=0, y=0, z=level))
+@lru_cache(maxsize=4)
+def scene(module=1):
+    """(axis ranges, aspect ratio, {view name: camera}) for one module."""
+    base = load(module)
+    L, D = base.faces['S'] * IN_M, base.faces['E'] * IN_M
+    H = (max(y for p in base.pieces if p.kind == 'wedge' for _, y in p.outline) + 0.4) * IN_M
+    ranges = ((-PAD_M, L + PAD_M), (-PAD_M, D + PAD_M), (-1.2, H + 0.4))
+    span = ranges[0][1] - ranges[0][0]
+    aspect = tuple((hi - lo) / span for lo, hi in ranges)
+    zc = (2.74 - (ranges[2][0] + ranges[2][1]) / 2) / span      # mid-band height in scene units
+    fy, fx = (D / 2) / span, (L / 2) / span                       # face offsets from centre
+    # Corner views look down; straight-on views are level with the band. Plotly draws nothing
+    # for a straight-on camera exactly on an axis or tilted, so those are level and nudged
+    # a hair off-axis.
+    level = zc - 0.035
+
+    def cam(x, y, z=None):
+        if z is None:
+            return dict(eye=dict(x=x or 1e-3, y=y or 1e-3, z=level), center=dict(x=0, y=0, z=level))
+        return dict(eye=dict(x=x, y=y, z=z), center=dict(x=0, y=0, z=level))
+
+    views = dict(zip(VIEW_NAMES, (cam(0.62, -0.95, 0.32), cam(0, -(fy + 0.82)), cam(fx + 0.62, 0),
+                                  cam(0, fy + 0.82), cam(-(fx + 0.62), 0), cam(-0.62, 0.95, 0.32))))
+    return ranges, aspect, views
 
 
-VIEWS = {
-    'South-east corner': _cam(0.62, -0.95, 0.32),
-    'South': _cam(0, -(_FY + 0.82)),
-    'East': _cam(_FX + 0.62, 0),
-    'North': _cam(0, _FY + 0.82),
-    'West': _cam(-(_FX + 0.62), 0),
-    'North-west corner': _cam(-0.62, 0.95, 0.32),
-}
+RANGES, ASPECT, VIEWS = scene(1)    # Module 1, kept for callers that predate scene()
 FACE_NAMES = {'S': 'SOUTH', 'E': 'EAST', 'N': 'NORTH', 'W': 'WEST'}
 
 
@@ -67,11 +70,11 @@ def _facing(tri, outward):
     return tri if sum(a * b for a, b in zip(n, outward)) > 0 else (tri[0], tri[2], tri[1])
 
 
-@lru_cache(maxsize=1)
-def _geometry():
+@lru_cache(maxsize=4)
+def _geometry(module=1):
     """(piece triangles, backing and roof triangles), module metres. Pattern independent."""
-    base = load_module1()
-    frame = load_frame(1)
+    base = load(module)
+    frame = load_frame(module)
     L, D = base.faces['S'], base.faces['E']
     ridge = max(y for p in base.pieces if p.kind == 'wedge' for _, y in p.outline)
 
@@ -110,7 +113,7 @@ def _geometry():
 
 
 def figure(pieces, view='South-east corner', height=520):
-    """Plotly figure for Module 1 painted with `pieces` (codes must match the accepted record).
+    """Plotly figure for the pieces' module painted with `pieces` (codes must match its record).
 
     view picks the starting camera (VIEWS). Orbiting is kept across pattern changes until
     another view is picked.
@@ -119,7 +122,9 @@ def figure(pieces, view='South-east corner', height=520):
 
     hexes = load_board1().colours
     state = {p.code: p for p in pieces}
-    piece_tris, solid = _geometry()
+    module = pieces[0].module
+    piece_tris, solid = _geometry(module)
+    ranges, aspect, views = scene(module)
     xs, ys, zs, i, j, k, colours, text = [], [], [], [], [], [], [], []
 
     def add(tri, colour, label):
@@ -143,8 +148,8 @@ def figure(pieces, view='South-east corner', height=520):
                      hovertemplate='%{text}<extra></extra>', flatshading=True,
                      lighting=dict(ambient=0.85, diffuse=0.25, specular=0.0, roughness=1.0, fresnel=0.0),
                      lightposition=dict(x=2000, y=-3000, z=4000))
-    frame = load_frame(1)
-    widths = load_module1().faces
+    frame = load_frame(module)
+    widths = load(module).faces
     lx, ly, lz, names = [], [], [], []
     for face, name in FACE_NAMES.items():
         mx, my, _ = frame.to_module_in(face, widths[face] / 2, 0)
@@ -157,9 +162,9 @@ def figure(pieces, view='South-east corner', height=520):
     fig = go.Figure([mesh, labels])
     fig.update_layout(
         height=height, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor='#F5F4F0',
-        uirevision=f'module1-{view}',    # keep the user's orbit when the pattern changes
-        scene=dict(xaxis=dict(axis, range=RANGES[0]), yaxis=dict(axis, range=RANGES[1]),
-                   zaxis=dict(axis, range=RANGES[2]), aspectmode='manual',
-                   aspectratio=dict(zip('xyz', ASPECT)), bgcolor='#F5F4F0',
-                   camera=dict(VIEWS[view], up=dict(x=0, y=0, z=1))))
+        uirevision=f'module{module}-{view}',    # keep the user's orbit when the pattern changes
+        scene=dict(xaxis=dict(axis, range=ranges[0]), yaxis=dict(axis, range=ranges[1]),
+                   zaxis=dict(axis, range=ranges[2]), aspectmode='manual',
+                   aspectratio=dict(zip('xyz', aspect)), bgcolor='#F5F4F0',
+                   camera=dict(views[view], up=dict(x=0, y=0, z=1))))
     return fig

@@ -1,9 +1,11 @@
-"""SuMR Module 1 facade pattern explorer (Streamlit).
+"""SuMR facade pattern explorer, Modules 1 to 4 (Streamlit).
 
     streamlit run apps/pattern_explorer.py
 
-Choose from the curated series, generate a roofscape, or re-cut an image onto the
-accepted panel grid; then recolour, compare, shortlist and export. Geometry is
+Choose from the curated series (Module 1), generate a roofscape, or re-cut an image
+onto the accepted panel grid; then recolour, compare, shortlist and export. Modules 2
+to 4 have accepted geometry-only fits and no accepted pattern, so every pattern on
+them is an exploration made here. Geometry is
 fixed: only diagonals and the two colours per panel change. Every export is
 verified first. This app is not the design authority and not an approval step.
 """
@@ -28,10 +30,18 @@ from patternlib.verify import VerificationFailed  # noqa: E402
 FACES = {'All faces': ('S', 'E', 'N', 'W'), 'South': ('S',), 'East': ('E',), 'North': ('N',), 'West': ('W',)}
 SHORTLIST_MAX = 6
 
-st.set_page_config(page_title='SuMR Module 1 pattern explorer', layout='wide')
+st.set_page_config(page_title='SuMR facade pattern explorer', layout='wide')
 
 PALETTE = load_board1()
 ALLOWED = PALETTE.allowed_names()
+
+
+@st.cache_resource
+def module_counts(module):
+    """(pieces, openings) of a module's geometry."""
+    from patternlib.model import load
+    mp = load(module)
+    return len(mp.pieces), len(mp.openings)
 
 
 def swatch(colour):
@@ -65,22 +75,70 @@ def start_from(c):
     st.session_state.start = c
 
 
+@st.cache_resource(show_spinner='Fitting a first pattern to this module...')
+def first_pattern(module):
+    """Where a module starts: Study 04 on Module 1, the default roofscape elsewhere."""
+    if module == 1:
+        return cand.from_gallery(gallery.get('study-04'))
+    pieces, s = generate.roofscape(generate.PRESETS['Roofscape'], module)
+    return cand.Candidate(f'Roofscape seed {s["seed"]}', pieces,
+                          {'kind': 'roofscape', 'preset': 'Roofscape', 'settings': s})
+
+
+def switch_module(module):
+    """Park the working pattern (with its undo history) and pick up the other module's."""
+    ss = st.session_state
+    ss.work[ss.current.module] = (ss.current, ss.history, ss.start)
+    if module in ss.work:
+        ss.current, ss.history, ss.start = ss.work[module]
+    else:
+        ss.history = []
+        ss.current = ss.start = first_pattern(module)
+    ss.flash = None
+
+
+def open_pattern(c):
+    """Open a pattern, switching to its module first if needed (on the next run)."""
+    if c.module != st.session_state.current.module:
+        st.session_state.module_next = c.module
+        st.session_state.pending_open = c
+    else:
+        start_from(c)
+
+
 # --- state -------------------------------------------------------------------------
 if 'current' not in st.session_state:
     st.session_state.history = []
     st.session_state.shortlist = []
-    start_from(cand.from_gallery(gallery.get('study-04')))
+    st.session_state.work = {}
+    start_from(first_pattern(1))
+if 'module_next' in st.session_state:          # set by open_pattern before the picker exists
+    st.session_state.module = st.session_state.pop('module_next')
 
-st.title('SuMR Module 1: facade pattern explorer')
+with st.sidebar:
+    module = st.selectbox('Module', [1, 2, 3, 4], format_func=lambda m: f'Module {m}', key='module',
+                          help='Module 1 is the leftmost module, Module 4 the rightmost.')
+if st.session_state.current.module != module:
+    switch_module(module)
+if 'pending_open' in st.session_state:
+    start_from(st.session_state.pop('pending_open'))
+base_info = module_counts(module)
+
+st.title(f'SuMR Module {module}: facade pattern explorer')
 st.warning(f'**{STATUS}.** A tool for exploring and discussing options. The issued design stays a curated '
            'shortlist; NSF holds the design selection. Colours are named Onyx Solar Board 1 materials; '
            'on-screen colours are approximate digital samples.', icon=':material/info:')
+if module != 1:
+    st.info(f'Module {module} has an accepted geometry-only fit and no accepted pattern. Every pattern '
+            'here is an exploration on that geometry, not a proposed design.', icon=':material/explore:')
 
 # --- sidebar: where the pattern comes from -------------------------------------------
 with st.sidebar:
     st.header('Start from')
-    mode = st.radio('Source', ['Gallery', 'Generate', 'From image', 'Open saved pattern'],
-                    label_visibility='collapsed', key='mode')
+    modes = (['Gallery'] if module == 1 else []) + ['Generate', 'From image', 'Open saved pattern']
+    if st.session_state.get('mode', modes[0]) not in modes:   # the gallery is Module 1 only
+        st.session_state.mode = 'Generate'
+    mode = st.radio('Source', modes, label_visibility='collapsed', key='mode')
 
     if mode == 'Gallery':
         entries = gallery.entries()
@@ -134,7 +192,7 @@ with st.sidebar:
         if st.button('Generate', type='primary', key='gen_go'):
             settings = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
             try:
-                pieces, s = generate.roofscape(settings)
+                pieces, s = generate.roofscape(settings, module)
                 start_from(cand.Candidate(f'{preset} seed {s["seed"]}', pieces,
                                           {'kind': 'roofscape', 'preset': preset, 'settings': s}))
             except ValueError as exc:
@@ -153,7 +211,7 @@ with st.sidebar:
                 image = Image.open(up)
                 pieces, s = generate.from_image(image, {'colours': st.session_state.img_colours,
                                                         'repeats': st.session_state.img_repeats,
-                                                        'mirror': st.session_state.img_mirror})
+                                                        'mirror': st.session_state.img_mirror}, module)
                 start_from(cand.Candidate(f'Image {Path(up.name).stem}', pieces,
                                           {'kind': 'image', 'image_sha256': hashlib.sha256(raw).hexdigest(),
                                            'image_name': up.name, 'settings': s}))
@@ -164,18 +222,22 @@ with st.sidebar:
         up = st.file_uploader('pattern.json exported from this app', type=['json'], key='load_file')
         if up is not None and st.button('Open', type='primary', key='load_go'):
             try:
-                start_from(cand.load_pattern_json(up.getvalue().decode('utf-8')))
+                opened = cand.load_pattern_json(up.getvalue().decode('utf-8'))
+                open_pattern(opened)
+                if opened.module != module:
+                    st.rerun()
             except (ValueError, KeyError, VerificationFailed) as exc:
                 st.error(f'Not opened: {exc}')
 
     st.divider()
-    st.caption(f'patternlib {__version__} / Module 1 only / 422 pieces, 28 openings')
+    st.caption(f'patternlib {__version__} / Module {module} / {base_info[0]} pieces, {base_info[1]} openings')
 
 # --- main area -----------------------------------------------------------------------
 cur = st.session_state.current
 report = cur.report()
 summary = cand.summary(cur.pieces)
-changed = cand.changes(cur.pieces)
+ref_label = 'Study 04' if module == 1 else 'start'
+changed = cand.changes(cur.pieces) if module == 1 else cand.changes(cur.pieces, st.session_state.start.pieces)
 
 head1, head2 = st.columns([3, 1])
 head1.subheader(cur.name)
@@ -198,7 +260,7 @@ m[0].metric('Two-colour panels', f"{summary['two_colour_panels']} / {summary['pa
 m[1].metric('Panel colour pairs', summary['panel_colour_pairs'], help='Unique ordered A/B pairs: a pricing driver')
 m[2].metric('Piece types', summary['types'], help='Geometry + diagonal + colours, no rotation or mirror credit')
 m[3].metric('Colours used', summary['colours_used'])
-m[4].metric('Changed from Study 04', len(changed),
+m[4].metric(f'Changed from {ref_label}', len(changed),
             help=f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m² of pieces affected")
 
 tab_view, tab_edit, tab_numbers, tab_short, tab_export = st.tabs(
@@ -207,7 +269,7 @@ tab_view, tab_edit, tab_numbers, tab_short, tab_export = st.tabs(
 with tab_view:
     v1, v2 = st.columns([2, 1])
     view = v1.segmented_control('View', list(FACES), default='All faces', key='view_faces') or 'All faces'
-    mark = v2.toggle('Outline changes from Study 04', key='view_mark')
+    mark = v2.toggle(f'Outline changes from {ref_label}', key='view_mark')
     faces = FACES[view]
     scale = 1.1 if len(faces) > 1 else 2.4   # rendered sharp, fitted to the page by the browser
     st.image(render.render_png(cur.pieces, faces=faces, scale=scale,
@@ -215,8 +277,9 @@ with tab_view:
     used = [r['colour'] for r in summary['colour_area']]
     st.markdown(' &nbsp; '.join(swatch(c) for c in used), unsafe_allow_html=True)
     st.caption(f'Exterior view, top edge up, unfolded South, East, North, West. Dark rectangles are openings. {HEX_CAVEAT}')
-    with st.expander('Accepted Study 04 for comparison'):
-        st.image(render.render_png(gallery.get('study-04').pieces, faces=faces, scale=scale), width='stretch')
+    if module == 1:
+        with st.expander('Accepted Study 04 for comparison'):
+            st.image(render.render_png(gallery.get('study-04').pieces, faces=faces, scale=scale), width='stretch')
 
 with tab_edit:
     st.markdown('**Swap a colour everywhere.** Strips and roof wedges follow automatically.')
@@ -234,8 +297,9 @@ with tab_edit:
                 'or the pattern cannot be exported.')
     face = st.segmented_control('Face', ['S', 'E', 'N', 'W'], default='S', key='edit_face') or 'S'
     st.image(render.render_png(cur.pieces, faces=(face,), scale=1.6, codes=True), width='stretch')
-    st.caption('Labels are the last four characters of each panel ID (R = course, top is R4; C = column).')
-    rows = [{'piece': p.code, 'course': int(p.nominal[1] // 54) + 1, 'from left (in)': round(p.nominal[0], 2),
+    st.caption('Labels are the last four characters of each panel ID (R = course, top is R4; C = column).'
+               if module == 1 else 'Labels are the last four characters of each panel ID (P = panel number).')
+    rows = [{'piece': p.code, 'course': round(p.nominal[1] / 54) + 1, 'from left (in)': round(p.nominal[0], 2),
              'diagonal': p.diag, 'A': p.a, 'B': p.b}
             for p in cur.pieces if p.face == face and p.kind == 'panel']
     table = pd.DataFrame(rows).sort_values(['course', 'from left (in)'], ascending=[False, True])
@@ -260,12 +324,12 @@ with tab_edit:
 with tab_numbers:
     n1, n2 = st.columns([3, 2])
     df = pd.DataFrame(summary['colour_area'])
-    n1.markdown('**Front area per colour** (net installed, Module 1)')
+    n1.markdown(f'**Front area per colour** (net installed, Module {module})')
     n1.bar_chart(df, x='colour', y='area_m2', y_label='m²', x_label='', sort='-area_m2', horizontal=True)
     n2.dataframe(df.rename(columns={'area_sq_in': 'in²', 'area_m2': 'm²', 'share_pct': '%'}), hide_index=True)
     st.markdown(f"**Total front area** {summary['total_area_m2']:.1f} m² ({summary['total_area_sq_in']:,.0f} in²). "
                 f"Diagonals: {', '.join(f'{k} {v}' for k, v in summary['diagonals'].items())}.")
-    st.markdown(f'**Changed from Study 04:** {len(changed)} pieces, '
+    st.markdown(f'**Changed from {ref_label}:** {len(changed)} pieces, '
                 f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m².")
     if changed:
         st.dataframe(pd.DataFrame(changed), hide_index=True, height=260)
@@ -284,19 +348,20 @@ with tab_short:
         st.rerun()
     st.markdown(f'**Working pattern: {cur.name}**')
     st.image(render.render_png(cur.pieces, scale=0.8), width='stretch')
-    st.markdown('**Reference: Study 04 (accepted)**, always shown here for comparison')
-    st.image(render.render_png(gallery.get('study-04').pieces, scale=0.8), width='stretch')
+    if module == 1:
+        st.markdown('**Reference: Study 04 (accepted)**, always shown here for comparison')
+        st.image(render.render_png(gallery.get('study-04').pieces, scale=0.8), width='stretch')
     if st.session_state.shortlist:
         st.markdown('**Shortlist**')
     for i, item in enumerate(st.session_state.shortlist):
         s = cand.summary(item.pieces)
-        st.markdown(f"**{i + 1}. {item.name}**: {s['two_colour_panels']} two-colour panels, "
-                    f"{s['panel_colour_pairs']} colour pairs, {s['types']} types, "
-                    f'{len(cand.changes(item.pieces))} pieces changed from Study 04')
+        vs = f', {len(cand.changes(item.pieces))} pieces changed from Study 04' if item.module == 1 else ''
+        st.markdown(f"**{i + 1}. Module {item.module}, {item.name}**: {s['two_colour_panels']} two-colour panels, "
+                    f"{s['panel_colour_pairs']} colour pairs, {s['types']} types{vs}")
         st.image(render.render_png(item.pieces, scale=0.8), width='stretch')
         b1, b2, _ = st.columns([1, 1, 4])
         if b1.button('Open', key=f'short_open_{i}'):
-            start_from(item)
+            open_pattern(item)
             st.rerun()
         if b2.button('Remove', key=f'short_rm_{i}'):
             st.session_state.shortlist.pop(i)
@@ -311,7 +376,7 @@ with tab_export:
         c = dataclasses.replace(cur, name=name)
         slug = ''.join(ch if ch.isalnum() else '-' for ch in name.lower()).strip('-') or 'pattern'
         png = render.png_bytes(c.pieces, scale=2.0)
-        svg = render.render_svg(c.pieces, title=f'SuMR Module 1 / {name}', status=f'{STATUS} / exported {today}')
+        svg = render.render_svg(c.pieces, title=f'SuMR Module {module} / {name}', status=f'{STATUS} / exported {today}')
         st.download_button('Download everything (zip)', cand.bundle(c, today, png, svg),
                            file_name=f'{slug}.zip', mime='application/zip', type='primary')
         e1, e2, e3 = st.columns(3)
@@ -321,8 +386,9 @@ with tab_export:
                            file_name=f'{slug}_panel_schedule.csv', mime='text/csv')
         e2.download_button('Colour summary (CSV)', cand.colour_summary_csv(c, today),
                            file_name=f'{slug}_colour_summary.csv', mime='text/csv')
-        e2.download_button('Changes from Study 04 (CSV)', cand.changes_csv(c, today),
-                           file_name=f'{slug}_changes.csv', mime='text/csv')
+        if module == 1:
+            e2.download_button('Changes from Study 04 (CSV)', cand.changes_csv(c, today),
+                               file_name=f'{slug}_changes.csv', mime='text/csv')
         e3.download_button('Elevation (PNG)', png, file_name=f'{slug}.png', mime='image/png')
         e3.download_button('Elevation (SVG)', svg, file_name=f'{slug}.svg', mime='image/svg+xml')
         st.caption(f'Every file carries "{STATUS}" and the export date. Candidate type IDs in the schedule are '
@@ -334,8 +400,8 @@ st.subheader('3D view')
 st.caption('Drag to orbit, right-drag to pan; to zoom, pick the magnifier in the chart toolbar and drag up or down (the mouse wheel scrolls the page). Hover a piece for its ID and colours. The straight-on views match the elevations above. '
            'Dark lines are the 1/2 in joints, dark rectangles the openings; the grey roof is shown for '
            'context only. Approximate digital colours.')
-look = st.segmented_control('Look at', list(view3d.VIEWS), default='South-east corner', key='view3d_look') \
+look = st.segmented_control('Look at', list(view3d.VIEW_NAMES), default='South-east corner', key='view3d_look') \
     or 'South-east corner'
-st.plotly_chart(view3d.figure(cur.pieces, view=look), key=f'view3d_{look}', theme=None,   # fresh chart per view
+st.plotly_chart(view3d.figure(cur.pieces, view=look), key=f'view3d_{module}_{look}', theme=None,   # fresh chart per view
                 config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage'],
                         'scrollZoom': False})   # page scrolling over the chart must not zoom it away
