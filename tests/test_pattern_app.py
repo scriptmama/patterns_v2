@@ -208,6 +208,11 @@ class AppSmoke(unittest.TestCase):
         at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=180).run()
         self.assertFalse(at.exception)
         self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
+        at.selectbox(key='swap_new').set_value('terracota').run()
+        at.button(key='swap_go').click().run()
+        self.assertEqual(at.subheader[0].value, 'Study 04, edited')   # never still called accepted
+        at.button(key='swap_go').click().run()
+        self.assertEqual(at.subheader[0].value, 'Study 04, edited')
         at.selectbox(key='gallery_pick').set_value('free-ten-12').run()
         at.button(key='use_gallery').click().run()
         self.assertFalse(at.exception)
@@ -220,6 +225,44 @@ class AppSmoke(unittest.TestCase):
         at.button(key='short_add').click().run()
         self.assertFalse(at.exception)
         self.assertEqual(len(at.session_state.shortlist), 1)
+        self.assertFalse(at.error)
+
+    def test_every_button_and_settings_survive_mode_switches(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=180).run()
+        at.radio(key='mode').set_value('Generate').run()
+        at.selectbox(key='gen_preset').set_value('Tundra').run()
+        seed = at.number_input(key='gen_seed').value
+        at.button(key='gen_reseed').click().run()           # once raised StreamlitWidgetAlreadyInstantiatedError
+        self.assertFalse(at.exception)
+        new_seed = at.number_input(key='gen_seed').value
+        self.assertNotEqual(new_seed, seed)
+        at.slider(key='gen_fore_count').set_value(9).run()
+        at.radio(key='mode').set_value('Gallery').run()
+        at.radio(key='mode').set_value('Generate').run()
+        self.assertEqual(at.selectbox(key='gen_preset').value, 'Tundra')
+        self.assertEqual(at.number_input(key='gen_seed').value, new_seed)
+        self.assertEqual(at.slider(key='gen_fore_count').value, 9)
+        at.button(key='gen_go').click().run()
+        self.assertEqual(at.subheader[0].value, f'Tundra seed {new_seed}')
+        at.selectbox(key='swap_new').set_value('coral brown').run()
+        at.button(key='swap_go').click().run()
+        swapped = at.session_state.current
+        at.button(key='undo').click().run()
+        self.assertFalse(at.exception)
+        self.assertNotEqual(at.session_state.current, swapped)
+        at.button(key='swap_go').click().run()              # swap again (same selection), then reset
+        at.button(key='reset').click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state.current.assignments(), at.session_state.start.assignments())
+        at.button(key='short_add').click().run()
+        at.button(key='short_open_0').click().run()
+        at.button(key='short_rm_0').click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.session_state.shortlist, [])
+        at.radio(key='mode').set_value('Gallery').run()
+        at.button(key='use_gallery').click().run()
+        self.assertFalse(at.exception)
         self.assertFalse(at.error)
 
 

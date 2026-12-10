@@ -39,6 +39,12 @@ def swatch(colour):
             f'border:1px solid #888;vertical-align:middle;margin-right:0.3em"></span>{colour}')
 
 
+def edited_name(name):
+    """An edited pattern is never the accepted one: drop the label and say it was edited."""
+    base = name.replace(' (accepted)', '')
+    return base if base.endswith(', edited') else f'{base}, edited'
+
+
 def set_current(c, note):
     """Replace the working pattern, keeping the previous one for undo."""
     if 'current' in st.session_state:
@@ -47,6 +53,11 @@ def set_current(c, note):
     st.session_state.current = c
     st.session_state.start = c if note == 'start' else st.session_state.get('start', c)
     st.session_state.flash = None
+
+
+def new_seed():
+    """Next seed, derived from the current one so the sequence is repeatable."""
+    st.session_state.gen_seed = int(hashlib.sha256(str(st.session_state.gen_seed).encode()).hexdigest()[:7], 16)
 
 
 def start_from(c):
@@ -83,17 +94,23 @@ with st.sidebar:
             start_from(cand.from_gallery(entry))
 
     elif mode == 'Generate':
+        # Streamlit forgets a widget's value while it is off screen (another mode chosen), so the
+        # chosen preset and settings are also kept under plain keys and restored on return.
+        if 'gen_preset' not in st.session_state and 'gen_kept_preset' in st.session_state:
+            st.session_state.gen_preset = st.session_state.gen_kept_preset
         preset = st.selectbox('Preset', list(generate.PRESETS), key='gen_preset')
-        p = generate.PRESETS[preset]
-        if st.session_state.get('gen_loaded') != preset:   # load preset values into the controls
+        st.session_state.gen_kept_preset = preset
+        if st.session_state.get('gen_loaded') != preset:   # new preset: load its values into the controls
             st.session_state.gen_loaded = preset
-            for k, v in p.items():
+            st.session_state.gen_kept = dict(generate.PRESETS[preset])
+            for k, v in st.session_state.gen_kept.items():
+                st.session_state[f'gen_{k}'] = v
+        for k, v in st.session_state.gen_kept.items():
+            if f'gen_{k}' not in st.session_state:
                 st.session_state[f'gen_{k}'] = v
         c1, c2 = st.columns([3, 2])
         c1.number_input('Seed', min_value=0, max_value=2**31 - 1, step=1, key='gen_seed')
-        if c2.button('New seed', key='gen_reseed'):
-            st.session_state.gen_seed = int(hashlib.sha256(str(st.session_state.gen_seed).encode()).hexdigest()[:7], 16)
-            st.rerun()
+        c2.button('New seed', key='gen_reseed', on_click=new_seed)   # callback: runs before the widget exists
         st.selectbox('Sky', ALLOWED, key='gen_sky')
         with st.expander('Distant hills'):
             st.selectbox('Colour', [None] + ALLOWED, key='gen_far', format_func=lambda c: 'none' if c is None else c)
@@ -113,6 +130,7 @@ with st.sidebar:
             st.multiselect('Colours', ALLOWED, key='gen_fore')
             st.slider('How many', 0, 40, key='gen_fore_count')
             st.slider('Tallest (courses)', 1, 4, key='gen_fore_height')
+        st.session_state.gen_kept = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
         if st.button('Generate', type='primary', key='gen_go'):
             settings = {k: st.session_state[f'gen_{k}'] for k in generate.ROOFSCAPE_DEFAULTS}
             try:
@@ -163,10 +181,10 @@ head1, head2 = st.columns([3, 1])
 head1.subheader(cur.name)
 with head2:
     u1, u2 = st.columns(2)
-    if u1.button('Undo', disabled=not st.session_state.history, width='stretch'):
+    if u1.button('Undo', disabled=not st.session_state.history, width='stretch', key='undo'):
         st.session_state.current = st.session_state.history.pop()
         st.rerun()
-    if u2.button('Reset', help='Back to where this pattern started, before edits', width='stretch'):
+    if u2.button('Reset', help='Back to where this pattern started, before edits', width='stretch', key='reset'):
         set_current(st.session_state.start, 'reset')
         st.rerun()
 if st.session_state.get('flash'):
@@ -184,7 +202,7 @@ m[4].metric('Changed from Study 04', len(changed),
             help=f"{sum(r['piece_area_sq_in'] for r in changed) * cand.SQIN_M2:.1f} m² of pieces affected")
 
 tab_view, tab_edit, tab_numbers, tab_short, tab_export = st.tabs(
-    ['Elevation', 'Edit', 'Numbers', 'Compare & shortlist', 'Export'])
+    ['Elevation', 'Edit', 'Numbers', 'Compare & shortlist', 'Export'], key='main_tab', on_change='rerun')
 
 with tab_view:
     v1, v2 = st.columns([2, 1])
@@ -207,7 +225,7 @@ with tab_edit:
     new = s2.selectbox('With', ALLOWED, key='swap_new')
     if s3.button('Swap', key='swap_go', width='stretch') and old != new:
         set_current(dataclasses.replace(cur, pieces=cand.recolour(cur.pieces, {old: new}),
-                                        source=dict(cur.source, edited=True)), 'edit')
+                                        name=edited_name(cur.name), source=dict(cur.source, edited=True)), 'edit')
         st.session_state.flash = f'Replaced {old} with {new}.'
         st.rerun()
 
@@ -234,7 +252,7 @@ with tab_edit:
     if st.button(f'Apply {len(pending)} panel edit(s)', disabled=not pending, type='primary', key='apply_edits'):
         pieces = tuple(dataclasses.replace(p, diag=pending[p.code][0], a=pending[p.code][1], b=pending[p.code][2])
                        if p.code in pending else p for p in cur.pieces)
-        set_current(dataclasses.replace(cur, pieces=compose.reinherit(pieces), source=dict(cur.source, edited=True)),
+        set_current(dataclasses.replace(cur, pieces=compose.reinherit(pieces), name=edited_name(cur.name), source=dict(cur.source, edited=True)),
                     'edit')
         st.session_state.flash = f'Applied {len(pending)} panel edit(s).'
         st.rerun()
