@@ -1,0 +1,227 @@
+"""Module 1 pattern explorer: engine identity, gallery, generator, candidate exports, app smoke test.
+
+Run from the repository root::
+
+    python -m unittest discover -s tests -v
+
+The app smoke test is skipped when Streamlit is not installed (requirements-app.txt).
+"""
+if not __debug__:
+    raise SystemExit('refusing to run contract tests with Python optimization enabled')
+
+import dataclasses
+import importlib.util
+import json
+import sys
+import unittest
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+from patternlib import candidate as cand  # noqa: E402
+from patternlib import compose, gallery, generate, model, palette, render, verify  # noqa: E402
+from patternlib.io import canonical_json_bytes  # noqa: E402
+from patternlib.verify import VerificationFailed  # noqa: E402
+
+COLLECTIONS = ('greenland-ten', 'free-ten', 'feininger-ten')
+
+
+def _load_generator(folder):
+    spec = importlib.util.spec_from_file_location(f'gen_{folder.replace("-", "_")}',
+                                                  REPO / 'explorations' / folder / 'generate.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _check(pieces):
+    mp = dataclasses.replace(model.load_module1(), pieces=pieces, palette=None)
+    return verify.verify(mp, palette.load_board1(), reference=False)
+
+
+class EngineIdentity(unittest.TestCase):
+    def test_ported_fit_reproduces_all_30_committed_explorations(self):
+        """Each study's own generator paints the field; patternlib fits it; records must match exactly."""
+        count = 0
+        for folder in COLLECTIONS:
+            canvas = _load_generator(folder).Canvas()
+            manifest = json.loads(canonical_json_bytes(
+                (REPO / 'explorations' / folder / 'outputs' / 'manifest.json').read_bytes()))
+            for e in manifest['patterns']:
+                record = json.loads(canonical_json_bytes(
+                    (REPO / 'explorations' / folder / 'outputs' / e['data']).read_bytes()))
+                want = {r['code']: (r['diag'], r['a'], r['b']) for r in record['pieces'] if r['kind'] != 'opening'}
+                got = {p.code: (p.diag, p.a, p.b) for p in compose.fit(canvas.compose(e['number']))}
+                self.assertEqual(got, want, f'{folder} {e["number"]}')
+                count += 1
+        self.assertEqual(count, 30)
+
+    def test_fit_never_moves_geometry(self):
+        base = model.load_module1().pieces
+        fitted, _ = generate.roofscape({'seed': 7})
+        self.assertEqual([(p.code, p.outline, p.nominal) for p in fitted],
+                         [(p.code, p.outline, p.nominal) for p in base])
+
+
+class Continuity(unittest.TestCase):
+    def test_accepted_record_passes_all_checks_including_seams(self):
+        report = verify.verify(model.load_module1(), palette.load_board1())
+        self.assertTrue(report['ok'], [c for c in report['checks'] if not c['ok']])
+        names = {c['name'] for c in report['checks']}
+        self.assertIn('corner seams continuous on all four corners and courses', names)
+
+    def test_broken_corner_seam_is_caught(self):
+        pieces = list(model.load_module1().pieces)
+        # Rightmost bottom-course south panel: its right edge meets the east face.
+        i, p = max(((i, p) for i, p in enumerate(pieces) if p.face == 'S' and p.kind == 'panel'
+                    and p.nominal[1] == 0), key=lambda t: t[1].nominal[2])
+        owner = 'b' if p.diag == 'slash' else 'a'
+        other = next(c for c in palette.load_board1().allowed_names() if c != getattr(p, owner))
+        pieces[i] = dataclasses.replace(p, **{owner: other})
+        report = _check(compose.reinherit(tuple(pieces)))
+        self.assertFalse(report['ok'])
+
+    def test_edits_then_reinherit_keep_strips_and_wedges_consistent(self):
+        mp = model.load_module1()
+        width = dict(mp.faces)['N']
+        interior = {p.code for p in mp.pieces if p.kind == 'panel' and p.face == 'N'
+                    and p.nominal[0] > 0 and p.nominal[2] < width}   # corner seams untouched
+        edited = tuple(dataclasses.replace(p, a='clay', b='clay') if p.code in interior else p for p in mp.pieces)
+        stale = _check(edited)
+        fixed = _check(compose.reinherit(edited))
+        self.assertTrue(fixed['ok'], [c for c in fixed['checks'] if not c['ok']])
+        self.assertNotEqual(stale['ok'], fixed['ok'])
+
+
+class Gallery(unittest.TestCase):
+    def test_series_is_study_04_plus_30_verified_explorations(self):
+        entries = gallery.entries()
+        self.assertEqual(len(entries), 31)
+        self.assertEqual(entries[0].id, 'study-04')
+        self.assertTrue(entries[0].accepted)
+        self.assertEqual(entries[0].pieces, model.load_module1().pieces)
+        self.assertEqual(sum(e.accepted for e in entries), 1)
+        self.assertEqual(len({e.id for e in entries}), 31)
+        for e in entries:
+            self.assertTrue(_check(e.pieces)['ok'], e.id)
+
+
+class Generator(unittest.TestCase):
+    def test_presets_verify_and_seeds_are_deterministic(self):
+        for name, settings in generate.PRESETS.items():
+            pieces, _ = generate.roofscape(settings)
+            self.assertTrue(_check(pieces)['ok'], name)
+        a, _ = generate.roofscape({'seed': 11})
+        b, _ = generate.roofscape({'seed': 11})
+        c, _ = generate.roofscape({'seed': 12})
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, c)
+
+    def test_forbidden_and_unknown_colours_are_refused(self):
+        for bad in ({'sky': 'Pituffik Blue'}, {'fore': ['yellow']}, {'warm': ['ocre']}, {'warm_count': 99},
+                    {'mystery': 1}):
+            with self.assertRaises(ValueError, msg=str(bad)):
+                generate.roofscape(bad)
+
+    def test_image_mode_uses_only_the_chosen_colours(self):
+        gradient = np.zeros((60, 300, 3), dtype=np.uint8)
+        gradient[:, :, 0] = np.linspace(0, 255, 300, dtype=np.uint8)
+        gradient[30:, :, 2] = 200
+        chosen = ['polar white', 'deep blue', 'clay']
+        pieces, s = generate.from_image(Image.fromarray(gradient), {'colours': chosen, 'repeats': 3, 'mirror': True})
+        used = {c for p in pieces for c in (p.a, p.b) if c}
+        self.assertLessEqual(used, set(chosen))
+        self.assertTrue(_check(pieces)['ok'])
+        with self.assertRaises(ValueError):
+            generate.from_image(Image.fromarray(gradient), {'colours': ['yellow', 'clay']})
+
+
+class Candidates(unittest.TestCase):
+    def test_type_grouping_equals_the_186_fabrication_types(self):
+        groups, fab = defaultdict(set), defaultdict(set)
+        for p in model.load_module1().pieces:
+            groups[cand.type_key(p)].add(p.code)
+            fab[p.type_id].add(p.code)
+        self.assertEqual(sorted(map(sorted, groups.values())), sorted(map(sorted, fab.values())))
+        s = cand.summary(model.load_module1().pieces)
+        self.assertEqual((s['types'], s['panel_colour_pairs'], s['pieces']), (186, 44, 422))
+
+    def test_colour_areas_add_up_to_the_piece_areas(self):
+        pieces = gallery.get('feininger-ten-25').pieces
+        s = cand.summary(pieces)
+        self.assertAlmostEqual(sum(r['area_sq_in'] for r in s['colour_area']), sum(p.area for p in pieces), places=2)
+
+    def test_pattern_json_round_trips_exactly_and_carries_status(self):
+        c = cand.from_gallery(gallery.get('greenland-ten-04'))
+        text = cand.pattern_json(c, '2026-12-10')
+        data = json.loads(text)
+        self.assertEqual(data['status'], 'PRELIMINARY / NOT NSF COLOUR APPROVAL / NOT FOR PRODUCTION')
+        self.assertEqual(data['geometry_sha256'], model.PERIMETER_SHA256)
+        self.assertEqual(cand.load_pattern_json(text).assignments(), c.assignments())
+        for csv_text in (cand.panel_schedule_csv(c, '2026-12-10'), cand.colour_summary_csv(c, '2026-12-10')):
+            self.assertIn('NOT FOR PRODUCTION', csv_text.splitlines()[1])
+
+    def test_other_geometry_and_tampered_files_are_refused(self):
+        c = cand.from_gallery(gallery.get('study-04'))
+        data = json.loads(cand.pattern_json(c, '2026-12-10'))
+        with self.assertRaises(ValueError):
+            cand.load_pattern_json(json.dumps(dict(data, geometry_sha256='0' * 64)))
+        data['pieces'][0]['a'] = 'Pituffik Blue'
+        with self.assertRaises(VerificationFailed):
+            cand.load_pattern_json(json.dumps(data))
+
+    def test_failing_candidate_cannot_be_exported(self):
+        pieces = tuple(dataclasses.replace(p, a='clay') if p.kind == 'panel' else p
+                       for p in model.load_module1().pieces)   # strips no longer match
+        c = cand.Candidate('broken', pieces)
+        for export in (cand.pattern_json, cand.panel_schedule_csv, cand.colour_summary_csv):
+            with self.assertRaises(VerificationFailed):
+                export(c, '2026-12-10')
+
+    def test_global_recolour_and_change_list(self):
+        base = model.load_module1().pieces
+        swapped = cand.recolour(base, {'clay': 'terracota'})
+        self.assertNotIn('clay', {c for p in swapped for c in (p.a, p.b)})
+        self.assertTrue(_check(swapped)['ok'])
+        changed = cand.changes(swapped)
+        self.assertEqual(len(changed), sum(1 for p in base if 'clay' in (p.a, p.b)))
+        with self.assertRaises(ValueError):
+            cand.recolour(base, {'clay': 'yellow'})
+
+    def test_renderers(self):
+        pieces = model.load_module1().pieces
+        png = render.png_bytes(pieces, scale=0.3)
+        self.assertTrue(png.startswith(b'\x89PNG'))
+        svg = render.render_svg(pieces, title='t', status='PRELIMINARY')
+        self.assertEqual(svg.count('<polygon'), 334 * 2 + 51 + 37 + 28)
+
+
+@unittest.skipIf(importlib.util.find_spec('streamlit') is None, 'Streamlit not installed (requirements-app.txt)')
+class AppSmoke(unittest.TestCase):
+    def test_app_paths_run_without_exceptions(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=180).run()
+        self.assertFalse(at.exception)
+        self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
+        at.selectbox(key='gallery_pick').set_value('free-ten-12').run()
+        at.button(key='use_gallery').click().run()
+        self.assertFalse(at.exception)
+        at.radio(key='mode').set_value('Generate').run()
+        at.button(key='gen_go').click().run()
+        self.assertFalse(at.exception)
+        self.assertTrue(at.subheader[0].value.startswith('Roofscape seed'))
+        at.selectbox(key='swap_new').set_value('coral brown').run()
+        at.button(key='swap_go').click().run()
+        at.button(key='short_add').click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(len(at.session_state.shortlist), 1)
+        self.assertFalse(at.error)
+
+
+if __name__ == '__main__':
+    unittest.main()

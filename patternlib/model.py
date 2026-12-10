@@ -31,6 +31,9 @@ class Piece:
     a: Optional[str]          # colour A (exact Onyx name) or None
     b: Optional[str]          # colour B for panels, None for solid pieces
     type_id: Optional[str] = None
+    # Nominal grid cell (x0, y0, x1, y1) before joint insets: drives neighbour
+    # and course logic in composition. Not a cut dimension.
+    nominal: Optional[Tuple[float, float, float, float]] = None
 
     @property
     def bounds(self):
@@ -145,7 +148,8 @@ def load_module1():
             raise ValueError(f'{r["code"]}: fabrication outline disagrees with perimeter geometry')
         pieces.append(Piece(module=1, code=r['code'], face=r['face'], kind=r['kind'],
                             outline=outline, diag=r['diag'], a=r['a'], b=r['b'] or None,
-                            type_id=fab_row['type_id']))
+                            type_id=fab_row['type_id'],
+                            nominal=(r['x0'], r['y0'], r['x1'], r['y1'])))
     return ModulePattern(
         module=1, faces=dict(data['faces']), pieces=tuple(pieces), openings=tuple(openings),
         palette=dict(data['palette']), has_composition=True,
@@ -173,7 +177,8 @@ def load_fit(module):
     if data['module'] != module:
         raise ValueError(f'{relpath} declares module {data["module"]}')
     pieces = tuple(Piece(module=module, code=r['code'], face=r['face'], kind=r['kind'],
-                         outline=ccw(r['front']), diag=None, a=None, b=None)
+                         outline=ccw(r['front']), diag=None, a=None, b=None,
+                         nominal=tuple(r['source_bounds']))
                    for r in data['pieces'])
     openings = tuple(Opening(module, None, o['face'], tuple(o['rect'])) for o in data['openings'])
     return ModulePattern(

@@ -1,0 +1,85 @@
+# Module 1 pattern explorer
+
+PRELIMINARY / NOT NSF COLOUR APPROVAL / NOT FOR PRODUCTION.
+
+A small Streamlit app for Jacobs and NSF reviewers to look at, generate and compare
+facade patterns for Module 1. It replaces the image-sampling prototype in the older
+`scriptmama/patterns` repository: that app sampled pictures onto a generic 3 or 6 row
+grid. This one works only on the accepted Module 1 geometry (422 pieces, 28 openings)
+and the Onyx Solar Board 1 palette, so whatever someone makes here is buildable in
+principle and can be compared like for like with Study 04.
+
+The app is a discussion tool. It is not the design authority and not an approval step:
+the issued design stays a curated shortlist, and NSF holds the selection.
+
+## Run it
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv\Scripts\python.exe -m streamlit run apps/pattern_explorer.py
+```
+
+It opens at http://localhost:8501. No accounts, keys or network services are needed.
+
+## What people can do
+
+* **Gallery.** Choose from Study 04 (accepted) and the 30 art explorations in
+  `explorations/` (Greenland, Free form, Feininger). Explorations are labelled as such.
+* **Generate.** A roofscape grammar with a few controls: sky, distant hills, warm and
+  pale masses, small accents in the upper two courses, and foreground silhouettes, each
+  with its colours, count and height in courses. Four presets and a seed. The same
+  settings always give the same pattern.
+* **From image.** Upload a picture; it is stretched or repeated around the four faces,
+  reduced to the chosen Onyx colours and cut onto the real panels. The image itself is
+  not stored, only its SHA-256 in the export.
+* **Edit.** Swap a colour everywhere, or change a panel's diagonal and two colours in a
+  table next to a labelled face elevation. Strips and roof wedges are re-derived from
+  their neighbours.
+* **Numbers.** Front area per colour (in² and m²), two-colour panel count, panel colour
+  pairs, piece types and the list of pieces changed from Study 04.
+* **Compare and shortlist.** Up to six options side by side with Study 04, for the
+  browser session.
+* **Export.** A zip with `pattern.json` (reopens the pattern exactly), panel schedule,
+  colour summary and change list CSVs, and PNG and SVG elevations. Every file carries the
+  status line and export date.
+
+## Rules the app enforces
+
+* Geometry never changes: only the diagonal and two colours of each panel.
+* Colours are exact Board 1 names. Pituffik Blue and yellow are not offered.
+* Each panel is two triangles split by one corner-to-corner diagonal. Strips and wedges
+  are one colour, inherited from the adjacent panel edge or the top course below.
+* The field is continuous around all four corners. A candidate that breaks a corner seam,
+  an inheritance rule or any other check is shown with its failures and cannot be
+  exported.
+* Piece types in a candidate schedule are for comparison only, not fabrication types.
+  The type count uses the same grouping as the fabrication package, which gives 186 for
+  Study 04.
+
+## How it works
+
+`patternlib/compose.py` is a port of the composition engine shared by the exploration
+generators: a colour field over the 91 x 4 panel lattice, fitted to the real cut
+outlines. `tests/test_pattern_app.py` re-runs every exploration's own generator, fits
+its field with `patternlib` and requires exactly the committed records for all 30.
+
+| Module | Role |
+| --- | --- |
+| `patternlib/compose.py` | Lattice, field painting, fit, strip and wedge inheritance |
+| `patternlib/gallery.py` | Study 04 and the 30 explorations, hash-checked against their manifests |
+| `patternlib/generate.py` | Roofscape grammar, presets, image route |
+| `patternlib/candidate.py` | Summary, change list, exports, reload |
+| `patternlib/render.py` | Unfolded PNG and SVG elevations |
+| `apps/pattern_explorer.py` | The Streamlit interface |
+
+## Sharing it
+
+Keep it private. The preferred route is a machine on the project Tailscale network
+running the command above with `--server.address` set to its Tailscale address, so only
+invited reviewers can reach it. Do not publish it to a public host without agreement.
+
+## Not yet
+
+Modules 2 to 4 (no recolouring without Dario's authorisation), Revit placement from a
+candidate, multi-user saved shortlists, and costs.
