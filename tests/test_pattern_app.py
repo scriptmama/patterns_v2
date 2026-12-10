@@ -23,6 +23,7 @@ import numpy as np
 from PIL import Image
 
 REPO = Path(__file__).resolve().parents[1]
+DESIGN75_SHA256 = '8c3806f3a3e7c8b2faf5511ece6abb981d69bf3c8fd471d7f94bc60da5fabadd'   # the 75% design on Module 1
 sys.path.insert(0, str(REPO))
 
 from patternlib import candidate as cand  # noqa: E402
@@ -101,14 +102,16 @@ class Continuity(unittest.TestCase):
 
 
 class Gallery(unittest.TestCase):
-    def test_series_is_study_04_plus_30_verified_explorations(self):
+    def test_series_is_75_design_study_04_plus_30_verified_explorations(self):
         entries = gallery.entries()
-        self.assertEqual(len(entries), 31)
-        self.assertEqual(entries[0].id, 'study-04')
-        self.assertTrue(entries[0].accepted)
-        self.assertEqual(entries[0].pieces, model.load_module1().pieces)
+        self.assertEqual(len(entries), 32)
+        self.assertEqual(entries[0].id, 'design-75')
+        self.assertFalse(entries[0].accepted)                 # the default, not an acceptance
+        self.assertEqual(entries[1].id, 'study-04')
+        self.assertTrue(entries[1].accepted)
+        self.assertEqual(entries[1].pieces, model.load_module1().pieces)
         self.assertEqual(sum(e.accepted for e in entries), 1)
-        self.assertEqual(len({e.id for e in entries}), 31)
+        self.assertEqual(len({e.id for e in entries}), 32)
         for e in entries:
             self.assertTrue(_check(e.pieces)['ok'], e.id)
 
@@ -370,8 +373,11 @@ class AppSmoke(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
         at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=180).run()
         self.assertFalse(at.exception)
-        self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
+        self.assertEqual(at.subheader[0].value, '75% design')          # the default start
         self.assertIn('3D view', [s.value for s in at.subheader])
+        at.selectbox(key='gallery_pick').set_value('study-04').run()
+        at.button(key='use_gallery').click().run()
+        self.assertEqual(at.subheader[0].value, 'Study 04 (accepted)')
         at.selectbox(key='swap_new').set_value('terracota').run()
         at.button(key='swap_go').click().run()
         self.assertEqual(at.subheader[0].value, 'Study 04, edited')   # never still called accepted
@@ -434,9 +440,11 @@ class AppSmoke(unittest.TestCase):
         at = AppTest.from_file(str(REPO / 'apps' / 'pattern_explorer.py'), default_timeout=300).run()
         at.button(key='to_step2').click().run()
         self.assertFalse(at.exception)
+        self.assertEqual(at.radio(key='ext_method').value, 'Re-grow from the recipe')   # the 75% design's rules
         at.button(key='ext_go').click().run()
         self.assertFalse(at.exception)
         site = at.session_state.site
+        self.assertEqual(site.extension['method'], 'recipe')
         self.assertEqual([c.module for c in site.modules], [1, 2, 3, 4])
         self.assertEqual(site.modules[0].assignments(), at.session_state.current.assignments())
         at.button(key='regrow_3').click().run()
@@ -462,6 +470,40 @@ class AppSmoke(unittest.TestCase):
         at.segmented_control(key='step').set_value('2. Extend to Modules 2 to 4').run()
         self.assertTrue(any('has changed since' in w.value for w in at.warning))
         self.assertIn('Re-grow from the recipe', at.radio(key='ext_method').options)
+
+
+class Design75(unittest.TestCase):
+    """The 75% design: rules on the lattice, the app's default, extended by its own rules."""
+
+    def test_module_1_verifies_and_is_pinned(self):
+        from patternlib import design75
+        from patternlib.grow import assignments_sha256
+        c = design75.candidate()
+        self.assertTrue(c.report()['ok'])
+        self.assertEqual(c.name, '75% design')
+        self.assertEqual(design75.pieces(1, seed=9), c.pieces)        # Module 1 ignores the seed
+        self.assertEqual(assignments_sha256(c.pieces), DESIGN75_SHA256)
+        used = {col for p in c.pieces for col in (p.a, p.b) if col}
+        self.assertEqual(used, {'white', 'polar white', 'polar grey', 'deep blue', 'sand', 'clay'})
+
+    def test_every_module_and_seed_verifies(self):
+        from patternlib import design75
+        for module in (2, 3, 4):
+            for seed in (0, 1, 2, 3):
+                r = cand.Candidate('x', design75.pieces(module, seed), {}).report()
+                self.assertTrue(r['ok'], (module, seed, [c for c in r['checks'] if not c['ok']]))
+        self.assertNotEqual(design75.pieces(3, 0), design75.pieces(3, 1))
+
+    def test_site_by_recipe_and_regrow(self):
+        from patternlib import site as sitelib
+        m1 = cand.from_gallery(gallery.get('design-75'))
+        self.assertEqual(m1.source['kind'], 'design75')
+        s = sitelib.extend(m1, method='recipe')
+        self.assertTrue(s.report()['ok'])
+        self.assertEqual(s.by_module()[1].pieces, m1.pieces)
+        r = sitelib.regrow(s, 4, 12345)
+        self.assertTrue(r.report()['ok'])
+        self.assertEqual(r.by_module()[3].pieces, s.by_module()[3].pieces)
 
 
 class SiteGrowth(unittest.TestCase):
@@ -495,7 +537,7 @@ class SiteGrowth(unittest.TestCase):
             self.assertEqual([c.pieces for c in again.modules], [c.pieces for c in sitelib.extend(
                 m1, seeds={2: 4, 3: 5, 4: 6}).modules])                     # same seeds, same site
 
-    def test_recipe_method_only_for_unedited_roofscapes(self):
+    def test_recipe_method_only_for_unedited_roofscapes_and_the_75_design(self):
         from patternlib import site as sitelib
         pieces, s = generate.roofscape(generate.PRESETS['Tundra'])
         m1 = cand.Candidate('Tundra', pieces, {'kind': 'roofscape', 'settings': s})

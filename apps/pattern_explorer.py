@@ -4,7 +4,8 @@
 
 Three steps:
 
-1. Module 1: choose from the curated series, generate a roofscape, or re-cut an image
+1. Module 1: start from the 75% design (the default), choose from the curated series,
+   generate a roofscape, or re-cut an image
    onto the accepted panel grid; then recolour, compare, shortlist and export.
 2. Extend: grow the Module 1 pattern onto Modules 2, 3 and 4 (patternlib.grow). Module 1
    never changes; each other module can be grown again on its own and touched up.
@@ -81,7 +82,7 @@ def go_to(step):
 
 
 def has_recipe(c):
-    return c.source.get('kind') == 'roofscape' and not c.source.get('edited')
+    return c.source.get('kind') in sitelib.RECIPE_KINDS and not c.source.get('edited')
 
 
 def site_is_current(s):
@@ -144,7 +145,7 @@ if 'current' not in st.session_state:
     st.session_state.shortlist = []
     st.session_state.site = None
     st.session_state.site_history = []
-    start_from(cand.from_gallery(gallery.get('study-04')))
+    start_from(cand.from_gallery(gallery.get('design-75')))
 
 st.title('SuMR facade pattern explorer')
 st.warning(f'**{STATUS}.** A tool for exploring and discussing options. The issued design stays a curated '
@@ -430,19 +431,21 @@ elif step == STEPS[1]:
     ok1 = cur.report()['ok']
     recipe_ok = has_recipe(cur)
     options = list(METHODS) if recipe_ok else list(METHODS)[:1]
+    if cur.source.get('kind') == 'design75':
+        options = options[::-1]       # the 75% design's own rules keep its look on every module
     if st.session_state.get('ext_method', options[0]) not in options:
         st.session_state.ext_method = options[0]
     c1, c2 = st.columns([2, 2])
     method = c1.radio('How', options, key='ext_method',
                       help='Grow from Module 1: new arrangements built from stretches of the Module 1 pattern, '
-                           'for any pattern. Re-grow from the recipe: the same roofscape settings run on each '
-                           'module (only for an unedited generated roofscape).')
+                           'for any pattern. Re-grow from the recipe: the same rules run on each module (only for '
+                           'an unedited generated roofscape or the 75% design).')
     continuous = c2.toggle('Continue across the walkways', value=True, key='ext_cont',
                            help='Each module\'s south frontage continues from the end of its western neighbour\'s, '
                                 'and its north frontage leads into its neighbour\'s, so the row reads as one '
                                 'landscape.')
     if not recipe_ok:
-        c1.caption('Re-grow from the recipe is offered for unedited generated roofscapes.')
+        c1.caption('Re-grow from the recipe is offered for unedited generated roofscapes and the 75% design.')
     stale = site is not None and not site_is_current(site)
     if stale:
         st.warning('Module 1 has changed since this site was extended. Extend again to grow Modules 2 to 4 from '

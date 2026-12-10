@@ -117,6 +117,9 @@ def bundle(site, exported, renders):
     return buf.getvalue()
 
 
+RECIPE_KINDS = ('roofscape', 'design75')   # Module 1 sources that carry rules to re-run on each module
+
+
 def extend(m1, method='grow', seeds=None, continuous=True):
     """A Site from a Module 1 candidate: Module 1 as is, Modules 2 to 4 grown from it."""
     from .grow import extend as grow_extend, module_seed
@@ -125,8 +128,8 @@ def extend(m1, method='grow', seeds=None, continuous=True):
     seeds = {m: int((seeds or {}).get(m, module_seed(0, m))) for m in (2, 3, 4)}
     recipe = None
     if method == 'recipe':
-        if m1.source.get('kind') != 'roofscape' or m1.source.get('edited'):
-            raise ValueError('only an unedited generated roofscape has a recipe to re-grow from')
+        if m1.source.get('kind') not in RECIPE_KINDS or m1.source.get('edited'):
+            raise ValueError('only an unedited generated roofscape or the 75% design has a recipe to re-grow from')
         recipe = m1.source['settings']
     grown = grow_extend(m1.pieces, method, seeds, continuous, recipe)
     m1_sha = assignments_sha256(m1.pieces)
