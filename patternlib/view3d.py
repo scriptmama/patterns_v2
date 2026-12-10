@@ -19,6 +19,34 @@ ROOF = '#8E9396'
 IN_M = 0.0254
 
 
+# Scene box (module metres) and camera presets. The box is fixed so the camera positions
+# are in known units: x spans -0.5..0.5 along the 1069 in S/N side, y and z to scale.
+PAD_M = 2.0
+_L, _D, _H = 1069 * 0.0254, 624.75 * 0.0254, 232 * 0.0254
+RANGES = ((-PAD_M, _L + PAD_M), (-PAD_M, _D + PAD_M), (-1.2, _H + 0.4))
+_SPAN = RANGES[0][1] - RANGES[0][0]
+ASPECT = tuple((hi - lo) / _SPAN for lo, hi in RANGES)
+_ZC = (2.74 - (RANGES[2][0] + RANGES[2][1]) / 2) / _SPAN      # mid-band height in scene units
+_FY = (_D / 2) / _SPAN                                          # S/N face offset from centre
+_FX = (_L / 2) / _SPAN                                          # E/W face offset from centre
+
+
+def _cam(x, y, z):
+    # Never exactly on an axis: Plotly draws nothing for a camera aligned exactly with one.
+    return dict(eye=dict(x=x or 1e-3, y=y or 1e-3, z=z), center=dict(x=0, y=0, z=_ZC - 0.035))
+
+
+VIEWS = {
+    'South-east corner': _cam(0.62, -0.95, 0.32),
+    'South': _cam(0, -(_FY + 0.82), _ZC),
+    'East': _cam(_FX + 0.62, 0, _ZC),
+    'North': _cam(0, _FY + 0.82, _ZC),
+    'West': _cam(-(_FX + 0.62), 0, _ZC),
+    'North-west corner': _cam(-0.62, 0.95, 0.32),
+}
+FACE_NAMES = {'S': 'SOUTH', 'E': 'EAST', 'N': 'NORTH', 'W': 'WEST'}
+
+
 def _fan(poly):
     return [(poly[0], poly[i], poly[i + 1]) for i in range(1, len(poly) - 1)]
 
@@ -58,8 +86,12 @@ def _geometry():
     return tuple(pieces), tuple(solid)
 
 
-def figure(pieces, height=520):
-    """Plotly figure for Module 1 painted with `pieces` (codes must match the accepted record)."""
+def figure(pieces, view='South-east corner', height=520):
+    """Plotly figure for Module 1 painted with `pieces` (codes must match the accepted record).
+
+    view picks the starting camera (VIEWS). Orbiting is kept across pattern changes until
+    another view is picked.
+    """
     import plotly.graph_objects as go
 
     hexes = load_board1().colours
@@ -86,11 +118,23 @@ def figure(pieces, height=520):
                      hovertemplate='%{text}<extra></extra>', flatshading=True,
                      lighting=dict(ambient=0.85, diffuse=0.25, specular=0.0, roughness=1.0, fresnel=0.0),
                      lightposition=dict(x=2000, y=-3000, z=4000))
-    axis = dict(visible=False, showbackground=False)
-    fig = go.Figure(mesh)
+    frame = load_frame(1)
+    widths = load_module1().faces
+    lx, ly, lz, names = [], [], [], []
+    for face, name in FACE_NAMES.items():
+        mx, my, _ = frame.to_module_in(face, widths[face] / 2, 0)
+        nx, ny, _ = NORMALS[face]
+        lx.append((mx + nx * 40) * IN_M); ly.append((my + ny * 40) * IN_M); lz.append(-30 * IN_M)
+        names.append(name)
+    labels = go.Scatter3d(x=lx, y=ly, z=lz, text=names, mode='text', hoverinfo='skip', showlegend=False,
+                          textfont=dict(size=13, color='#263137'))
+    axis = dict(visible=False, showbackground=False, autorange=False)
+    fig = go.Figure([mesh, labels])
     fig.update_layout(
         height=height, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor='#F5F4F0',
-        uirevision='module1',            # keep the user's camera when the pattern changes
-        scene=dict(xaxis=axis, yaxis=axis, zaxis=axis, aspectmode='data', bgcolor='#F5F4F0',
-                   camera=dict(eye=dict(x=0.32, y=-0.58, z=0.1), center=dict(x=0, y=0, z=-0.06))))
+        uirevision=f'module1-{view}',    # keep the user's orbit when the pattern changes
+        scene=dict(xaxis=dict(axis, range=RANGES[0]), yaxis=dict(axis, range=RANGES[1]),
+                   zaxis=dict(axis, range=RANGES[2]), aspectmode='manual',
+                   aspectratio=dict(zip('xyz', ASPECT)), bgcolor='#F5F4F0',
+                   camera=dict(VIEWS[view], up=dict(x=0, y=0, z=1))))
     return fig

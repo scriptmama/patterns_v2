@@ -327,8 +327,10 @@ with tab_export:
 # --- 3D view (bottom of the page, always shows the working pattern) ------------------
 st.divider()
 st.subheader('3D view')
-st.caption('Drag to orbit, scroll to zoom, right-drag to pan; hover a piece for its ID and colours. '
+st.caption('Drag to orbit, scroll to zoom, right-drag to pan; hover a piece for its ID and colours. The straight-on views match the elevations above. '
            'Dark lines are the 1/2 in joints, dark rectangles the openings; the grey roof is shown for '
            'context only. Approximate digital colours.')
-st.plotly_chart(view3d.figure(cur.pieces), key='view3d', theme=None,
+look = st.segmented_control('Look at', list(view3d.VIEWS), default='South-east corner', key='view3d_look') \
+    or 'South-east corner'
+st.plotly_chart(view3d.figure(cur.pieces, view=look), key='view3d', theme=None,
                 config={'displaylogo': False, 'modeBarButtonsToRemove': ['toImage']})

@@ -230,6 +230,12 @@ class View3D(unittest.TestCase):
         self.assertEqual(list(mesh.facecolor[:len(tris)]), want)
         self.assertEqual(len(mesh.i), len(tris) + len(solid))
         self.assertEqual(placement.NORMALS['S'], (0, -1, 0))
+        names = list(fig.data[1].text)
+        self.assertEqual(names, ['SOUTH', 'EAST', 'NORTH', 'WEST'])
+        for view, cam in view3d.VIEWS.items():
+            eye = cam['eye']
+            self.assertTrue(eye['x'] and eye['y'], view)     # an axis-aligned camera renders blank
+            self.assertEqual(view3d.figure(pieces, view=view).layout.scene.camera.eye.x, eye['x'])
 
 
 @unittest.skipIf(importlib.util.find_spec('streamlit') is None, 'Streamlit not installed (requirements-app.txt)')
