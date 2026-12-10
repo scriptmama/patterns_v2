@@ -158,7 +158,7 @@ for p in pieces:
 
 out={'name':'Roofscape study 01','status':'concept study, south only; perimeter not yet assigned',
      'units':'inches','faces':D['faces'],'palette':{c:PALETTE[c] for c in COLOURS},'pieces':pieces}
-(ROOT/'study_pieces.json').write_text(json.dumps(out,indent=2))
+(ROOT/'study_pieces.json').write_bytes(json.dumps(out,indent=2).encode('utf-8'))
 
 
 def annotation_font(size):
@@ -233,5 +233,5 @@ manifest={'source_sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
  'colours_used':dict(Counter(p[k] for p in pieces for k in ('a','b') if p.get(k))),
  'missing_colours':[],'corner_status':'south only; not certified around perimeter',
  'outputs':['study_pieces.json','roofscape_01_panelized.png','roofscape_01_colour_field.png','roofscape_01_comparison.png']}
-(ROOT/'verification.json').write_text(json.dumps(manifest,indent=2))
+(ROOT/'verification.json').write_bytes(json.dumps(manifest,indent=2).encode('utf-8'))
 print(json.dumps(manifest,indent=2))

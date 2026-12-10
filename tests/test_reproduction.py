@@ -109,6 +109,10 @@ class ReferenceMatch(unittest.TestCase):
                 gen = load_json(out / 'studies' / study / 'study_pieces.json')
                 ref = load_json(REF_STUDIES / study / 'study_pieces.json')
                 self.assertEqual(gen, ref)
+                # Byte identity catches platform line endings (Windows CRLF).
+                self.assertEqual(
+                    (out / 'studies' / study / 'study_pieces.json').read_bytes(),
+                    (REF_STUDIES / study / 'study_pieces.json').read_bytes())
 
     def test_perimeter_pieces_match_reference(self):
         gen = (_STATE['out'] / 'module1' / 'perimeter_pieces.json').read_bytes()
@@ -121,6 +125,9 @@ class ReferenceMatch(unittest.TestCase):
         gen = load_json(_STATE['out'] / 'module1' / 'fabrication' / 'fabrication_data.json')
         ref = load_json(REF_FAB / 'fabrication_data.json')
         self.assertEqual(gen, ref)
+        self.assertEqual(
+            (_STATE['out'] / 'module1' / 'fabrication' / 'fabrication_data.json').read_bytes(),
+            (REF_FAB / 'fabrication_data.json').read_bytes())
 
     def test_geometry_and_graphic_type_assignments_match_reference(self):
         gen = load_json(_STATE['out'] / 'module1' / 'fabrication' / 'fabrication_data.json')

@@ -154,7 +154,7 @@ result={'source_sha256':hashlib.sha256(SRC.read_bytes()).hexdigest(),'status':ST
         'units':'inches','orientation':'front/exterior, top edge up','rotation_credit':False,'mirror_credit':False,
         'model_thickness_mm':THICK_MM,'thickness_note':'Visualization assumption, not confirmed glass specification.',
         'types':types,'pieces':piece_rows,'openings':opening_rows}
-(ROOT/'fabrication_data.json').write_text(json.dumps(result,indent=2))
+(ROOT/'fabrication_data.json').write_bytes(json.dumps(result,indent=2).encode('utf-8'))
 
 # Workbook uses calculated literal values, no unevaluated formulas or cached totals.
 wb=Workbook();ws=wb.active;ws.title='Summary'
@@ -589,5 +589,5 @@ manifest={'source_sha256':result['source_sha256'],'source_unchanged':True,'piece
           'pdf_pages':len(pdf),'pdf_page_titles':page_titles,'all_piece_ids_in_pdf':True,
           'xlsx_roundtrip':True,'csv_roundtrip':True,'corner_rows_matched':16,
           'status':STATUS,'model_thickness_note':'6 mm is a visualization assumption, not approved glass thickness.'}
-(ROOT/'verification.json').write_text(json.dumps(manifest,indent=2))
+(ROOT/'verification.json').write_bytes(json.dumps(manifest,indent=2).encode('utf-8'))
 print(json.dumps({k:v for k,v in manifest.items() if k!='pdf_page_titles'},indent=2))

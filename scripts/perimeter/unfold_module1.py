@@ -41,26 +41,54 @@ def _parse_args():
 _ARGS = _parse_args()
 ROOT = validate_output_dir(_ARGS.output_dir, SCRIPTS_DIR.parent)
 _inherited_fd = os.environ.get('SUMR_OUTPUT_DIR_FD')
-if _inherited_fd is None:
-    ROOT.mkdir(parents=True, exist_ok=True)
-    OUT_FD = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+# POSIX anchors every write to an opened directory descriptor. Windows has no
+# O_DIRECTORY/O_NOFOLLOW and no dir_fd support, so it writes by validated path.
+ANCHORED = hasattr(os, 'O_DIRECTORY') and os.open in os.supports_dir_fd
+if ANCHORED:
+    if _inherited_fd is None:
+        ROOT.mkdir(parents=True, exist_ok=True)
+        OUT_FD = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    else:
+        OUT_FD = int(_inherited_fd)
+    if not stat.S_ISDIR(os.fstat(OUT_FD).st_mode):
+        raise RuntimeError('Renderer output descriptor is not a directory')
 else:
-    OUT_FD = int(_inherited_fd)
-if not stat.S_ISDIR(os.fstat(OUT_FD).st_mode):
-    raise RuntimeError('Renderer output descriptor is not a directory')
+    if _inherited_fd is not None:
+        raise RuntimeError('SUMR_OUTPUT_DIR_FD needs directory descriptors, '
+                           'which this platform does not provide')
+    ROOT.mkdir(parents=True, exist_ok=True)
+    OUT_FD = None
+
+def _check_output_root():
+    """Path fallback: the output must still be the validated, link-free directory."""
+    if ROOT.is_symlink() or not ROOT.is_dir() or ROOT.resolve(strict=True) != ROOT:
+        raise RuntimeError(f'Renderer output directory changed after validation: {ROOT}')
 
 @contextmanager
 def output_file(name, mode):
-    """Anchor all output to the opened directory, not mutable pathname components."""
+    """Anchor all output to the opened directory, not mutable pathname components.
+    Text is always written with LF line endings so records hash the same on every OS."""
     temp = f'.{name}.{secrets.token_hex(16)}.tmp'
-    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
-                 0o600, dir_fd=OUT_FD)
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_BINARY', 0)
+    text = {'encoding':'utf-8', 'newline':'\n'} if mode == 'w' else {}
+    if ANCHORED:
+        fd = os.open(temp, flags | os.O_NOFOLLOW, 0o600, dir_fd=OUT_FD)
+    else:
+        _check_output_root()
+        temp_path = ROOT / temp
+        fd = os.open(temp_path, flags, 0o600)
     try:
-        with os.fdopen(fd, mode, encoding='utf-8' if mode=='w' else None) as stream:
+        with os.fdopen(fd, mode, **text) as stream:
             yield stream
-        os.replace(temp, name, src_dir_fd=OUT_FD, dst_dir_fd=OUT_FD)
+        if ANCHORED:
+            os.replace(temp, name, src_dir_fd=OUT_FD, dst_dir_fd=OUT_FD)
+        else:
+            _check_output_root()
+            os.replace(temp_path, ROOT / name)
     finally:
-        try:os.unlink(temp, dir_fd=OUT_FD)
+        try:
+            if ANCHORED: os.unlink(temp, dir_fd=OUT_FD)
+            else: os.unlink(temp_path)
         except FileNotFoundError:pass
 SOURCE = Path(_ARGS.model).resolve()
 RAW = Path(_ARGS.raw).resolve()
